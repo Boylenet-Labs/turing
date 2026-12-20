@@ -18,7 +18,18 @@ Kernel TFLOPS only solve half the serving problem. This writeup measures the oth
   | `k8v4` | `AffineK8V4` | `448.00 MiB` | **`2.29x`** |
   | `k4v4` | `RotatedK4V4` | `268.00 MiB` | **`3.82x`** |
 
-- **Live Dual-Host Receipt Status (`PENDING_M2_UPDATE`):** Initial live RDMA client invocations hit host `RLIMIT_MEMLOCK` (`MR 16,777,216 B exceeds RLIMIT_MEMLOCK 8,388,608 B`) and aborted loudly as designed (confirming zero silent TCP fallback). Live unlocked 25GbE RoCEv2 vs. TCP throughput/latency JSON receipts will populate `benchmarks/receipts/m2_roce_kv_*.json` and automatically replace the pending marker in `charts/rocev2_kv_transfer_latency.png` when `benchmarks/generate_charts.py` is re-run.
+- **Live Dual-Host 25GbE `RoCEv2` Receipt Results (ConnectX-4 Lx P2P, `MTU=4096`, `RLIMIT_MEMLOCK=unlimited`, `5` iterations each):**
+  - Initial RDMA client invocations intentionally failed closed when `MR 16,777,216 B > RLIMIT_MEMLOCK 8,388,608 B`, proving **zero silent TCP fallback**.
+  - After unlocking `ulimit -l unlimited` and validating the `dlopen("libibverbs.so.1")` `IBV_QP_*` ABI mask alignment against `rdma-core` `<infiniband/verbs.h>`, all 3 RDMA encodings transferred end-to-end with **`100%` SHA-256 bit-exact integrity**:
+
+  | Transport & Codec | Wire Payload | Median Latency | Median / Peak BW | Speedup vs TCP FP16 | SHA-256 Match | Receipt |
+  | --- | ---: | ---: | ---: | ---: | :---: | --- |
+  | `tcp` `fp16` (`DenseFp16`) | `1024.00 MiB` | `14,315.30 ms` | `0.60 / 0.60 Gbps` | `1.00x` | `true` | `m2_roce_kv_tcp_fp16.json` |
+  | `rdma` `fp16` (`DenseFp16`) | `1024.00 MiB` | **`1,389.74 ms`** | **`6.18 / 6.22 Gbps`** | **`10.30x`** | `true` | `m2_roce_kv_fp16.json` |
+  | `rdma` `k8v4` (`AffineK8V4`) | `448.00 MiB` | **`606.15 ms`** | **`6.20 / 6.22 Gbps`** | **`23.62x`** | `true` | `m2_roce_kv_k8v4.json` |
+  | `rdma` `k4v4` (`RotatedK4V4`) | `268.00 MiB` | **`362.87 ms`** | **`6.20 / 6.29 Gbps`** | **`39.45x`** | `true` | `m2_roce_kv_k4v4.json` |
+
+  *(Note: `mag-roce-kv-bench` intentionally uses a single RC-QP synchronous-slot staging loop; on the same physical 25GbE ConnectX-4 Lx link, multi-slot async-IO `RDMA_WRITE_WITH_IMM` reaches `24.34 Gbps` per pair / `41.29 Gbps` dual-pair aggregate.)*
 
 ---
 

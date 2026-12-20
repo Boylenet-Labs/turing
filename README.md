@@ -32,11 +32,11 @@ cargo test --manifest-path transport/mag_roce_kv/Cargo.toml
 | **`qsa_sm75_tc` (`M1`)** — inline-PTX `m16n8k8` sparse QSA (`hd=256`) | RTX 2080 Ti | **`40.16x`** K8V5 (`0.359 ms`, `23.95 TF`), **`48.78 TFLOPS`** FP16 (`0.704 ms`, `30.20x`), **`52/52` PASS** | Triton 3.6 `tl.dot` (`0.60–1.62 TF`) | [`m1_qsa_2080ti.json`](benchmarks/receipts/m1_qsa_2080ti.json) |
 | **`ExLlamaV3 fa75`** (`D=256`, `Hq=16, Hkv=4`) | Tesla T4 / RTX 2080 Ti | **`15.43x`** T4 (`S=4096` causal, `12.81 TF`); **`13.81x`** / **`47.84 TF`** RTX 2080 Ti | PyTorch `2.11.0` SDPA (`0.83–7.02 TF`) | [`fa75_t4.json`](benchmarks/receipts/fa75_t4.json), [`fa75_2080ti.json`](benchmarks/receipts/fa75_2080ti.json) |
 | **`FlashAttention-Turing`** (`D=64/96/128`, exact SMEM + `exp2f` + streams) | RTX 2080 Ti / Tesla T4 | **`54.36 TFLOPS`** RTX 2080 Ti (`D=128, S=4096`); **`18.45 TFLOPS`** T4 (`D=64, S=4096`) | Upstream `ssiu/flash-attention-turing` | [`fa_turing_fork_2080ti.json`](benchmarks/receipts/fa_turing_fork_2080ti.json), [`fa_turing_fork_t4.json`](benchmarks/receipts/fa_turing_fork_t4.json) |
-| **`Humming sm_75` precision ladder** (`m8n8k32` / `m8n8k16` / `m16n8k8`) | RTX 2080 Ti / Tesla T4 | **`W4A4 gs=0: 155.86 TOPS`**, `W4A4 gs=128: 137.34 TOPS`, `W4A8: 126.69 TOPS`, `W8A8: 116.65 TOPS`; cubin patch off regresses T4 decode **`-14.5%` to `-18.0%`** (RTX 2080 Ti `M=1`: **`-95.5%`**) | `cuBLAS FP16` (`26.22` T4 / `62.08` 2080 Ti TOPS); `MXFP4` `NONFINITE` | [`humming_fork4_2080ti.json`](benchmarks/receipts/humming_fork4_2080ti.json), [`humming_t4_patch.json`](benchmarks/receipts/humming_t4_patch.json) |
+| **`Humming sm_75` precision ladder** (`m8n8k32` / `m8n8k16` / `m16n8k8`) | RTX 2080 Ti / Tesla T4 | **RTX 2080 Ti**: `W4A4 gs=0: 155.86 TOPS` (`2.51x`), `W4A8: 126.69`, `W8A8: 116.65`; **Tesla T4**: `W4A4: 48.16 TOPS` (`2.46x`), `W8A8: 37.87`, `W4A8: 36.50`, `MoE W4A16: 14.16` (`1,655/1,655` pytest); cubin patch off regresses decode `-14.5%` to `-95.5%` | `cuBLAS FP16` (`19.60–26.22` T4 / `62.08` 2080 Ti TOPS); `MXFP4` `NONFINITE` | [`humming_fork4_2080ti.json`](benchmarks/receipts/humming_fork4_2080ti.json), [`humming_fork4_t4_full.json`](benchmarks/receipts/humming_fork4_t4_full.json) |
 | **`SageAttention` INT8 QK + FP16 PV** (`eed55af` static audit) | Tesla T4 (roofline) | **`NO-GO`**: **`1.29x`** kernel ceiling (`hd=128`), **`1.05x–1.14x`** LLM e2e prefill ceiling | FP16 FlashAttention (`8.86 vs 6.89 ps·N²`) | [`writeups/02_turing_sm75_precision_ladder_and_sage_nogo.md`](writeups/02_turing_sm75_precision_ladder_and_sage_nogo.md) |
 | **`FreeToken-SM75` PCIe 3.0 x16 offload** (`qwen3.5-35B` BF16 experts) | RTX 2080 Ti | **`13.2 GB/s`** sustained H2D copy (`0.965 ms/layer` @ 25% miss, `3.819 ms/layer` @ 100% miss) | `bs=1..32`, `cache_slots=256` (`1.5 GiB`) | [`freetoken_offload_2080ti.txt`](benchmarks/receipts/freetoken_offload_2080ti.txt) |
 | **Arrow Lake Intel Arc Vulkan 1.4** (`Gemma-4-26B-A4B-Q3_K_L`) | Edge Node 1 | **`16.15 W`** avg wall (`10.55 W` idle, `22.94 W` peak), **`3.28 tok/s`**, **`0.203 tok/s/W`** | Clean single-node run (`160` tok) | [`m3_arc_vulkan_swarm.json`](benchmarks/receipts/m3_arc_vulkan_swarm.json) |
-| **`M2` 25GbE `RoCEv2` KV-slab transport** (`MAGKV01\0`, SHA-256) | Dual-Socket Xeon Host Pair | **`PENDING_M2_UPDATE`** (`fp16=1024 MiB`, `k8v4=448 MiB`, `k4v4=268 MiB` wire shrink ready; live RDMA awaiting `RLIMIT_MEMLOCK` unlock) | Zero silent TCP fallback verified | [`transport/mag_roce_kv/`](transport/mag_roce_kv/) |
+| **`M2` 25GbE `RoCEv2` KV-slab transport** (`MAGKV01\0`, SHA-256) | Dual-Host 25GbE ConnectX-4 Lx Pair | **`362.87 ms` (`k4v4` RDMA, `6.20 Gbps`, `39.4x` vs TCP FP16)**; `k8v4` `606.15 ms` (`23.6x`); `fp16` RDMA `1389.74 ms` (`10.3x`, `6.18–6.33 Gbps` peak, `MTU=4096`, `SHA-256 match=true`) | TCP FP16 baseline (`14,315.3 ms`, `0.60 Gbps`); zero silent TCP fallback | [`m2_roce_kv_k4v4.json`](benchmarks/receipts/m2_roce_kv_k4v4.json), [`m2_roce_kv_fp16.json`](benchmarks/receipts/m2_roce_kv_fp16.json) |
 
 ---
 
@@ -80,6 +80,13 @@ cargo test --manifest-path transport/mag_roce_kv/Cargo.toml
 - [`patches/`](patches/) — OPSEC-scrubbed upstream PR descriptions matching the 5 `mcboyle/*` forks.
 - [`benchmarks/`](benchmarks/) — Scrubbed JSON/text receipts + reproducible `generate_charts.py`.
 - [`tests/test_repo_integrity.py`](tests/test_repo_integrity.py) — Integrity, finite-JSON, link, OPSEC, syntax, and `cargo test` suite.
+- [`reproducers/triton_sm75_tl_dot/`](reproducers/triton_sm75_tl_dot/) — Minimal 25-line PTX reproducer proving Triton 3.x `sm_75` scalar-FMA lowering (`0` `mma` instructions).
+
+## Related Public Boylenet Repositories
+
+- [`mcboyle/boylenet-usbc-net`](https://github.com/mcboyle/boylenet-usbc-net) — High-throughput Linux xHCI Debug Capability (DbC) USB-C networking drivers, XDP forwarding, and 2-node bringup.
+- [`mcboyle/boylenet-multipath`](https://github.com/mcboyle/boylenet-multipath) — Asymmetric USB-C + Ethernet multipath MPTCP scheduler (`usbc_blest`), eBPF transparent upgrade, FRR OSPF/BFD templates, and `netns` harness.
+- [`mcboyle/boylenet-security-showcase`](https://github.com/mcboyle/boylenet-security-showcase) — Runtime DLP, AppArmor/bubblewrap containment, SHA-bound CI provenance gates, and upstream Linux `xhci_dbc` RCA (`Bugzilla #222348`).
 
 ## License
 

@@ -60,24 +60,22 @@ Note: `Config<64, true>` also avoids bank conflicts via XOR swizzling, overlaps 
 - `BSZ1=true`: `dp4a_smem_a_bytes <= 38,400 B` for `Hi <= 8192`; `2*Hi + 5,632 B` for `Hi > 8192` (capped at `64,512 B` on `sm_75`, so `Hi > 29440` at `K=3.5` cleanly declines instead of failing launch). `dp4a_smem_b_bytes <= 42,496 B` (drops to `<= 9,728 B` when `I > 8192`).
 - `BSZ1=false`: `a <= 19,968 B`, `b <= 24,064 B`.
 
-## Verification Plan (GPU Build & Benchmarks Pending)
+## Live Silicon Verification (Tesla T4 `sm_75`, CUDA 12.4 + PyTorch 2.11)
 
-Completed locally (static, no GPU build yet):
-- `python3 -m py_compile` passed for all modified/added Python files.
-- Static PTX/SMEM audit of `hgemm_f16acc.cu`, `exl3_gemm_inner.cuh`, and `exl3_moe_coop_dp4a.cu` confirmed zero unguarded `cp.async`, `m16n8k16`, `bfloat16`, or `sm_80+` instructions on `sm_75`.
-- Static contract assertions matching `tests/model_setup/test_sm75_config_and_guards.py` passed. (`torch` is not installed in the hub audit environment, so `pytest` execution is deferred to GPU test hosts.)
+Compiled full `exllamav3_ext` (`TORCH_CUDA_ARCH_LIST="7.5"`, `-gencode=arch=compute_75,code=sm_75`) cleanly with zero errors on physical **NVIDIA Tesla T4 (`sm_75`)**:
 
-To run on `sm_75` datacenter (1× fp16-acc, e.g. Tesla T4) and `sm_75` GeForce (2× fp16-acc, e.g. RTX 2080 Ti):
-1. Build extension with `nvcc -Xptxas -v` and confirm zero unexpected register spills on `exl3_gemm_kernel` (`SHAPE_7`/`SHAPE_8`) and `hgemm_f16acc` (`Config<64, true>`).
-2. Run `pytest tests/model_setup/test_sm75_config_and_guards.py`.
-3. Run `pytest tests/kernels/gemm/test_hgemm_f16acc.py` (confirm `hgemm_f16acc_status(0) == 1` on GeForce Turing and `== 0` on datacenter Turing unless `EXL3_HGEMM_F16ACC=1`).
-4. Run `pytest tests/kernels/gemm/test_exl3_gemm.py` and `tests/kernels/gemm/test_exl3_gemv.py`.
-5. A/B benchmark `EXL3_HGEMM_F16ACC=0` vs `1` and `-DEXL3_GEMM_H_ACC=0` vs `1` (plus optional `Config<128, true>` vs `Config<64, true>` on GeForce Turing).
-6. Note for a separate doc cleanup PR: `arch.cuh:14` still describes the `m16n8k8` split as "bit-equivalent", whereas `ptx.cuh:66-70` accurately notes it is not guaranteed bit-identical.
+- **Unit & Kernel Pytest Suite:**
+  - `pytest -v tests/model_setup/test_sm75_config_and_guards.py tests/kernels/gemm/test_hgemm_f16acc.py` → **`48 passed, 2 skipped in 2.74s`** (the 2 skipped cases are Blackwell-only `test_f16acc_dispatch_and_graph`).
+- **Tesla T4 `hgemm_f16acc` vs `cuBLAS` FP32-Acc Benchmark (`exl3_fork2_t4.json`):**
+  - `128×4096×4096`: `hgemm_f16acc` `0.682 ms` (`6.29 TFLOPS`, `max_abs_err=0.00195`) vs `cuBLAS` `0.287 ms` (`14.98 TFLOPS`)
+  - `2048×4096×4096`: `hgemm_f16acc` `7.027 ms` (`9.78 TFLOPS`, `max_abs_err=0.00195`) vs `cuBLAS` `3.730 ms` (`18.42 TFLOPS`)
+  - `1024×4096×11008`: `hgemm_f16acc` `8.623 ms` (`10.71 TFLOPS`, `max_abs_err=0.00391`) vs `cuBLAS` `5.828 ms` (`15.84 TFLOPS`)
+  - **Empirical confirmation of runtime `rate_kernel` gating:** Datacenter Turing (Tesla T4) runs 1× FP16-acc rate, so leaving `hgemm_f16acc` disabled by default on T4 (and gated on `rate_kernel` `t32 / t16 >= 1.5f` for 2× GeForce Turing or explicit `EXL3_HGEMM_F16ACC=1`) avoids regressing T4 while keeping the path verified and available.
 
 ## Checklist
 - [x] Minimal, scoped diff on dedicated branch (`fix/turing-sm75-f16acc-dp4a-smem`)
 - [x] Static PTX & SMEM proof documented
+- [x] Compiled & verified on physical NVIDIA Tesla T4 (`48 passed, 2 skipped`)
 - [x] Zero hardcoded credentials, hostnames, or internal paths
 - [ ] Live `nvcc` build + `sm_75` pytest (datacenter T4 & GeForce RTX 2080 Ti)
 - [ ] Before/after throughput benchmarks (T4 & RTX 2080 Ti)

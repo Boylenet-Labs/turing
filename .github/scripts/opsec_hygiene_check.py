@@ -34,8 +34,8 @@ IPV4_CANDIDATE_RE = re.compile(
 # Split literal prefixes so this scanner passes its own pattern scan cleanly.
 FORBIDDEN_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("host-home-path", re.compile(r"(?:^|[\s'\"=(])/(?:home|Users)/[A-Za-z0-9._-]+")),
-    ("internal-local-domain", re.compile(r"\b[A-Za-z0-9-]+\." + r"local\b", re.I)),
-    ("personal-email-domain", re.compile(r"@" + r"(?:gmail|me|pm)\.(?:com|me)\b", re.I)),
+    ("internal-local-domain", re.compile(r"\b[A-Za-z0-9-]+\." + r"local\b", re.IGNORECASE)),
+    ("personal-email-domain", re.compile(r"@" + r"(?:gmail|me|pm)\.(?:com|me)\b", re.IGNORECASE)),
     ("private-key-header", re.compile(r"-----BEGIN [A-Z ]*PRIVATE " + r"KEY-----")),
     ("ssh-public-key", re.compile(r"\bssh-" + r"(?:ed25519|rsa|ecdsa)\s+[A-Za-z0-9+/]{16,}")),
     (

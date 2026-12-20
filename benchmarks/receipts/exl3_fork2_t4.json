@@ -1,0 +1,50 @@
+{
+  "device": "Tesla T4",
+  "fork": "mcboyle/exllamav3@fix/turing-sm75-f16acc-dp4a-smem",
+  "shapes": [
+    {
+      "m": 128,
+      "n": 4096,
+      "k": 4096,
+      "cublas_ms": 0.2867,
+      "cublas_tflops": 14.98,
+      "hgemm_f16acc_ms": 0.6824,
+      "hgemm_f16acc_tflops": 6.29,
+      "speedup_vs_cublas": 0.42,
+      "max_abs_err": 0.00195
+    },
+    {
+      "m": 512,
+      "n": 4096,
+      "k": 4096,
+      "cublas_ms": 0.9387,
+      "cublas_tflops": 18.3,
+      "hgemm_f16acc_ms": 2.4836,
+      "hgemm_f16acc_tflops": 6.92,
+      "speedup_vs_cublas": 0.378,
+      "max_abs_err": 0.00195
+    },
+    {
+      "m": 2048,
+      "n": 4096,
+      "k": 4096,
+      "cublas_ms": 3.7301,
+      "cublas_tflops": 18.42,
+      "hgemm_f16acc_ms": 7.0267,
+      "hgemm_f16acc_tflops": 9.78,
+      "speedup_vs_cublas": 0.531,
+      "max_abs_err": 0.00195
+    },
+    {
+      "m": 1024,
+      "n": 4096,
+      "k": 11008,
+      "cublas_ms": 5.8278,
+      "cublas_tflops": 15.84,
+      "hgemm_f16acc_ms": 8.6228,
+      "hgemm_f16acc_tflops": 10.71,
+      "speedup_vs_cublas": 0.676,
+      "max_abs_err": 0.00391
+    }
+  ]
+}

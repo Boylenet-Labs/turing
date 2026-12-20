@@ -1,0 +1,395 @@
+{
+  "meta": {
+    "device_name": "Tesla T4",
+    "compute_capability": "7.5",
+    "sm_count": 40,
+    "total_vram_mib": 15095.1,
+    "torch_version": "2.11.0+cu128",
+    "cuda_version": "12.8",
+    "patch_cubin_disabled": "0",
+    "compiler": "nvrtc",
+    "timestamp_utc": "2026-12-20T05:29:46Z"
+  },
+  "cublas_fp16_4096": [
+    {
+      "shape_m": 1,
+      "time_ms": 0.1819,
+      "memory_gbps": 184.54,
+      "compute_tops": 0.18
+    },
+    {
+      "shape_m": 8,
+      "time_ms": 0.2097,
+      "memory_gbps": 160.63,
+      "compute_tops": 1.28
+    },
+    {
+      "shape_m": 32,
+      "time_ms": 0.1493,
+      "memory_gbps": 228.23,
+      "compute_tops": 7.19
+    },
+    {
+      "shape_m": 128,
+      "time_ms": 0.1853,
+      "memory_gbps": 192.35,
+      "compute_tops": 23.17
+    },
+    {
+      "shape_m": 512,
+      "time_ms": 0.6473,
+      "memory_gbps": 64.79,
+      "compute_tops": 26.54
+    },
+    {
+      "shape_m": 2048,
+      "time_ms": 3.506,
+      "memory_gbps": 19.14,
+      "compute_tops": 19.6
+    }
+  ],
+  "rungs": {
+    "W8A16_m16n8k8": {
+      "correctness": {
+        "status": "PASS",
+        "cases_passed": 3,
+        "max_rel_error": 0.0
+      },
+      "benchmarks": [
+        {
+          "shape_m": 1,
+          "time_ms": 0.0948,
+          "memory_gbps": 177.38,
+          "compute_tops": 0.35
+        },
+        {
+          "shape_m": 8,
+          "time_ms": 0.0968,
+          "memory_gbps": 174.94,
+          "compute_tops": 2.77
+        },
+        {
+          "shape_m": 32,
+          "time_ms": 0.1057,
+          "memory_gbps": 163.82,
+          "compute_tops": 10.16
+        },
+        {
+          "shape_m": 128,
+          "time_ms": 0.2034,
+          "memory_gbps": 92.9,
+          "compute_tops": 21.12
+        },
+        {
+          "shape_m": 512,
+          "time_ms": 0.6171,
+          "memory_gbps": 40.81,
+          "compute_tops": 27.84
+        },
+        {
+          "shape_m": 2048,
+          "time_ms": 3.5563,
+          "memory_gbps": 14.16,
+          "compute_tops": 19.32
+        }
+      ]
+    },
+    "W4A16_f32acc_m16n8k8": {
+      "correctness": {
+        "status": "PASS",
+        "cases_passed": 3,
+        "max_rel_error": 0.0
+      },
+      "benchmarks": [
+        {
+          "shape_m": 1,
+          "time_ms": 0.0706,
+          "memory_gbps": 122.85,
+          "compute_tops": 0.48
+        },
+        {
+          "shape_m": 8,
+          "time_ms": 0.0732,
+          "memory_gbps": 120.19,
+          "compute_tops": 3.67
+        },
+        {
+          "shape_m": 32,
+          "time_ms": 0.102,
+          "memory_gbps": 90.06,
+          "compute_tops": 10.53
+        },
+        {
+          "shape_m": 128,
+          "time_ms": 0.1534,
+          "memory_gbps": 70.12,
+          "compute_tops": 27.99
+        },
+        {
+          "shape_m": 512,
+          "time_ms": 0.6823,
+          "memory_gbps": 24.99,
+          "compute_tops": 25.18
+        },
+        {
+          "shape_m": 2048,
+          "time_ms": 3.4317,
+          "memory_gbps": 12.3,
+          "compute_tops": 20.02
+        }
+      ]
+    },
+    "W4A16_f16acc_m16n8k8": {
+      "correctness": {
+        "status": "PASS",
+        "cases_passed": 3,
+        "max_rel_error": 0.0
+      },
+      "benchmarks": [
+        {
+          "shape_m": 1,
+          "time_ms": 0.0698,
+          "memory_gbps": 124.34,
+          "compute_tops": 0.48
+        },
+        {
+          "shape_m": 8,
+          "time_ms": 0.0693,
+          "memory_gbps": 126.9,
+          "compute_tops": 3.87
+        },
+        {
+          "shape_m": 32,
+          "time_ms": 0.0686,
+          "memory_gbps": 133.8,
+          "compute_tops": 15.64
+        },
+        {
+          "shape_m": 128,
+          "time_ms": 0.1622,
+          "memory_gbps": 66.31,
+          "compute_tops": 26.47
+        },
+        {
+          "shape_m": 512,
+          "time_ms": 0.6573,
+          "memory_gbps": 25.94,
+          "compute_tops": 26.14
+        },
+        {
+          "shape_m": 2048,
+          "time_ms": 3.2627,
+          "memory_gbps": 12.94,
+          "compute_tops": 21.06
+        }
+      ]
+    },
+    "MXFP4xFP16_m16n8k8": {
+      "correctness": {
+        "status": "PASS",
+        "cases_passed": 3,
+        "max_rel_error": 0.0
+      },
+      "benchmarks": [
+        {
+          "shape_m": 1,
+          "error": "NONFINITE_OUTPUT"
+        },
+        {
+          "shape_m": 8,
+          "error": "NONFINITE_OUTPUT"
+        },
+        {
+          "shape_m": 32,
+          "error": "NONFINITE_OUTPUT"
+        },
+        {
+          "shape_m": 128,
+          "error": "NONFINITE_OUTPUT"
+        },
+        {
+          "shape_m": 512,
+          "error": "NONFINITE_OUTPUT"
+        },
+        {
+          "shape_m": 2048,
+          "error": "NONFINITE_OUTPUT"
+        }
+      ]
+    },
+    "W8A8_m8n8k16": {
+      "correctness": {
+        "status": "PASS",
+        "cases_passed": 3,
+        "max_rel_error": 0.0
+      },
+      "benchmarks": [
+        {
+          "shape_m": 1,
+          "time_ms": 0.0943,
+          "memory_gbps": 178.33,
+          "compute_tops": 0.36
+        },
+        {
+          "shape_m": 8,
+          "time_ms": 0.0949,
+          "memory_gbps": 178.01,
+          "compute_tops": 2.83
+        },
+        {
+          "shape_m": 32,
+          "time_ms": 0.1112,
+          "memory_gbps": 154.57,
+          "compute_tops": 9.66
+        },
+        {
+          "shape_m": 128,
+          "time_ms": 0.1189,
+          "memory_gbps": 154.54,
+          "compute_tops": 36.13
+        },
+        {
+          "shape_m": 512,
+          "time_ms": 0.4223,
+          "memory_gbps": 54.68,
+          "compute_tops": 40.68
+        },
+        {
+          "shape_m": 2048,
+          "time_ms": 1.8147,
+          "memory_gbps": 23.13,
+          "compute_tops": 37.87
+        }
+      ]
+    },
+    "W4A8_m8n8k16": {
+      "correctness": {
+        "status": "PASS",
+        "cases_passed": 3,
+        "max_rel_error": 0.0
+      },
+      "benchmarks": [
+        {
+          "shape_m": 1,
+          "time_ms": 0.0785,
+          "memory_gbps": 110.52,
+          "compute_tops": 0.43
+        },
+        {
+          "shape_m": 8,
+          "time_ms": 0.0767,
+          "memory_gbps": 114.16,
+          "compute_tops": 3.5
+        },
+        {
+          "shape_m": 32,
+          "time_ms": 0.0619,
+          "memory_gbps": 146.25,
+          "compute_tops": 17.34
+        },
+        {
+          "shape_m": 128,
+          "time_ms": 0.1231,
+          "memory_gbps": 83.15,
+          "compute_tops": 34.9
+        },
+        {
+          "shape_m": 512,
+          "time_ms": 0.372,
+          "memory_gbps": 40.21,
+          "compute_tops": 46.19
+        },
+        {
+          "shape_m": 2048,
+          "time_ms": 1.8826,
+          "memory_gbps": 17.97,
+          "compute_tops": 36.5
+        }
+      ]
+    },
+    "W4A4_m8n8k32": {
+      "correctness": {
+        "status": "PASS",
+        "cases_passed": 3,
+        "max_rel_error": 0.0
+      },
+      "benchmarks": [
+        {
+          "shape_m": 1,
+          "time_ms": 0.0663,
+          "memory_gbps": 130.83,
+          "compute_tops": 0.51
+        },
+        {
+          "shape_m": 8,
+          "time_ms": 0.0625,
+          "memory_gbps": 139.92,
+          "compute_tops": 4.3
+        },
+        {
+          "shape_m": 32,
+          "time_ms": 0.0566,
+          "memory_gbps": 158.94,
+          "compute_tops": 18.98
+        },
+        {
+          "shape_m": 128,
+          "time_ms": 0.1211,
+          "memory_gbps": 82.46,
+          "compute_tops": 35.46
+        },
+        {
+          "shape_m": 512,
+          "time_ms": 0.3169,
+          "memory_gbps": 44.08,
+          "compute_tops": 54.21
+        },
+        {
+          "shape_m": 2048,
+          "time_ms": 1.4269,
+          "memory_gbps": 20.95,
+          "compute_tops": 48.16
+        }
+      ]
+    },
+    "MoE_W4A16_64E_top8": {
+      "correctness": {
+        "status": "PASS",
+        "cases_passed": 3,
+        "max_rel_error": 0.0
+      },
+      "benchmarks": [
+        {
+          "shape_m": 1,
+          "time_ms": 0.2175,
+          "memory_gbps": 159.26,
+          "compute_tops": 0.62
+        },
+        {
+          "shape_m": 8,
+          "time_ms": 1.4934,
+          "memory_gbps": 185.6,
+          "compute_tops": 0.72
+        },
+        {
+          "shape_m": 32,
+          "time_ms": 1.4427,
+          "memory_gbps": 192.79,
+          "compute_tops": 2.98
+        },
+        {
+          "shape_m": 128,
+          "time_ms": 1.5929,
+          "memory_gbps": 177.09,
+          "compute_tops": 10.79
+        },
+        {
+          "shape_m": 512,
+          "time_ms": 4.8543,
+          "memory_gbps": 61.35,
+          "compute_tops": 14.16
+        }
+      ]
+    }
+  }
+}
