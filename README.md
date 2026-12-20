@@ -2,6 +2,9 @@
 
 *Extending the useful life of Turing GPUs.*
 
+[![CI](https://github.com/mcboyle/boylenet-turing/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mcboyle/boylenet-turing/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+
 **Turing (`sm_75`) CUDA kernels, 25GbE `RoCEv2` KV-cache transport, upstream PR patches, and honest `NO-GO` proofs — backed by live silicon receipts from Tesla T4, GeForce RTX 2080 Ti, and Intel Arrow Lake Arc Vulkan 1.4.**
 
 No unverified numbers; synthetic KV slabs and fitted/extrapolated points are explicitly labeled alongside exact failure states (`MXFP4 NONFINITE_OUTPUT`, Triton 3.6 `CompilationError`, `OutOfResources` 98 KiB SMEM, `RLIMIT_MEMLOCK`, `SKIPPED_VRAM_SPILL`, `SKIPPED_THERMAL`, and `SageAttention NO-GO`). Results below are separated by workload class: **attention/GEMM kernels**, **synthetic 28-layer Transformers**, **pretrained models (`Qwen3-1.7B` / `Gemma-4-26B`)**, and **real serving engines (`vLLM`, `FreeToken`, `ExLlamaV3`, `Ollama`)**.
@@ -120,6 +123,13 @@ All Marathon V2 tracks (`P0-A` 3-way dual-GPU with `residual_ge80c_or_throttled_
 - [`mcboyle/boylenet-usbc-net`](https://github.com/mcboyle/boylenet-usbc-net) — High-throughput Linux xHCI Debug Capability (DbC) USB-C networking drivers, XDP forwarding, and 2-node bringup.
 - [`mcboyle/boylenet-multipath`](https://github.com/mcboyle/boylenet-multipath) — Asymmetric USB-C + Ethernet multipath MPTCP scheduler (`usbc_blest`), eBPF transparent upgrade, FRR OSPF/BFD templates, and `netns` harness.
 - [`mcboyle/boylenet-security-showcase`](https://github.com/mcboyle/boylenet-security-showcase) — Runtime DLP, AppArmor/bubblewrap containment, SHA-bound CI provenance gates, and upstream Linux `xhci_dbc` RCA (`Bugzilla #222348`).
+
+## Documentation & Governance
+
+- [Quick Start](docs/QUICKSTART.md)
+- [Hardware Compatibility](docs/HARDWARE_COMPATIBILITY.md)
+- [Changelog](CHANGELOG.md) · [Citation](CITATION.cff)
+- [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## License
 

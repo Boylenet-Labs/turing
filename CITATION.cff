@@ -1,0 +1,26 @@
+# Citation File Format (CFF) 1.2.0
+# After organization transfer, update repository-code and url to https://github.com/Boylenet-Labs/boylenet-turing
+# Set `date-released` when tagging v0.1.0.
+cff-version: 1.2.0
+title: "Boylenet Turing"
+message: "If you use Boylenet Turing in research, benchmarks, or engineering work, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Boyle
+    given-names: Matthew
+    affiliation: "Boylenet Labs"
+repository-code: "https://github.com/mcboyle/boylenet-turing"
+url: "https://github.com/mcboyle/boylenet-turing"
+abstract: "Turing (sm_75) CUDA kernels for Tesla T4 and RTX 2080 Ti GPUs, 25GbE RoCEv2 KV-cache transport prototypes, Rust KV-slab codec tests, reproducible silicon benchmark receipts, and preserved NO-GO failure proofs."
+keywords:
+  - cuda
+  - turing
+  - sm-75
+  - triton
+  - llm-inference
+  - rocev2
+  - rust
+  - benchmarking
+  - reproducibility
+license: Apache-2.0
+version: "0.1.0"
