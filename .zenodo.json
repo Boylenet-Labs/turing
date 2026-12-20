@@ -32,5 +32,5 @@
       "resource_type": "software"
     }
   ],
-  "notes": "Zenodo archival metadata for Boylenet-Labs/turing release v1.0.0 (transferred and renamed from mcboyle/boylenet-turing; includes PR #4 repository maturity pack from 7bacec804802da121fc24d3f87fcd4bcf1a59059 on top of 34358e5615598cd656ec23644a4ec391612fdafb; 52/52 JSON receipt SHA-256s verified plus freetoken_offload_2080ti.txt)."
+  "notes": "Zenodo archival metadata for Boylenet-Labs/turing release v1.0.0 (includes PR #4 repository maturity pack from 7bacec804802da121fc24d3f87fcd4bcf1a59059 on top of 34358e5615598cd656ec23644a4ec391612fdafb; 52/52 JSON receipt SHA-256s verified plus freetoken_offload_2080ti.txt)."
 }

@@ -53,7 +53,7 @@
       "source": "p1b_rdma_sync_window.json (bd_roce_kv_xfer wire_gbps median)"
     },
     "roce_mag_kv_slots8": {
-      "label": "mag-roce-kv-bench RDMA (slots=8, SHA-256 verified, .125->.228)",
+      "label": "mag-roce-kv-bench RDMA (slots=8, SHA-256 verified, node-a->node-b)",
       "gbps": {
         "fp16": 5.4459,
         "k8v4": 6.28,
@@ -63,7 +63,7 @@
       "source": "p1b_tcp_vs_rdma_equiv.json"
     },
     "roce_mag_kv_slots64": {
-      "label": "mag-roce-kv-bench RDMA (slots=64, SHA-256 verified, .125->.228)",
+      "label": "mag-roce-kv-bench RDMA (slots=64, SHA-256 verified, node-a->node-b)",
       "gbps": {
         "fp16": 5.8146,
         "k8v4": 6.1812,
@@ -73,7 +73,7 @@
       "source": "p1b_tcp_vs_rdma_equiv.json (slots=64 diagnostic)"
     },
     "tcp_iperf3_1stream": {
-      "label": "Raw kernel TCP 1-stream (iperf3 MTU 9000, .125->.228)",
+      "label": "Raw kernel TCP 1-stream (iperf3 MTU 9000, node-a->node-b)",
       "gbps": {
         "fp16": 15.9692,
         "k8v4": 15.9692,
@@ -83,7 +83,7 @@
       "source": "p1b_tcp_vs_rdma_equiv.json (iperf3 P=1)"
     },
     "tcp_iperf3_4stream": {
-      "label": "Raw kernel TCP 4-stream (iperf3 MTU 9000, .125->.228)",
+      "label": "Raw kernel TCP 4-stream (iperf3 MTU 9000, node-a->node-b)",
       "gbps": {
         "fp16": 24.3605,
         "k8v4": 24.3605,
@@ -93,7 +93,7 @@
       "source": "p1b_tcp_vs_rdma_equiv.json (iperf3 P=4)"
     },
     "tcp_mag_kv_slots8": {
-      "label": "mag-roce-kv-bench TCP (blocking + double SHA-256, .125->.228)",
+      "label": "mag-roce-kv-bench TCP (blocking + double SHA-256, node-a->node-b)",
       "gbps": {
         "fp16": 0.5436,
         "k8v4": 0.5774,

@@ -15,7 +15,7 @@
     "common_window_rule": "[max(start_p1, start_p2) + 2.0s, min(end_p1, end_p2) - 2.0s]",
     "round_mixing": "FORBIDDEN",
     "safety_gate": "apc_1500 < 85%",
-    "note_125_background_load": "192.0.2.3 observed with active external cicc/python compilation jobs (~268% CPU) causing outbound DMA throttling (~15.5-19.2 Gbps) on .125->.228; reversing Pair 2 to .228->.125 restores 24.50 Gbps!"
+    "note_node_a_background_load": "192.0.2.3 observed with active external cicc/python compilation jobs (~268% CPU) causing outbound DMA throttling (~15.5-19.2 Gbps) on node-a->node-b; reversing Pair 2 to node-b->node-a restores 24.50 Gbps!"
   },
   "pre_power": {
     "ts_utc": "2026-12-20T14:36:56Z",
@@ -181,7 +181,7 @@
             "aggregate_rx_hw_gbps": 41.0617
           },
           "pair1": {
-            "name": "pair1_72_to_220",
+            "name": "pair1_node_c_to_node_d",
             "client_rc": 0,
             "server_rc": 0,
             "ib_write_bw_avg_gbps": 24.51,
@@ -222,7 +222,7 @@
             }
           },
           "pair2": {
-            "name": "pair2_125_to_228",
+            "name": "pair2_node_a_to_node_b",
             "client_rc": 0,
             "server_rc": 0,
             "ib_write_bw_avg_gbps": 15.2,
@@ -514,7 +514,7 @@
             "aggregate_rx_hw_gbps": 40.3265
           },
           "pair1": {
-            "name": "pair1_72_to_220",
+            "name": "pair1_node_c_to_node_d",
             "client_rc": 0,
             "server_rc": 0,
             "ib_write_bw_avg_gbps": 24.51,
@@ -555,7 +555,7 @@
             }
           },
           "pair2": {
-            "name": "pair2_125_to_228",
+            "name": "pair2_node_a_to_node_b",
             "client_rc": 0,
             "server_rc": 0,
             "ib_write_bw_avg_gbps": 14.97,
@@ -847,7 +847,7 @@
             "aggregate_rx_hw_gbps": 43.516
           },
           "pair1": {
-            "name": "pair1_72_to_220",
+            "name": "pair1_node_c_to_node_d",
             "client_rc": 0,
             "server_rc": 0,
             "ib_write_bw_avg_gbps": 24.51,
@@ -888,7 +888,7 @@
             }
           },
           "pair2": {
-            "name": "pair2_125_to_228",
+            "name": "pair2_node_a_to_node_b",
             "client_rc": 0,
             "server_rc": 0,
             "ib_write_bw_avg_gbps": 18.84,
@@ -1198,7 +1198,7 @@
             "aggregate_rx_hw_gbps": 49.7048
           },
           "pair1": {
-            "name": "pair1_72_to_220",
+            "name": "pair1_node_c_to_node_d",
             "client_rc": 0,
             "server_rc": 0,
             "ib_write_bw_avg_gbps": 24.51,
@@ -1239,7 +1239,7 @@
             }
           },
           "pair2": {
-            "name": "pair2_228_to_125",
+            "name": "pair2_node_b_to_node_a",
             "client_rc": 0,
             "server_rc": 0,
             "ib_write_bw_avg_gbps": 24.5,
@@ -1531,7 +1531,7 @@
             "aggregate_rx_hw_gbps": 49.6632
           },
           "pair1": {
-            "name": "pair1_72_to_220",
+            "name": "pair1_node_c_to_node_d",
             "client_rc": 0,
             "server_rc": 0,
             "ib_write_bw_avg_gbps": 24.51,
@@ -1572,7 +1572,7 @@
             }
           },
           "pair2": {
-            "name": "pair2_228_to_125",
+            "name": "pair2_node_b_to_node_a",
             "client_rc": 0,
             "server_rc": 0,
             "ib_write_bw_avg_gbps": 24.47,
@@ -1864,7 +1864,7 @@
             "aggregate_rx_hw_gbps": 49.6665
           },
           "pair1": {
-            "name": "pair1_72_to_220",
+            "name": "pair1_node_c_to_node_d",
             "client_rc": 0,
             "server_rc": 0,
             "ib_write_bw_avg_gbps": 24.51,
@@ -1905,7 +1905,7 @@
             }
           },
           "pair2": {
-            "name": "pair2_228_to_125",
+            "name": "pair2_node_b_to_node_a",
             "client_rc": 0,
             "server_rc": 0,
             "ib_write_bw_avg_gbps": 24.47,
@@ -2246,7 +2246,7 @@
             "aggregate_rx_hw_gbps": 14.5404
           },
           "pair1": {
-            "pair": "pair1_72_to_220",
+            "pair": "pair1_node_c_to_node_d",
             "transfers_attempted": 4,
             "transfers_ok": 4,
             "recv_ok_count": 4,
@@ -2357,7 +2357,7 @@
             ]
           },
           "pair2": {
-            "pair": "pair2_125_to_228",
+            "pair": "pair2_node_a_to_node_b",
             "transfers_attempted": 2,
             "transfers_ok": 2,
             "recv_ok_count": 2,
@@ -2712,7 +2712,7 @@
             "aggregate_rx_hw_gbps": 14.3363
           },
           "pair1": {
-            "pair": "pair1_72_to_220",
+            "pair": "pair1_node_c_to_node_d",
             "transfers_attempted": 4,
             "transfers_ok": 4,
             "recv_ok_count": 4,
@@ -2823,7 +2823,7 @@
             ]
           },
           "pair2": {
-            "pair": "pair2_125_to_228",
+            "pair": "pair2_node_a_to_node_b",
             "transfers_attempted": 2,
             "transfers_ok": 2,
             "recv_ok_count": 2,
@@ -3191,7 +3191,7 @@
             "aggregate_rx_hw_gbps": 14.3769
           },
           "pair1": {
-            "pair": "pair1_72_to_220",
+            "pair": "pair1_node_c_to_node_d",
             "transfers_attempted": 4,
             "transfers_ok": 4,
             "recv_ok_count": 4,
@@ -3302,7 +3302,7 @@
             ]
           },
           "pair2": {
-            "pair": "pair2_125_to_228",
+            "pair": "pair2_node_a_to_node_b",
             "transfers_attempted": 2,
             "transfers_ok": 2,
             "recv_ok_count": 2,
@@ -3678,7 +3678,7 @@
             "aggregate_rx_hw_gbps": 17.3067
           },
           "pair1": {
-            "pair": "pair1_72_to_220",
+            "pair": "pair1_node_c_to_node_d",
             "transfers_attempted": 4,
             "transfers_ok": 4,
             "recv_ok_count": 4,
@@ -3789,7 +3789,7 @@
             ]
           },
           "pair2": {
-            "pair": "pair2_228_to_125",
+            "pair": "pair2_node_b_to_node_a",
             "transfers_attempted": 2,
             "transfers_ok": 2,
             "recv_ok_count": 2,
@@ -4131,7 +4131,7 @@
             "aggregate_rx_hw_gbps": 18.2824
           },
           "pair1": {
-            "pair": "pair1_72_to_220",
+            "pair": "pair1_node_c_to_node_d",
             "transfers_attempted": 4,
             "transfers_ok": 4,
             "recv_ok_count": 4,
@@ -4242,7 +4242,7 @@
             ]
           },
           "pair2": {
-            "pair": "pair2_228_to_125",
+            "pair": "pair2_node_b_to_node_a",
             "transfers_attempted": 2,
             "transfers_ok": 2,
             "recv_ok_count": 2,
@@ -4597,7 +4597,7 @@
             "aggregate_rx_hw_gbps": 17.9298
           },
           "pair1": {
-            "pair": "pair1_72_to_220",
+            "pair": "pair1_node_c_to_node_d",
             "transfers_attempted": 4,
             "transfers_ok": 4,
             "recv_ok_count": 4,
@@ -4708,7 +4708,7 @@
             ]
           },
           "pair2": {
-            "pair": "pair2_228_to_125",
+            "pair": "pair2_node_b_to_node_a",
             "transfers_attempted": 2,
             "transfers_ok": 2,
             "recv_ok_count": 2,
