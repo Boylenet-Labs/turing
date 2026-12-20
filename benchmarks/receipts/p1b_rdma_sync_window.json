@@ -2,10 +2,10 @@
   "schema": "bd.p1b.rdma_sync_common_window.v2",
   "started_utc": "2026-12-20T14:36:55Z",
   "host_loadavg_pre": {
-    "192.0.2.72": "0.32 0.27 0.20",
-    "192.0.2.220": "0.05 0.07 0.08",
-    "192.0.2.125": "3.84 5.82 3.63",
-    "192.0.2.228": "1.74 1.44 0.91"
+    "192.0.2.1": "0.32 0.27 0.20",
+    "192.0.2.2": "0.05 0.07 0.08",
+    "192.0.2.3": "3.84 5.82 3.63",
+    "192.0.2.4": "1.74 1.44 0.91"
   },
   "methodology": {
     "duration_target_s": 12,
@@ -15,7 +15,7 @@
     "common_window_rule": "[max(start_p1, start_p2) + 2.0s, min(end_p1, end_p2) - 2.0s]",
     "round_mixing": "FORBIDDEN",
     "safety_gate": "apc_1500 < 85%",
-    "note_125_background_load": "192.0.2.125 observed with active external cicc/python compilation jobs (~268% CPU) causing outbound DMA throttling (~15.5-19.2 Gbps) on .125->.228; reversing Pair 2 to .228->.125 restores 24.50 Gbps!"
+    "note_125_background_load": "192.0.2.3 observed with active external cicc/python compilation jobs (~268% CPU) causing outbound DMA throttling (~15.5-19.2 Gbps) on .125->.228; reversing Pair 2 to .228->.125 restores 24.50 Gbps!"
   },
   "pre_power": {
     "ts_utc": "2026-12-20T14:36:56Z",
@@ -24,14 +24,13 @@
     "apc_1500_pct": 74.0,
     "cyberpower_1500_pct": 34.0,
     "node_watts": {
-      "ai-srv01": 31.66,
-      "t4-node-b": 31.22,
-      "ai-infer01": 32.18,
-      "ai-ollama01": 14.26
+      "rdma-host-1": 31.66,
+      "t4-node-b": 14.26,
+      "t4-node-a": 32.18
     }
   },
   "ib_write_bw_sustained": {
-    "orig_72_220__125_228": {
+    "orig_pair1_pair2": {
       "summary": {
         "valid_rounds": 3,
         "total_rounds": 3,
@@ -58,10 +57,9 @@
             "apc_1500_pct": 74.0,
             "cyberpower_1500_pct": 34.0,
             "node_watts": {
-              "ai-srv01": 31.66,
-              "t4-node-b": 31.22,
-              "ai-infer01": 32.18,
-              "ai-ollama01": 14.26
+              "rdma-host-1": 31.66,
+              "t4-node-b": 14.26,
+              "t4-node-a": 32.18
             }
           },
           "power_during": [
@@ -72,10 +70,9 @@
               "apc_1500_pct": 74.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.66,
-                "t4-node-b": 31.22,
-                "ai-infer01": 32.18,
-                "ai-ollama01": 14.26
+                "rdma-host-1": 31.66,
+                "t4-node-b": 14.26,
+                "t4-node-a": 32.18
               }
             },
             {
@@ -85,10 +82,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.76,
-                "t4-node-b": 31.26,
-                "ai-infer01": 32.08,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.76,
+                "t4-node-b": 14.35,
+                "t4-node-a": 32.08
               }
             },
             {
@@ -98,10 +94,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.76,
-                "t4-node-b": 31.26,
-                "ai-infer01": 32.08,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.76,
+                "t4-node-b": 14.35,
+                "t4-node-a": 32.08
               }
             },
             {
@@ -111,10 +106,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.76,
-                "t4-node-b": 31.26,
-                "ai-infer01": 32.08,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.76,
+                "t4-node-b": 14.35,
+                "t4-node-a": 32.08
               }
             },
             {
@@ -124,10 +118,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.76,
-                "t4-node-b": 31.26,
-                "ai-infer01": 32.08,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.76,
+                "t4-node-b": 14.35,
+                "t4-node-a": 32.08
               }
             },
             {
@@ -137,10 +130,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
-                "ai-srv01": 31.64,
-                "t4-node-b": 31.3,
-                "ai-infer01": 42.6,
-                "ai-ollama01": 14.26
+                "rdma-host-1": 31.64,
+                "t4-node-b": 14.26,
+                "t4-node-a": 42.6
               }
             }
           ],
@@ -151,10 +143,9 @@
             "apc_1500_pct": 75.0,
             "cyberpower_1500_pct": 35.0,
             "node_watts": {
-              "ai-srv01": 31.64,
-              "t4-node-b": 31.3,
-              "ai-infer01": 42.6,
-              "ai-ollama01": 14.26
+              "rdma-host-1": 31.64,
+              "t4-node-b": 14.26,
+              "t4-node-a": 42.6
             }
           },
           "common_window": {
@@ -391,10 +382,9 @@
             "apc_1500_pct": 75.0,
             "cyberpower_1500_pct": 35.0,
             "node_watts": {
-              "ai-srv01": 31.64,
-              "t4-node-b": 31.3,
-              "ai-infer01": 42.6,
-              "ai-ollama01": 14.26
+              "rdma-host-1": 31.64,
+              "t4-node-b": 14.26,
+              "t4-node-a": 42.6
             }
           },
           "power_during": [
@@ -405,10 +395,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
-                "ai-srv01": 31.64,
-                "t4-node-b": 31.3,
-                "ai-infer01": 42.6,
-                "ai-ollama01": 14.26
+                "rdma-host-1": 31.64,
+                "t4-node-b": 14.26,
+                "t4-node-a": 42.6
               }
             },
             {
@@ -418,10 +407,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
-                "ai-srv01": 31.64,
-                "t4-node-b": 31.3,
-                "ai-infer01": 42.6,
-                "ai-ollama01": 14.26
+                "rdma-host-1": 31.64,
+                "t4-node-b": 14.26,
+                "t4-node-a": 42.6
               }
             },
             {
@@ -431,10 +419,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
-                "ai-srv01": 31.64,
-                "t4-node-b": 31.3,
-                "ai-infer01": 42.6,
-                "ai-ollama01": 14.26
+                "rdma-host-1": 31.64,
+                "t4-node-b": 14.26,
+                "t4-node-a": 42.6
               }
             },
             {
@@ -444,10 +431,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
-                "ai-srv01": 31.76,
-                "t4-node-b": 31.34,
-                "ai-infer01": 52.9,
-                "ai-ollama01": 14.27
+                "rdma-host-1": 31.76,
+                "t4-node-b": 14.27,
+                "t4-node-a": 52.9
               }
             },
             {
@@ -457,10 +443,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
-                "ai-srv01": 31.76,
-                "t4-node-b": 31.34,
-                "ai-infer01": 52.9,
-                "ai-ollama01": 14.27
+                "rdma-host-1": 31.76,
+                "t4-node-b": 14.27,
+                "t4-node-a": 52.9
               }
             },
             {
@@ -470,10 +455,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
-                "ai-srv01": 31.76,
-                "t4-node-b": 31.34,
-                "ai-infer01": 52.9,
-                "ai-ollama01": 14.27
+                "rdma-host-1": 31.76,
+                "t4-node-b": 14.27,
+                "t4-node-a": 52.9
               }
             }
           ],
@@ -484,10 +468,9 @@
             "apc_1500_pct": 75.0,
             "cyberpower_1500_pct": 35.0,
             "node_watts": {
-              "ai-srv01": 31.76,
-              "t4-node-b": 31.34,
-              "ai-infer01": 52.9,
-              "ai-ollama01": 14.27
+              "rdma-host-1": 31.76,
+              "t4-node-b": 14.27,
+              "t4-node-a": 52.9
             }
           },
           "common_window": {
@@ -724,10 +707,9 @@
             "apc_1500_pct": 75.0,
             "cyberpower_1500_pct": 34.0,
             "node_watts": {
-              "ai-srv01": 31.74,
-              "t4-node-b": 31.28,
-              "ai-infer01": 32.84,
-              "ai-ollama01": 14.26
+              "rdma-host-1": 31.74,
+              "t4-node-b": 14.26,
+              "t4-node-a": 32.84
             }
           },
           "power_during": [
@@ -738,10 +720,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.74,
-                "t4-node-b": 31.28,
-                "ai-infer01": 32.84,
-                "ai-ollama01": 14.26
+                "rdma-host-1": 31.74,
+                "t4-node-b": 14.26,
+                "t4-node-a": 32.84
               }
             },
             {
@@ -751,10 +732,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.74,
-                "t4-node-b": 31.28,
-                "ai-infer01": 32.84,
-                "ai-ollama01": 14.26
+                "rdma-host-1": 31.74,
+                "t4-node-b": 14.26,
+                "t4-node-a": 32.84
               }
             },
             {
@@ -764,10 +744,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.74,
-                "t4-node-b": 31.28,
-                "ai-infer01": 32.84,
-                "ai-ollama01": 14.26
+                "rdma-host-1": 31.74,
+                "t4-node-b": 14.26,
+                "t4-node-a": 32.84
               }
             },
             {
@@ -777,10 +756,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.74,
-                "t4-node-b": 31.28,
-                "ai-infer01": 32.84,
-                "ai-ollama01": 14.26
+                "rdma-host-1": 31.74,
+                "t4-node-b": 14.26,
+                "t4-node-a": 32.84
               }
             },
             {
@@ -790,10 +768,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.74,
-                "t4-node-b": 31.28,
-                "ai-infer01": 32.84,
-                "ai-ollama01": 14.26
+                "rdma-host-1": 31.74,
+                "t4-node-b": 14.26,
+                "t4-node-a": 32.84
               }
             },
             {
@@ -803,10 +780,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 37.0,
               "node_watts": {
-                "ai-srv01": 31.64,
-                "t4-node-b": 31.25,
-                "ai-infer01": 32.47,
-                "ai-ollama01": 14.26
+                "rdma-host-1": 31.64,
+                "t4-node-b": 14.26,
+                "t4-node-a": 32.47
               }
             }
           ],
@@ -817,10 +793,9 @@
             "apc_1500_pct": 75.0,
             "cyberpower_1500_pct": 37.0,
             "node_watts": {
-              "ai-srv01": 31.64,
-              "t4-node-b": 31.25,
-              "ai-infer01": 32.47,
-              "ai-ollama01": 14.26
+              "rdma-host-1": 31.64,
+              "t4-node-b": 14.26,
+              "t4-node-a": 32.47
             }
           },
           "common_window": {
@@ -1048,7 +1023,7 @@
         }
       ]
     },
-    "clean_72_220__228_125": {
+    "clean_pair1_pair2": {
       "summary": {
         "valid_rounds": 3,
         "total_rounds": 3,
@@ -1075,10 +1050,9 @@
             "apc_1500_pct": 75.0,
             "cyberpower_1500_pct": 37.0,
             "node_watts": {
-              "ai-srv01": 31.64,
-              "t4-node-b": 31.25,
-              "ai-infer01": 32.47,
-              "ai-ollama01": 14.26
+              "rdma-host-1": 31.64,
+              "t4-node-b": 14.26,
+              "t4-node-a": 32.47
             }
           },
           "power_during": [
@@ -1089,10 +1063,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 37.0,
               "node_watts": {
-                "ai-srv01": 31.64,
-                "t4-node-b": 31.25,
-                "ai-infer01": 32.47,
-                "ai-ollama01": 14.26
+                "rdma-host-1": 31.64,
+                "t4-node-b": 14.26,
+                "t4-node-a": 32.47
               }
             },
             {
@@ -1102,10 +1075,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 37.0,
               "node_watts": {
-                "ai-srv01": 31.64,
-                "t4-node-b": 31.25,
-                "ai-infer01": 32.47,
-                "ai-ollama01": 14.26
+                "rdma-host-1": 31.64,
+                "t4-node-b": 14.26,
+                "t4-node-a": 32.47
               }
             },
             {
@@ -1115,10 +1087,9 @@
               "apc_1500_pct": 76.0,
               "cyberpower_1500_pct": 33.0,
               "node_watts": {
-                "ai-srv01": 31.76,
-                "t4-node-b": 31.28,
-                "ai-infer01": 32.28,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.76,
+                "t4-node-b": 14.35,
+                "t4-node-a": 32.28
               }
             },
             {
@@ -1128,10 +1099,9 @@
               "apc_1500_pct": 76.0,
               "cyberpower_1500_pct": 33.0,
               "node_watts": {
-                "ai-srv01": 31.76,
-                "t4-node-b": 31.28,
-                "ai-infer01": 32.28,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.76,
+                "t4-node-b": 14.35,
+                "t4-node-a": 32.28
               }
             },
             {
@@ -1141,10 +1111,9 @@
               "apc_1500_pct": 76.0,
               "cyberpower_1500_pct": 33.0,
               "node_watts": {
-                "ai-srv01": 31.76,
-                "t4-node-b": 31.28,
-                "ai-infer01": 32.28,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.76,
+                "t4-node-b": 14.35,
+                "t4-node-a": 32.28
               }
             },
             {
@@ -1154,10 +1123,9 @@
               "apc_1500_pct": 76.0,
               "cyberpower_1500_pct": 33.0,
               "node_watts": {
-                "ai-srv01": 31.76,
-                "t4-node-b": 31.28,
-                "ai-infer01": 32.28,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.76,
+                "t4-node-b": 14.35,
+                "t4-node-a": 32.28
               }
             }
           ],
@@ -1168,10 +1136,9 @@
             "apc_1500_pct": 76.0,
             "cyberpower_1500_pct": 33.0,
             "node_watts": {
-              "ai-srv01": 31.76,
-              "t4-node-b": 31.28,
-              "ai-infer01": 32.28,
-              "ai-ollama01": 14.35
+              "rdma-host-1": 31.76,
+              "t4-node-b": 14.35,
+              "t4-node-a": 32.28
             }
           },
           "common_window": {
@@ -1408,10 +1375,9 @@
             "apc_1500_pct": 76.0,
             "cyberpower_1500_pct": 33.0,
             "node_watts": {
-              "ai-srv01": 31.76,
-              "t4-node-b": 31.3,
-              "ai-infer01": 31.98,
-              "ai-ollama01": 14.35
+              "rdma-host-1": 31.76,
+              "t4-node-b": 14.35,
+              "t4-node-a": 31.98
             }
           },
           "power_during": [
@@ -1422,10 +1388,9 @@
               "apc_1500_pct": 76.0,
               "cyberpower_1500_pct": 33.0,
               "node_watts": {
-                "ai-srv01": 31.76,
-                "t4-node-b": 31.3,
-                "ai-infer01": 31.98,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.76,
+                "t4-node-b": 14.35,
+                "t4-node-a": 31.98
               }
             },
             {
@@ -1435,10 +1400,9 @@
               "apc_1500_pct": 76.0,
               "cyberpower_1500_pct": 33.0,
               "node_watts": {
-                "ai-srv01": 31.76,
-                "t4-node-b": 31.3,
-                "ai-infer01": 31.98,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.76,
+                "t4-node-b": 14.35,
+                "t4-node-a": 31.98
               }
             },
             {
@@ -1448,10 +1412,9 @@
               "apc_1500_pct": 76.0,
               "cyberpower_1500_pct": 33.0,
               "node_watts": {
-                "ai-srv01": 31.76,
-                "t4-node-b": 31.3,
-                "ai-infer01": 31.98,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.76,
+                "t4-node-b": 14.35,
+                "t4-node-a": 31.98
               }
             },
             {
@@ -1461,10 +1424,9 @@
               "apc_1500_pct": 76.0,
               "cyberpower_1500_pct": 33.0,
               "node_watts": {
-                "ai-srv01": 31.74,
-                "t4-node-b": 31.28,
-                "ai-infer01": 31.89,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.74,
+                "t4-node-b": 14.35,
+                "t4-node-a": 31.89
               }
             },
             {
@@ -1474,10 +1436,9 @@
               "apc_1500_pct": 76.0,
               "cyberpower_1500_pct": 33.0,
               "node_watts": {
-                "ai-srv01": 31.74,
-                "t4-node-b": 31.28,
-                "ai-infer01": 31.89,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.74,
+                "t4-node-b": 14.35,
+                "t4-node-a": 31.89
               }
             },
             {
@@ -1487,10 +1448,9 @@
               "apc_1500_pct": 76.0,
               "cyberpower_1500_pct": 33.0,
               "node_watts": {
-                "ai-srv01": 31.74,
-                "t4-node-b": 31.28,
-                "ai-infer01": 31.89,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.74,
+                "t4-node-b": 14.35,
+                "t4-node-a": 31.89
               }
             }
           ],
@@ -1501,10 +1461,9 @@
             "apc_1500_pct": 76.0,
             "cyberpower_1500_pct": 33.0,
             "node_watts": {
-              "ai-srv01": 31.74,
-              "t4-node-b": 31.28,
-              "ai-infer01": 31.89,
-              "ai-ollama01": 14.35
+              "rdma-host-1": 31.74,
+              "t4-node-b": 14.35,
+              "t4-node-a": 31.89
             }
           },
           "common_window": {
@@ -1741,10 +1700,9 @@
             "apc_1500_pct": 76.0,
             "cyberpower_1500_pct": 33.0,
             "node_watts": {
-              "ai-srv01": 31.74,
-              "t4-node-b": 31.28,
-              "ai-infer01": 31.89,
-              "ai-ollama01": 14.35
+              "rdma-host-1": 31.74,
+              "t4-node-b": 14.35,
+              "t4-node-a": 31.89
             }
           },
           "power_during": [
@@ -1755,10 +1713,9 @@
               "apc_1500_pct": 76.0,
               "cyberpower_1500_pct": 33.0,
               "node_watts": {
-                "ai-srv01": 31.74,
-                "t4-node-b": 31.28,
-                "ai-infer01": 31.89,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.74,
+                "t4-node-b": 14.35,
+                "t4-node-a": 31.89
               }
             },
             {
@@ -1768,10 +1725,9 @@
               "apc_1500_pct": 76.0,
               "cyberpower_1500_pct": 33.0,
               "node_watts": {
-                "ai-srv01": 31.74,
-                "t4-node-b": 31.28,
-                "ai-infer01": 31.89,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.74,
+                "t4-node-b": 14.35,
+                "t4-node-a": 31.89
               }
             },
             {
@@ -1781,10 +1737,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.76,
-                "t4-node-b": 31.24,
-                "ai-infer01": 49.4,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.76,
+                "t4-node-b": 14.35,
+                "t4-node-a": 49.4
               }
             },
             {
@@ -1794,10 +1749,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.76,
-                "t4-node-b": 31.24,
-                "ai-infer01": 49.4,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.76,
+                "t4-node-b": 14.35,
+                "t4-node-a": 49.4
               }
             },
             {
@@ -1807,10 +1761,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.76,
-                "t4-node-b": 31.24,
-                "ai-infer01": 49.4,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.76,
+                "t4-node-b": 14.35,
+                "t4-node-a": 49.4
               }
             },
             {
@@ -1820,10 +1773,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.74,
-                "t4-node-b": 31.26,
-                "ai-infer01": 34.1,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.74,
+                "t4-node-b": 14.35,
+                "t4-node-a": 34.1
               }
             }
           ],
@@ -1834,10 +1786,9 @@
             "apc_1500_pct": 75.0,
             "cyberpower_1500_pct": 34.0,
             "node_watts": {
-              "ai-srv01": 31.74,
-              "t4-node-b": 31.26,
-              "ai-infer01": 34.1,
-              "ai-ollama01": 14.35
+              "rdma-host-1": 31.74,
+              "t4-node-b": 14.35,
+              "t4-node-a": 34.1
             }
           },
           "common_window": {
@@ -2067,7 +2018,7 @@
     }
   },
   "bd_roce_kv_xfer_crc32c_sustained": {
-    "orig_72_220__125_228": {
+    "orig_pair1_pair2": {
       "payload_bytes": 4294967296,
       "summary": {
         "valid_rounds": 3,
@@ -2097,10 +2048,9 @@
             "apc_1500_pct": 74.0,
             "cyberpower_1500_pct": 34.0,
             "node_watts": {
-              "ai-srv01": 31.66,
-              "t4-node-b": 31.32,
-              "ai-infer01": 32.08,
-              "ai-ollama01": 14.34
+              "rdma-host-1": 31.66,
+              "t4-node-b": 14.34,
+              "t4-node-a": 32.08
             }
           },
           "power_during": [
@@ -2111,10 +2061,9 @@
               "apc_1500_pct": 74.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.66,
-                "t4-node-b": 31.32,
-                "ai-infer01": 32.08,
-                "ai-ollama01": 14.34
+                "rdma-host-1": 31.66,
+                "t4-node-b": 14.34,
+                "t4-node-a": 32.08
               }
             },
             {
@@ -2124,10 +2073,9 @@
               "apc_1500_pct": 74.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.66,
-                "t4-node-b": 31.32,
-                "ai-infer01": 32.08,
-                "ai-ollama01": 14.34
+                "rdma-host-1": 31.66,
+                "t4-node-b": 14.34,
+                "t4-node-a": 32.08
               }
             },
             {
@@ -2137,10 +2085,9 @@
               "apc_1500_pct": 74.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.66,
-                "t4-node-b": 31.32,
-                "ai-infer01": 32.08,
-                "ai-ollama01": 14.34
+                "rdma-host-1": 31.66,
+                "t4-node-b": 14.34,
+                "t4-node-a": 32.08
               }
             },
             {
@@ -2150,10 +2097,9 @@
               "apc_1500_pct": 73.0,
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
-                "ai-srv01": 31.64,
-                "t4-node-b": 31.26,
-                "ai-infer01": 31.89,
-                "ai-ollama01": 14.36
+                "rdma-host-1": 31.64,
+                "t4-node-b": 14.36,
+                "t4-node-a": 31.89
               }
             },
             {
@@ -2163,10 +2109,9 @@
               "apc_1500_pct": 73.0,
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
-                "ai-srv01": 31.64,
-                "t4-node-b": 31.26,
-                "ai-infer01": 31.89,
-                "ai-ollama01": 14.36
+                "rdma-host-1": 31.64,
+                "t4-node-b": 14.36,
+                "t4-node-a": 31.89
               }
             },
             {
@@ -2176,10 +2121,9 @@
               "apc_1500_pct": 73.0,
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
-                "ai-srv01": 31.64,
-                "t4-node-b": 31.26,
-                "ai-infer01": 31.89,
-                "ai-ollama01": 14.36
+                "rdma-host-1": 31.64,
+                "t4-node-b": 14.36,
+                "t4-node-a": 31.89
               }
             },
             {
@@ -2189,10 +2133,9 @@
               "apc_1500_pct": 73.0,
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
-                "ai-srv01": 31.64,
-                "t4-node-b": 31.26,
-                "ai-infer01": 31.89,
-                "ai-ollama01": 14.36
+                "rdma-host-1": 31.64,
+                "t4-node-b": 14.36,
+                "t4-node-a": 31.89
               }
             },
             {
@@ -2202,10 +2145,9 @@
               "apc_1500_pct": 73.0,
               "cyberpower_1500_pct": 36.0,
               "node_watts": {
-                "ai-srv01": 31.66,
-                "t4-node-b": 31.24,
-                "ai-infer01": 57.64,
-                "ai-ollama01": 14.36
+                "rdma-host-1": 31.66,
+                "t4-node-b": 14.36,
+                "t4-node-a": 57.64
               }
             }
           ],
@@ -2216,10 +2158,9 @@
             "apc_1500_pct": 73.0,
             "cyberpower_1500_pct": 36.0,
             "node_watts": {
-              "ai-srv01": 31.66,
-              "t4-node-b": 31.24,
-              "ai-infer01": 57.64,
-              "ai-ollama01": 14.36
+              "rdma-host-1": 31.66,
+              "t4-node-b": 14.36,
+              "t4-node-a": 57.64
             }
           },
           "common_window": {
@@ -2576,10 +2517,9 @@
             "apc_1500_pct": 73.0,
             "cyberpower_1500_pct": 36.0,
             "node_watts": {
-              "ai-srv01": 31.66,
-              "t4-node-b": 31.24,
-              "ai-infer01": 57.64,
-              "ai-ollama01": 14.36
+              "rdma-host-1": 31.66,
+              "t4-node-b": 14.36,
+              "t4-node-a": 57.64
             }
           },
           "power_during": [
@@ -2590,10 +2530,9 @@
               "apc_1500_pct": 73.0,
               "cyberpower_1500_pct": 36.0,
               "node_watts": {
-                "ai-srv01": 31.66,
-                "t4-node-b": 31.24,
-                "ai-infer01": 57.64,
-                "ai-ollama01": 14.36
+                "rdma-host-1": 31.66,
+                "t4-node-b": 14.36,
+                "t4-node-a": 57.64
               }
             },
             {
@@ -2603,10 +2542,9 @@
               "apc_1500_pct": 73.0,
               "cyberpower_1500_pct": 36.0,
               "node_watts": {
-                "ai-srv01": 31.66,
-                "t4-node-b": 31.24,
-                "ai-infer01": 57.64,
-                "ai-ollama01": 14.36
+                "rdma-host-1": 31.66,
+                "t4-node-b": 14.36,
+                "t4-node-a": 57.64
               }
             },
             {
@@ -2616,10 +2554,9 @@
               "apc_1500_pct": 73.0,
               "cyberpower_1500_pct": 36.0,
               "node_watts": {
-                "ai-srv01": 31.66,
-                "t4-node-b": 31.24,
-                "ai-infer01": 57.64,
-                "ai-ollama01": 14.36
+                "rdma-host-1": 31.66,
+                "t4-node-b": 14.36,
+                "t4-node-a": 57.64
               }
             },
             {
@@ -2629,10 +2566,9 @@
               "apc_1500_pct": 73.0,
               "cyberpower_1500_pct": 32.0,
               "node_watts": {
-                "ai-srv01": 31.64,
-                "t4-node-b": 31.28,
-                "ai-infer01": 33.03,
-                "ai-ollama01": 14.36
+                "rdma-host-1": 31.64,
+                "t4-node-b": 14.36,
+                "t4-node-a": 33.03
               }
             },
             {
@@ -2642,10 +2578,9 @@
               "apc_1500_pct": 73.0,
               "cyberpower_1500_pct": 32.0,
               "node_watts": {
-                "ai-srv01": 31.64,
-                "t4-node-b": 31.28,
-                "ai-infer01": 33.03,
-                "ai-ollama01": 14.36
+                "rdma-host-1": 31.64,
+                "t4-node-b": 14.36,
+                "t4-node-a": 33.03
               }
             },
             {
@@ -2655,10 +2590,9 @@
               "apc_1500_pct": 73.0,
               "cyberpower_1500_pct": 32.0,
               "node_watts": {
-                "ai-srv01": 31.64,
-                "t4-node-b": 31.28,
-                "ai-infer01": 33.03,
-                "ai-ollama01": 14.36
+                "rdma-host-1": 31.64,
+                "t4-node-b": 14.36,
+                "t4-node-a": 33.03
               }
             },
             {
@@ -2668,10 +2602,9 @@
               "apc_1500_pct": 73.0,
               "cyberpower_1500_pct": 32.0,
               "node_watts": {
-                "ai-srv01": 31.64,
-                "t4-node-b": 31.28,
-                "ai-infer01": 33.03,
-                "ai-ollama01": 14.36
+                "rdma-host-1": 31.64,
+                "t4-node-b": 14.36,
+                "t4-node-a": 33.03
               }
             }
           ],
@@ -2682,10 +2615,9 @@
             "apc_1500_pct": 73.0,
             "cyberpower_1500_pct": 32.0,
             "node_watts": {
-              "ai-srv01": 31.64,
-              "t4-node-b": 31.28,
-              "ai-infer01": 33.03,
-              "ai-ollama01": 14.36
+              "rdma-host-1": 31.64,
+              "t4-node-b": 14.36,
+              "t4-node-a": 33.03
             }
           },
           "common_window": {
@@ -3042,10 +2974,9 @@
             "apc_1500_pct": 73.0,
             "cyberpower_1500_pct": 32.0,
             "node_watts": {
-              "ai-srv01": 31.64,
-              "t4-node-b": 31.28,
-              "ai-infer01": 33.03,
-              "ai-ollama01": 14.36
+              "rdma-host-1": 31.64,
+              "t4-node-b": 14.36,
+              "t4-node-a": 33.03
             }
           },
           "power_during": [
@@ -3056,10 +2987,9 @@
               "apc_1500_pct": 80.0,
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
-                "ai-srv01": 31.66,
-                "t4-node-b": 31.3,
-                "ai-infer01": 32.56,
-                "ai-ollama01": 14.34
+                "rdma-host-1": 31.66,
+                "t4-node-b": 14.34,
+                "t4-node-a": 32.56
               }
             },
             {
@@ -3069,10 +2999,9 @@
               "apc_1500_pct": 80.0,
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
-                "ai-srv01": 31.66,
-                "t4-node-b": 31.3,
-                "ai-infer01": 32.56,
-                "ai-ollama01": 14.34
+                "rdma-host-1": 31.66,
+                "t4-node-b": 14.34,
+                "t4-node-a": 32.56
               }
             },
             {
@@ -3082,10 +3011,9 @@
               "apc_1500_pct": 80.0,
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
-                "ai-srv01": 31.66,
-                "t4-node-b": 31.3,
-                "ai-infer01": 32.56,
-                "ai-ollama01": 14.34
+                "rdma-host-1": 31.66,
+                "t4-node-b": 14.34,
+                "t4-node-a": 32.56
               }
             },
             {
@@ -3095,10 +3023,9 @@
               "apc_1500_pct": 80.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.74,
-                "t4-node-b": 31.26,
-                "ai-infer01": 32.28,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.74,
+                "t4-node-b": 14.35,
+                "t4-node-a": 32.28
               }
             },
             {
@@ -3108,10 +3035,9 @@
               "apc_1500_pct": 80.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.74,
-                "t4-node-b": 31.26,
-                "ai-infer01": 32.28,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.74,
+                "t4-node-b": 14.35,
+                "t4-node-a": 32.28
               }
             },
             {
@@ -3121,10 +3047,9 @@
               "apc_1500_pct": 80.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.74,
-                "t4-node-b": 31.26,
-                "ai-infer01": 32.28,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.74,
+                "t4-node-b": 14.35,
+                "t4-node-a": 32.28
               }
             },
             {
@@ -3134,10 +3059,9 @@
               "apc_1500_pct": 80.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.74,
-                "t4-node-b": 31.26,
-                "ai-infer01": 32.28,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.74,
+                "t4-node-b": 14.35,
+                "t4-node-a": 32.28
               }
             },
             {
@@ -3147,10 +3071,9 @@
               "apc_1500_pct": 80.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.74,
-                "t4-node-b": 31.26,
-                "ai-infer01": 32.28,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.74,
+                "t4-node-b": 14.35,
+                "t4-node-a": 32.28
               }
             }
           ],
@@ -3161,10 +3084,9 @@
             "apc_1500_pct": 82.0,
             "cyberpower_1500_pct": 34.0,
             "node_watts": {
-              "ai-srv01": 31.66,
-              "t4-node-b": 31.34,
-              "ai-infer01": 36.4,
-              "ai-ollama01": 14.35
+              "rdma-host-1": 31.66,
+              "t4-node-b": 14.35,
+              "t4-node-a": 36.4
             }
           },
           "common_window": {
@@ -3512,7 +3434,7 @@
         }
       ]
     },
-    "clean_72_220__228_125": {
+    "clean_pair1_pair2": {
       "payload_bytes": 4294967296,
       "summary": {
         "valid_rounds": 3,
@@ -3542,10 +3464,9 @@
             "apc_1500_pct": 82.0,
             "cyberpower_1500_pct": 34.0,
             "node_watts": {
-              "ai-srv01": 31.66,
-              "t4-node-b": 31.34,
-              "ai-infer01": 36.4,
-              "ai-ollama01": 14.35
+              "rdma-host-1": 31.66,
+              "t4-node-b": 14.35,
+              "t4-node-a": 36.4
             }
           },
           "power_during": [
@@ -3556,10 +3477,9 @@
               "apc_1500_pct": 82.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.66,
-                "t4-node-b": 31.34,
-                "ai-infer01": 36.4,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.66,
+                "t4-node-b": 14.35,
+                "t4-node-a": 36.4
               }
             },
             {
@@ -3569,10 +3489,9 @@
               "apc_1500_pct": 82.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.66,
-                "t4-node-b": 31.34,
-                "ai-infer01": 36.4,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.66,
+                "t4-node-b": 14.35,
+                "t4-node-a": 36.4
               }
             },
             {
@@ -3582,10 +3501,9 @@
               "apc_1500_pct": 82.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.66,
-                "t4-node-b": 31.34,
-                "ai-infer01": 36.4,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.66,
+                "t4-node-b": 14.35,
+                "t4-node-a": 36.4
               }
             },
             {
@@ -3595,10 +3513,9 @@
               "apc_1500_pct": 82.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.66,
-                "t4-node-b": 31.34,
-                "ai-infer01": 36.4,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.66,
+                "t4-node-b": 14.35,
+                "t4-node-a": 36.4
               }
             },
             {
@@ -3608,10 +3525,9 @@
               "apc_1500_pct": 82.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.64,
-                "t4-node-b": 31.26,
-                "ai-infer01": 32.37,
-                "ai-ollama01": 14.34
+                "rdma-host-1": 31.64,
+                "t4-node-b": 14.34,
+                "t4-node-a": 32.37
               }
             },
             {
@@ -3621,10 +3537,9 @@
               "apc_1500_pct": 82.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.64,
-                "t4-node-b": 31.26,
-                "ai-infer01": 32.37,
-                "ai-ollama01": 14.34
+                "rdma-host-1": 31.64,
+                "t4-node-b": 14.34,
+                "t4-node-a": 32.37
               }
             },
             {
@@ -3634,10 +3549,9 @@
               "apc_1500_pct": 82.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.64,
-                "t4-node-b": 31.26,
-                "ai-infer01": 32.37,
-                "ai-ollama01": 14.34
+                "rdma-host-1": 31.64,
+                "t4-node-b": 14.34,
+                "t4-node-a": 32.37
               }
             }
           ],
@@ -3648,10 +3562,9 @@
             "apc_1500_pct": 82.0,
             "cyberpower_1500_pct": 34.0,
             "node_watts": {
-              "ai-srv01": 31.64,
-              "t4-node-b": 31.26,
-              "ai-infer01": 32.37,
-              "ai-ollama01": 14.34
+              "rdma-host-1": 31.64,
+              "t4-node-b": 14.34,
+              "t4-node-a": 32.37
             }
           },
           "common_window": {
@@ -4008,10 +3921,9 @@
             "apc_1500_pct": 82.0,
             "cyberpower_1500_pct": 34.0,
             "node_watts": {
-              "ai-srv01": 31.76,
-              "t4-node-b": 31.32,
-              "ai-infer01": 32.18,
-              "ai-ollama01": 14.35
+              "rdma-host-1": 31.76,
+              "t4-node-b": 14.35,
+              "t4-node-a": 32.18
             }
           },
           "power_during": [
@@ -4022,10 +3934,9 @@
               "apc_1500_pct": 82.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.76,
-                "t4-node-b": 31.32,
-                "ai-infer01": 32.18,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.76,
+                "t4-node-b": 14.35,
+                "t4-node-a": 32.18
               }
             },
             {
@@ -4035,10 +3946,9 @@
               "apc_1500_pct": 82.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.76,
-                "t4-node-b": 31.32,
-                "ai-infer01": 32.18,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.76,
+                "t4-node-b": 14.35,
+                "t4-node-a": 32.18
               }
             },
             {
@@ -4048,10 +3958,9 @@
               "apc_1500_pct": 82.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.76,
-                "t4-node-b": 31.32,
-                "ai-infer01": 32.18,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.76,
+                "t4-node-b": 14.35,
+                "t4-node-a": 32.18
               }
             },
             {
@@ -4061,10 +3970,9 @@
               "apc_1500_pct": 82.0,
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
-                "ai-srv01": 31.76,
-                "t4-node-b": 31.32,
-                "ai-infer01": 32.18,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.76,
+                "t4-node-b": 14.35,
+                "t4-node-a": 32.18
               }
             },
             {
@@ -4074,10 +3982,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 36.0,
               "node_watts": {
-                "ai-srv01": 31.64,
-                "t4-node-b": 31.3,
-                "ai-infer01": 32.08,
-                "ai-ollama01": 14.44
+                "rdma-host-1": 31.64,
+                "t4-node-b": 14.44,
+                "t4-node-a": 32.08
               }
             },
             {
@@ -4087,10 +3994,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 36.0,
               "node_watts": {
-                "ai-srv01": 31.64,
-                "t4-node-b": 31.3,
-                "ai-infer01": 32.08,
-                "ai-ollama01": 14.44
+                "rdma-host-1": 31.64,
+                "t4-node-b": 14.44,
+                "t4-node-a": 32.08
               }
             }
           ],
@@ -4101,10 +4007,9 @@
             "apc_1500_pct": 75.0,
             "cyberpower_1500_pct": 36.0,
             "node_watts": {
-              "ai-srv01": 31.64,
-              "t4-node-b": 31.3,
-              "ai-infer01": 32.08,
-              "ai-ollama01": 14.44
+              "rdma-host-1": 31.64,
+              "t4-node-b": 14.44,
+              "t4-node-a": 32.08
             }
           },
           "common_window": {
@@ -4461,10 +4366,9 @@
             "apc_1500_pct": 75.0,
             "cyberpower_1500_pct": 36.0,
             "node_watts": {
-              "ai-srv01": 31.64,
-              "t4-node-b": 31.3,
-              "ai-infer01": 32.08,
-              "ai-ollama01": 14.44
+              "rdma-host-1": 31.64,
+              "t4-node-b": 14.44,
+              "t4-node-a": 32.08
             }
           },
           "power_during": [
@@ -4475,10 +4379,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 36.0,
               "node_watts": {
-                "ai-srv01": 31.66,
-                "t4-node-b": 31.28,
-                "ai-infer01": 31.89,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.66,
+                "t4-node-b": 14.35,
+                "t4-node-a": 31.89
               }
             },
             {
@@ -4488,10 +4391,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 36.0,
               "node_watts": {
-                "ai-srv01": 31.66,
-                "t4-node-b": 31.28,
-                "ai-infer01": 31.89,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.66,
+                "t4-node-b": 14.35,
+                "t4-node-a": 31.89
               }
             },
             {
@@ -4501,10 +4403,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 36.0,
               "node_watts": {
-                "ai-srv01": 31.66,
-                "t4-node-b": 31.28,
-                "ai-infer01": 31.89,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.66,
+                "t4-node-b": 14.35,
+                "t4-node-a": 31.89
               }
             },
             {
@@ -4514,10 +4415,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 36.0,
               "node_watts": {
-                "ai-srv01": 31.66,
-                "t4-node-b": 31.28,
-                "ai-infer01": 31.89,
-                "ai-ollama01": 14.35
+                "rdma-host-1": 31.66,
+                "t4-node-b": 14.35,
+                "t4-node-a": 31.89
               }
             },
             {
@@ -4527,10 +4427,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
-                "ai-srv01": 31.64,
-                "t4-node-b": 31.28,
-                "ai-infer01": 31.79,
-                "ai-ollama01": 14.44
+                "rdma-host-1": 31.64,
+                "t4-node-b": 14.44,
+                "t4-node-a": 31.79
               }
             },
             {
@@ -4540,10 +4439,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
-                "ai-srv01": 31.64,
-                "t4-node-b": 31.28,
-                "ai-infer01": 31.79,
-                "ai-ollama01": 14.44
+                "rdma-host-1": 31.64,
+                "t4-node-b": 14.44,
+                "t4-node-a": 31.79
               }
             },
             {
@@ -4553,10 +4451,9 @@
               "apc_1500_pct": 75.0,
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
-                "ai-srv01": 31.64,
-                "t4-node-b": 31.28,
-                "ai-infer01": 31.79,
-                "ai-ollama01": 14.44
+                "rdma-host-1": 31.64,
+                "t4-node-b": 14.44,
+                "t4-node-a": 31.79
               }
             }
           ],
@@ -4567,10 +4464,9 @@
             "apc_1500_pct": 75.0,
             "cyberpower_1500_pct": 35.0,
             "node_watts": {
-              "ai-srv01": 31.64,
-              "t4-node-b": 31.28,
-              "ai-infer01": 31.79,
-              "ai-ollama01": 14.44
+              "rdma-host-1": 31.64,
+              "t4-node-b": 14.44,
+              "t4-node-a": 31.79
             }
           },
           "common_window": {
@@ -4920,10 +4816,10 @@
     }
   },
   "host_loadavg_post": {
-    "192.0.2.72": "0.68 0.52 0.33",
-    "192.0.2.220": "0.60 0.30 0.17",
-    "192.0.2.125": "12.20 9.54 5.80",
-    "192.0.2.228": "1.89 1.64 1.13"
+    "192.0.2.1": "0.68 0.52 0.33",
+    "192.0.2.2": "0.60 0.30 0.17",
+    "192.0.2.3": "12.20 9.54 5.80",
+    "192.0.2.4": "1.89 1.64 1.13"
   },
   "post_power": {
     "ts_utc": "2026-12-20T14:41:46Z",
@@ -4932,10 +4828,9 @@
     "apc_1500_pct": 75.0,
     "cyberpower_1500_pct": 35.0,
     "node_watts": {
-      "ai-srv01": 31.64,
-      "t4-node-b": 31.28,
-      "ai-infer01": 31.79,
-      "ai-ollama01": 14.44
+      "rdma-host-1": 31.64,
+      "t4-node-b": 14.44,
+      "t4-node-a": 31.79
     }
   },
   "finished_utc": "2026-12-20T14:41:46Z"

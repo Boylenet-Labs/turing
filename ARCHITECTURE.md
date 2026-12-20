@@ -8,7 +8,7 @@ This document summarizes the hardware constraints, instruction-set realities, in
 | --- | --- | ---: | ---: | --- | --- |
 | **Tesla T4 Node A** | NVIDIA Tesla T4 (`sm_75`, TU104) | 40 | 15,095.1 MiB GDDR6 | 70 W rated TDP | Datacenter Turing (`1x` FP16-acc HMMA rate) |
 | **GeForce RTX 2080 Ti Workstation** | NVIDIA GeForce RTX 2080 Ti (`sm_75`, TU102) | 68 | 11,263.6 MiB GDDR6 | 250 W rated TDP | Consumer Turing (`2x` FP16-acc HMMA rate), PCIe 3.0 x16 |
-| **Arrow Lake Edge Nodes 1–3** | Intel Core Ultra 5 235T (Arrow Lake-S) + Arc iGPU, Vulkan 1.4 | — | 30.1 GiB usable RAM | **RAPL `pkg` / `psys`** (idle `10.62 W pkg / 31.90 W psys`; steady Vulkan `19.76 W / 47.30 W`; CPU-only `43.78 W / 82.45 W` — *not external wall meter*) | Edge MoE decode (`Gemma-4-26B-A4B-Q3_K_L`, `qwen35moe` 34.7B `Q4_K_M`) |
+| **Arrow Lake Edge Nodes 1–3** | Intel Core Ultra 5 235T (Arrow Lake-S) + Arc iGPU, Vulkan 1.4 | — | 30.1 GiB usable RAM | **RAPL `pkg` / `psys`** (`cold_idle`: `10.93 W pkg / 32.43 W psys`; whole-run sustained CPU `38.06 / 74.87 W` vs Vulkan `22.12 / 51.16 W` — *not external wall meter*) | Edge MoE decode (`Gemma-4-26B-A4B-Q3_K_L`, `qwen35moe` 34.7B `Q4_K_M`) |
 | **Dual-Socket Xeon Host Pair(s)** | Dual-socket x86-64 hosts, ConnectX-4 Lx 25GbE `RoCEv2` NICs | — | Host DDR | — | Host-staged KV-slab RDMA transport (**live sync-window `49.705 Gbps` peak / `49.667 Gbps` median**; `mag-roce-kv-bench` apples-to-apples `1.50x/1.20x/1.08x`) |
 
 Software baseline for CUDA receipts: PyTorch `2.11.0+cu128`, CUDA `12.8`, Triton `3.6.0`.
@@ -56,13 +56,13 @@ Measured with `FreeToken` `bench_offload_cache_copy.py` on **GeForce RTX 2080 Ti
 `transport/mag_roce_kv` implements a strict binary wire format (`MAGKV01\0`, 192-byte cacheline-aligned header, 64-byte aligned K/V/metadata slabs, streaming SHA-256 verification) over native `libibverbs` RC-QP `RDMA_WRITE_WITH_IMM` with zero silent TCP fallback. Three wire encodings trade compute/precision against network bytes (`qwen4-32b` `seq_len=4096` synthetic snapshot sizes):
 - `fp16` (`DenseFp16`): `1024.00 MiB` (`1.00x`)
 - `k8v4` (`AffineK8V4`): `448.00 MiB` (`2.29x` reduction; `Qwen3-1.7B` **`ΔPPL = -0.07%`**, `128/128` greedy match at `n=511` evaluated tokens)
-- `k4v4` (`RotatedK4V4`): `268.00 MiB` (`3.82x` reduction; **`ΔPPL = +14.97%`**, rescued to **`+1.35%`** via `k4v4_L01_fp16` keeping Layers 0–1 Keys in FP16, ~`+7%` bytes)
+- `k4v4` (`RotatedK4V4`): `268.00 MiB` (`3.82x` reduction; **`ΔPPL = +14.97%`**, rescued to **`+1.35%`** via `k4v4_L01_fp16` keeping Layers 0–1 Keys in FP16: `2/28` L K ≈ `+10.7%` raw 4-bit KV bits, scales excluded)
 
 **Live Verified Status (`p1b_rdma_sync_window.json`, `p1b_tcp_vs_rdma_equiv.json`):**
-- Synchronized common-window dual-pair `ib_write_bw` (CW≈`9.25s`, NTP start skew `0.00–0.54 ms`): **`49.705 Gbps` peak (`99.41%` of 50G) / `49.667 Gbps` median (`99.33%`)** (`24.856 + 24.849 Gbps` in r0). CRC32C-verified `bd_roce_kv_xfer` achieved `17.93 Gbps` CW HW median (`15.58 Gbps` app duty-cycled).
+- Synchronized common-window dual-pair `ib_write_bw` (CW≈`9.25s`, clean start skew `0.00–0.06 ms`, all rounds `<=0.54 ms`): **`49.705 Gbps` peak (`99.41%` of 50G) / `49.667 Gbps` median (`99.33%`)** (`24.856 + 24.849 Gbps` in r0). CRC32C-verified `bd_roce_kv_xfer` achieved `17.93 Gbps` CW HW median (`15.58 Gbps` app duty-cycled).
 - Apples-to-apples **server wire receive** `mag-roce-kv-bench` ratios (RDMA vs TCP, excluding Broadwell `no_sha_ni` double-SHA-256 timer asymmetry): `fp16` **`1.50x`**, `k8v4` **`1.20x`**, `k4v4` **`1.08x`**.
 - Raw 25GbE `iperf3` TCP (`MTU 9000`): `15.97 Gbps` (1-stream) / `24.36 Gbps` (4-stream) vs `24.85 Gbps` RoCEv2 `ib_write_bw` at `4.4–5.3%` CPU.
-- Crossover `S* < 512` (`14/9/8` tok on 2080 Ti, `2–3` tok on T4) is **linear extrapolation below measured `S=512`**; cross-scale `S*=4,725` is non-monotonic.
+- Crossover `S*` (`wire+OOB`): ideal raw `ib_write_bw` (zero codec overhead, linearly extrapolated below measured `S=512`) gives **`14 / 9 / 8` tok** on 2080 Ti and **`2–3` tok** on T4; measured end-to-end **`mag-roce-kv` (`roce_mag_kv_slots8`)** gives **`40,172.6 / 154.3 / 46.3` tok** on 2080 Ti; cross-scale `S*=4,725` is non-monotonic.
 
 ## 4. Heterogeneous Silicon Placement
 
@@ -70,8 +70,8 @@ Rather than forcing every workload onto one GPU class, Boylenet places workloads
 
 ```text
 Compute-bound prefill & quantized GEMM     -->  RTX 2080 Ti (68 SMs, 2x f16acc) / T4 (40 SMs, 70 W TDP)
-RAM-fitting edge MoE decode (throughput)   -->  Arrow Lake CPU-only (14.27/13.51 tok/s, gross 3.24/6.10 J/tok)
-Quiet / net-energy / 20 GiB edge MoE       -->  Arrow Lake Arc Vulkan 1.4 (5.41 tok/s, net 2.13/3.56 J/tok pkg/psys; fits 20 GiB MoE)
+RAM-fitting edge MoE decode (tput+energy)  -->  Arrow Lake CPU-only (13.51 tok/s, gross 2.82/5.54, net 2.01/3.14 J/tok)
+Quiet / 20 GiB MoE / core-offload serving  -->  Arrow Lake Arc Vulkan 1.4 (5.41 tok/s, net 2.07/3.46 J/tok; fits 20 GiB MoE)
 Multi-node KV cache handoff                -->  25GbE RoCEv2 host-staged RDMA (k8v4 default: 2.29x shrink, ΔPPL -0.07%)
 Large-context INT8 attention (Turing)      -->  REJECTED (SageAttention 1.29x kernel ceiling = NO-GO)
 ```

@@ -9,7 +9,7 @@
   "max_temp_c_gate": null,
   "mem_fraction_limit": 0.94,
   "build_provenance": {
-    "build_host": "t4-node-a (192.0.2.125)",
+    "build_host": "t4-node-a (192.0.2.3)",
     "nvcc": "12.4.131",
     "host_compiler": "g++-13 (13.4.0)",
     "torch_build_env": "2.11.0+cu128",

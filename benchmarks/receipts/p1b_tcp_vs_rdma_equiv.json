@@ -2,8 +2,8 @@
   "schema": "bd.p1b.tcp_vs_rdma_equivalent_payloads.v1",
   "started_utc": "2026-12-20T14:41:55Z",
   "pair": {
-    "sender": "192.0.2.125",
-    "receiver": "192.0.2.228",
+    "sender": "192.0.2.3",
+    "receiver": "192.0.2.4",
     "ip_dst": "203.0.113.2",
     "send_dev": "rocep3s1",
     "recv_dev": "rocep5s0"
@@ -1748,12 +1748,12 @@
       "retransmits": 0,
       "mtu_note": "ens65/ens576 MTU 9000"
     },
-    "host_sender_125": {
+    "host_sender": {
       "cpu_sha_ni": "no_sha_ni",
       "tcp_sysctls_rmem_wmem_core": "4096\t1048576\t134217728|4096\t1048576\t134217728|134217728|134217728|",
       "python_openssl_sha256_gbps_256m": 3.123
     },
-    "host_receiver_228": {
+    "host_receiver": {
       "cpu_sha_ni": "no_sha_ni",
       "tcp_sysctls_rmem_wmem_core": "4096\t1048576\t134217728|4096\t1048576\t134217728|134217728|134217728|",
       "python_openssl_sha256_gbps_256m": 2.75

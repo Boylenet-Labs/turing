@@ -786,7 +786,7 @@
         {
           "index": 0,
           "name": "Tesla T4",
-          "uuid": "GPU-ba41b208-e418-2d26-59ee-9cec149e3b31",
+          "uuid": "GPU-<redacted-t4>",
           "total_bytes": 15828320256
         }
       ],
@@ -832,7 +832,7 @@
         {
           "index": 0,
           "name": "Tesla T4",
-          "uuid": "GPU-ba41b208-e418-2d26-59ee-9cec149e3b31",
+          "uuid": "GPU-<redacted-t4>",
           "total_bytes": 15828320256
         }
       ],

@@ -42,11 +42,11 @@ Note: `Config<64, true>` is **SMEM-limited** (`49,152 * 2 = 98,304 B > 65,536 B`
 ## Measured 72-Shape Crossover (`18 M x 4 (N,K)`, 50 interleaved reps)
 
 - **GeForce RTX 2080 Ti (68 SMs):**
-  - `Config<64, true>`: **`7/72` wins** against all 3 cuBLAS modes (`M=96–128, N=4096, K in {4096, 11008, 14336}` at `1.26–1.36x`, plus isolated `M=1, N=4096, K=4096` at `1.06–1.11x`).
-  - **Methodology disclosure:** The `M=96–128` win coincides with a **cuBLAS dip** at `N=4096, K=11008` (`33.31 TF` @ `M=64` -> **`23.61 TF` @ `M=96`** -> `30.96 TF` @ `M=128`), not sustained superior large-M scaling (`0.63–0.66x` vs cuBLAS at `M>=512`).
-  - `Config<128, true>`: **`0/72` wins** against all 3 cuBLAS modes (`45.95 TF` max vs `58.30 TF` cuBLAS = `0.78–0.86x` large-M; `0.58–0.62x` slower than `Config<64, true>` at `M=96–128`).
+  - `Config<64, true>`: **`7/72` wins** against all 3 cuBLAS modes (**6/7** in `M=96–128, N=4096, K in {4096, 11008, 14336}` at `1.26–1.36x`, plus isolated `(1, 4096, 4096)` at `1.064x` vs `ext.hgemm`).
+  - **Methodology disclosure:** The `M=96–128` win coincides with a **cuBLAS `fp16acc` dip** at `N=4096, K=11008` (`33.31 TF` @ `M=64` -> **`23.61 TF` @ `M=96`** -> `30.92 TF` @ `M=128`), not sustained large-M scaling (`0.627–0.722x` vs cuBLAS `fp16acc` at `M>=512`).
+  - `Config<128, true>`: **`0/72` wins** against all 3 cuBLAS modes (`45.95 TF` max vs `58.30 TF` cuBLAS; `0.534–0.856x` vs cuBLAS `fp16acc` at `M>=160`; `0.58–0.62x` slower than `Config<64, true>` at `M=96–128`).
 - **Tesla T4 (40 SMs, `rate_probe = 1.0002`):**
-  - **`71/72` shapes lose** in the 72-shape grid (`70/72` if citing an extra un-swept `M=3968` cliff point separately); the **1** swept win is `(4096, 11008, 4096)` where cuBLAS 12.8 drops to **`5.71 TF`** (recomputed from `64.72 ms` median latency; `cfg64 = 8.17 TF`, `cfg128 = 10.36 TF`). Control `(4096, 4096, 4096)` runs cuBLAS normally at `15.05–16.63 TF`.
+  - **`71/72` shapes lose** in the checked-in 72-shape grid; the **1** swept win is `(4096, 11008, 4096)` where cuBLAS 12.8 drops to **`5.71 TF`** (recomputed from `64.72 ms` median latency; `cfg64 = 8.17 TF`, `cfg128 = 10.36 TF`). Control `(4096, 4096, 4096)` runs cuBLAS normally at **`13.999` (`fp32acc`) / `14.001` (`fp16acc`) / `15.072` (`ext.hgemm`) TF**.
 - **Peak denominator note:** `45.95 TF` is `~33%` of a ~139 TF theoretical FP16-acc ceiling (`~43%` of 107.6 TF nominal base-clock rate).
 - **Real `Generator` serving (`Qwen3-1.7B-exl3_4.0bpw`, RTX 2080 Ti):** `c=1` `110.7` (upstream) / `114.6` (fork default) / `134.6 tok/s` (`EXL3_HGEMM_F16ACC=1`); `c=8` `497.7 / 496.1 / 529.1 tok/s`; identical `PPL = 11.162`.
 

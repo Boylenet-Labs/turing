@@ -38,7 +38,7 @@ Fixes two Turing (`sm_75`) / WSL2 issues reproduced on Tesla T4 and RTX 2080 Ti 
 ## Tests
 
 - Added `tests/test_sm75_heuristics.py` and extended `tests/test_jit_infrastructure.py` (`test_linux_cuda_driver_link_args_discovery`, `test_build_device_info_extension_uses_cuda_driver_link_args`, `test_linux_versioned_cuda_driver_link_records_soname`).
-- Verification counts (reconciled — distinct runs):
+- Verification counts (from fork PR verification notes; pytest logs not bundled in `benchmarks/receipts/`):
   - CPU-stubbed runs: `tests/test_sm75_heuristics.py` + `tests/test_jit_infrastructure.py` (**`1,572 passed`**) + `tests/test_sm8x_heuristics.py` (**`297 passed`**) = **`1,869 passed`**.
   - Earlier live T4 pytest run recorded **`1,655 / 1,655 passed`**.
   - `ruff check` on all 6 touched Python files (and `README.md`): passed.

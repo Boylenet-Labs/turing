@@ -445,7 +445,7 @@
           {
             "index": 0,
             "name": "NVIDIA GeForce RTX 2080 Ti",
-            "uuid": "GPU-5ca3c5f2-8f07-7150-c079-336f760ece89",
+            "uuid": "GPU-<redacted-2080ti>",
             "total_bytes": 11810701312
           }
         ],
@@ -491,7 +491,7 @@
           {
             "index": 0,
             "name": "NVIDIA GeForce RTX 2080 Ti",
-            "uuid": "GPU-5ca3c5f2-8f07-7150-c079-336f760ece89",
+            "uuid": "GPU-<redacted-2080ti>",
             "total_bytes": 11810701312
           }
         ],

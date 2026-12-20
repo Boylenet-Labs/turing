@@ -63,11 +63,18 @@ def _apply_theme() -> None:
     )
 
 
-def _load_json(name: str) -> dict[str, Any] | None:
+def _reject_json_constant(token: str) -> None:
+    raise ValueError(f"Disallowed JSON constant: {token!r}")
+
+
+def _load_json(name: str) -> dict[str, Any]:
     path = RECEIPTS_DIR / name
     if not path.is_file():
-        return None
-    return json.loads(path.read_text(encoding="utf-8"))
+        raise FileNotFoundError(f"Required receipt missing: {path}")
+    data = json.loads(path.read_text(encoding="utf-8"), parse_constant=_reject_json_constant)
+    if not isinstance(data, dict) or not data:
+        raise ValueError(f"Expected non-empty JSON object in {name}")
+    return data
 
 
 def _style_ax(ax: plt.Axes, grid_axis: str = "y") -> None:
@@ -217,8 +224,10 @@ def chart_m1_qsa_tc() -> None:
 
 
 def _peak_tops(benchmarks: list[dict[str, Any]]) -> float:
-    vals = [b["compute_tops"] for b in benchmarks if "compute_tops" in b]
-    return max(vals) if vals else 0.0
+    vals = [float(b["compute_tops"]) for b in benchmarks if "compute_tops" in b]
+    if not vals:
+        raise ValueError("No compute_tops entries found in benchmarks list")
+    return max(vals)
 
 
 def _bw_for_m(benchmarks: list[dict[str, Any]], m_val: int) -> float:
@@ -464,32 +473,34 @@ def chart_sage_amdahl() -> None:
 
 
 def chart_tok_per_watt_crown() -> None:
-    cva = _load_json("p1b_arl_cpu_vs_vulkan.json")
+    diag = _load_json("p1b_arl_cpu_diag_followup.json")
     sb = _load_json("p1b_arl_sustained_batching.json")
     fa_t4 = _load_json("fa_turing_fork_t4.json")
     fa_rtx = _load_json("fa_turing_fork_2080ti.json")
     qsa_t4 = _load_json("m1_qsa_t4.json")
     qsa_rtx = _load_json("m1_qsa_2080ti.json")
-    if not (cva and sb and fa_t4 and fa_rtx and qsa_t4 and qsa_rtx):
-        return
 
-    # Cold idle baseline on edge-node-1 (RAPL pkg/psys, not external wall meter)
-    idle_pkg_w, idle_psys_w = 10.62, 31.90
-    cpu_tg_sust = 13.51
-    cpu_pkg_w, cpu_psys_w = 43.78, 82.45
-    vk_tg_sust = float(sb["sustained_640tok"]["tg_tok_s"])
-    vk_pkg_w = float(sb["sustained_640tok"]["power"]["avg_pkg_w"])
-    vk_psys_w = float(sb["sustained_640tok"]["power"]["avg_psys_w"])
+    # Read cold_idle & matched whole-run sustained windows directly from receipts (RAPL pkg/psys)
+    idle_pkg_w = float(diag["cold_idle"]["pkg_w"])
+    idle_psys_w = float(diag["cold_idle"]["psys_w"])
+    cpu_sust = diag["cpu_gemma4_sustained"]
+    cpu_tg_sust = float(cpu_sust["result"]["tg_tok_s"])
+    cpu_pkg_w = float(cpu_sust["avg_pkg_w_all"])
+    cpu_psys_w = float(cpu_sust["avg_psys_w_all"])
+    vk_sust = sb["sustained_640tok"]
+    vk_tg_sust = float(vk_sust["tg_tok_s"])
+    vk_pkg_w = float(vk_sust["power"]["avg_pkg_w"])
+    vk_psys_w = float(vk_sust["power"]["avg_psys_w"])
 
     fig, axes = plt.subplots(1, 2, figsize=(13.8, 5.3), constrained_layout=True)
     fig.suptitle(
-        "Heterogeneous Silicon Economics: Arrow Lake RAPL Energy (Gross vs Net-of-Idle) & Turing TDP",
+        "Heterogeneous Silicon Economics: Arrow Lake RAPL Energy (Matched Windows) & Turing TDP",
         fontsize=12.6,
         fontweight="bold",
         y=1.06,
     )
 
-    # Left: Arrow Lake CPU-only vs Vulkan 1.4 gross vs net-of-idle J/tok (Gemma-4-26B sustained)
+    # Left: Arrow Lake CPU-only vs Vulkan 1.4 gross vs net-of-idle J/tok (matched whole-run windows)
     ax0 = axes[0]
     cats = ["RAPL pkg\nGross J/tok", "RAPL pkg\nNet-of-Idle*", "RAPL psys\nGross J/tok", "RAPL psys\nNet-of-Idle*"]
     cpu_j = [
@@ -506,29 +517,29 @@ def chart_tok_per_watt_crown() -> None:
     ]
     x0 = np.arange(len(cats))
     w0 = 0.36
-    b_cpu = ax0.bar(x0 - w0 / 2, cpu_j, w0, label=f"CPU-only ({cpu_tg_sust:.2f} tok/s)", color=AMBER)
-    b_vk = ax0.bar(x0 + w0 / 2, vk_j, w0, label=f"Arc Vulkan 1.4 ({vk_tg_sust:.2f} tok/s)", color=EMERALD)
+    b_cpu = ax0.bar(x0 - w0 / 2, cpu_j, w0, label=f"CPU-only ({cpu_tg_sust:.2f} tok/s, avg_all)", color=AMBER)
+    b_vk = ax0.bar(x0 + w0 / 2, vk_j, w0, label=f"Arc Vulkan 1.4 ({vk_tg_sust:.2f} tok/s, avg_all)", color=EMERALD)
     ax0.set_xticks(x0)
     ax0.set_xticklabels(cats, fontsize=8.3)
     ax0.set_ylabel("Energy per Sustained Token (J/tok, lower is better)")
     ax0.set_ylim(0, max(vk_j) * 1.25)
-    ax0.set_title("Arrow Lake Gemma-4-26B: Gross vs Net-of-Idle Energy", fontsize=10.3, fontweight="bold", pad=10)
+    ax0.set_title("Arrow Lake Gemma-4-26B: Matched Whole-Run Energy", fontsize=10.3, fontweight="bold", pad=10)
     _style_ax(ax0, "y")
     for bar, v in zip(b_cpu, cpu_j, strict=True):
         ax0.text(bar.get_x() + bar.get_width() / 2, v + 0.18, f"{v:.2f}", ha="center", va="bottom", fontsize=7.9, fontweight="bold", color=AMBER)
     for bar, v in zip(b_vk, vk_j, strict=True):
         ax0.text(bar.get_x() + bar.get_width() / 2, v + 0.18, f"{v:.2f}", ha="center", va="bottom", fontsize=7.9, fontweight="bold", color=EMERALD)
     ax0.annotate(
-        "Net of idle,\nVulkan wins!",
-        xy=(1 + w0 / 2, vk_j[1] + 0.7),
-        xytext=(1.02, 6.2),
+        "CPU wins gross\n& matched net!",
+        xy=(1 - w0 / 2, cpu_j[1] + 0.6),
+        xytext=(0.98, 6.2),
         ha="center",
         fontsize=7.6,
         fontweight="bold",
-        color=EMERALD,
-        arrowprops={"arrowstyle": "->", "color": EMERALD, "lw": 1.1},
+        color=AMBER,
+        arrowprops={"arrowstyle": "->", "color": AMBER, "lw": 1.1},
     )
-    ax0.legend(loc="upper left", fontsize=7.9)
+    ax0.legend(loc="upper left", fontsize=7.7)
 
     # Right: Turing kernel efficiency (measured TFLOPS / rated TDP-Watt — kept strictly separate from RAPL!)
     ax1 = axes[1]
@@ -561,9 +572,9 @@ def chart_tok_per_watt_crown() -> None:
     fig.text(
         0.5,
         -0.025,
-        "Source: p1b_arl_{cpu_vs_vulkan,sustained_batching}.json (*RAPL platform power, idle=10.62 W pkg / 31.90 W psys; NOT external wall meter) & fa_turing_fork_*.json / m1_qsa_*.json (TDP basis)",
+        f"Source: p1b_arl_{{cpu_diag_followup,sustained_batching}}.json (*RAPL cold_idle={idle_pkg_w:.2f} W pkg / {idle_psys_w:.2f} W psys; NOT wall meter) & fa_turing_fork_*.json / m1_qsa_*.json (TDP basis)",
         ha="center",
-        fontsize=7.6,
+        fontsize=7.5,
         color=FG_MUTED,
     )
     _save(fig, "tok_per_watt_crown.png")
@@ -580,9 +591,17 @@ def chart_rocev2_kv() -> None:
     tcp_client_ms = [mat[e]["tcp"]["client_summary"]["median_wall_ms"] for e in encs]
     tcp_srv_ms = [mat[e]["tcp"]["server_summary"]["median_wall_ms"] for e in encs]
     rdma_cli_ms = [mat[e]["rdma"]["client_summary"]["median_wall_ms"] for e in encs]
-    clean_sw = sw["ib_write_bw_sustained"]["clean_72_220__228_125"]["summary"]
-    peak_gbps = clean_sw["cw_agg_rx_hw_gbps_max"]
-    med_gbps = clean_sw["cw_agg_rx_hw_gbps_median"]
+    clean_sw = sw["ib_write_bw_sustained"]["clean_pair1_pair2"]["summary"]
+    bd_sw = sw["bd_roce_kv_xfer_crc32c_sustained"]["clean_pair1_pair2"]["summary"]
+    diag_eq = eq["diagnostics"]
+    peak_gbps = float(clean_sw["cw_agg_rx_hw_gbps_max"])
+    med_gbps = float(clean_sw["cw_agg_rx_hw_gbps_median"])
+    pair1_gbps = float(clean_sw["cw_pair1_tx_hw_gbps_median"])
+    mag_tcp_k8v4 = float(mat["k8v4"]["tcp"]["client_summary"]["median_throughput_gbps"])
+    mag_rdma_k8v4 = float(mat["k8v4"]["rdma"]["client_summary"]["median_throughput_gbps"])
+    iperf1 = float(diag_eq["iperf3_tcp_1stream"]["recv_gbps"])
+    iperf4 = float(diag_eq["iperf3_tcp_4stream"]["recv_gbps"])
+    bd_hw_med = float(bd_sw["cw_agg_rx_hw_gbps_median"])
 
     fig, axes = plt.subplots(1, 2, figsize=(13.6, 5.2), constrained_layout=True)
     fig.suptitle(
@@ -642,7 +661,7 @@ def chart_rocev2_kv() -> None:
         "Dual-pair CW\nmed (50G)",
         "Dual-pair CW\npeak (50G)",
     ]
-    bw_vals = [0.577, 6.280, 15.97, 17.93, 24.36, 24.856, med_gbps, peak_gbps]
+    bw_vals = [mag_tcp_k8v4, mag_rdma_k8v4, iperf1, bd_hw_med, iperf4, pair1_gbps, med_gbps, peak_gbps]
     bw_cols = [ROSE, CYAN, AMBER, BLUE, AMBER, VIOLET, EMERALD, EMERALD]
     y_pos = np.arange(len(bw_labels))
     bars1 = ax1.barh(y_pos, bw_vals, height=0.60, color=bw_cols)
@@ -661,7 +680,7 @@ def chart_rocev2_kv() -> None:
     fig.text(
         0.5,
         -0.025,
-        "Source: p1b_tcp_vs_rdma_equiv.json & p1b_rdma_sync_window.json (CW≈9.25s, skew ≤0.54 ms) | Client 39.4x/41.2x is Broadwell no_sha_ni double-SHA-256 artifact (85–89% of wall)",
+        "Source: p1b_tcp_vs_rdma_equiv.json & p1b_rdma_sync_window.json (CW≈9.25s, clean skew ≤0.06 ms) | Client 39.4x/41.2x (tcp fp16 vs rdma k4v4) is Broadwell no_sha_ni 2×SHA-256 artifact",
         ha="center",
         fontsize=7.6,
         color=FG_MUTED,
@@ -844,7 +863,7 @@ def chart_rocev2_kv_vs_recompute() -> None:
     codecs = [
         ("k8v4\n(448 MiB\n2.29x)", (ctx_rows["k8v4"]["ppl"] / fp16_ppl - 1.0) * 100.0, EMERALD, "128/128"),
         ("v4_g32\nonly", (ctx_rows["v4_g32_only"]["ppl"] / fp16_ppl - 1.0) * 100.0, BLUE, "128/128"),
-        ("k4v4\nL0–1 FP16\n(+7% B)", l01_dppl, CYAN, f"{l01.get('top1_agreement_pct', 93.4):.1f}% t1"),
+        ("k4v4\nL0–1 FP16\n(+10.7% 4b*)", l01_dppl, CYAN, f"{float(l01['top1_agreement_pct']):.1f}% t1"),
         ("k4v4\nv_g32\n(292 MiB)", (ctx_rows["k4v4_v_g32"]["ppl"] / fp16_ppl - 1.0) * 100.0, AMBER, "35/128"),
         ("k4v4\n(268 MiB\n3.82x)", (ctx_rows["k4v4"]["ppl"] / fp16_ppl - 1.0) * 100.0, ROSE, "43/128"),
     ]
@@ -878,7 +897,7 @@ def chart_rocev2_kv_vs_recompute() -> None:
     fig.text(
         0.5,
         -0.025,
-        "Source: p1b_kv_transfer_vs_recompute.json, p1b_kv_codec_ppl_2080ti.json & p1b_bonus_2080ti.json | S_ctx=2048, S_eval=512 (n=511); S*<512 linearly extrapolated below measured S=512",
+        "Source: p1b_kv_transfer_vs_recompute.json, p1b_kv_codec_ppl_2080ti.json & p1b_bonus_2080ti.json | n=511; S*<512 = raw ib_write_bw extrap. (mag-roce-kv k8v4 S*=154); *2/28 L K FP16, scales excl.",
         ha="center",
         fontsize=7.6,
         color=FG_MUTED,
@@ -950,28 +969,8 @@ def chart_fa_turing_3way_attribution() -> None:
         ax.legend(loc="upper left", fontsize=7.6)
 
     _plot_panel(axes[0], rtx, "RTX 2080 Ti (68 SMs) — LIVE (C/B up to 1.78x @ D64)")
-
-    if t4:
-        _plot_panel(axes[1], t4, "Tesla T4 (40 SMs) — LIVE (Thermal-Pure, residual_hot=0)")
-        footer = "Source: p0a_2080ti_3way.json & p0a_t4_3way.json (thermal-pure, 0 ≥80°C) | Labels show our fork (C) speedup strictly over upstream ssiu (B)"
-    else:
-        ax1 = axes[1]
-        ax1.set_xticks([])
-        ax1.set_yticks([])
-        ax1.set_title("Tesla T4 (40 SMs) — Receipt Not Present", fontsize=10.1, fontweight="bold", pad=10)
-        ax1.text(
-            0.5,
-            0.52,
-            "MISSING benchmarks/receipts/p0a_t4_3way.json\n\n"
-            "Re-run benchmarks/generate_charts.py once present.",
-            ha="center",
-            va="center",
-            fontsize=8.8,
-            color=AMBER,
-            bbox={"boxstyle": "round,pad=0.8", "facecolor": "#0f172a", "edgecolor": AMBER, "linewidth": 1.2},
-            transform=ax1.transAxes,
-        )
-        footer = "Source: p0a_2080ti_3way.json & p0a_cudagraph_and_guards.json"
+    _plot_panel(axes[1], t4, "Tesla T4 (40 SMs) — LIVE (residual_hot=0)")
+    footer = "Source: p0a_2080ti_3way.json & p0a_t4_3way.json (residual_hot=0, 0 ≥80°C) | Labels show our fork (C) speedup strictly over upstream ssiu (B)"
 
     fig.text(0.5, -0.025, footer, ha="center", fontsize=7.8, color=FG_MUTED)
     _save(fig, "fa_turing_3way_attribution.png")

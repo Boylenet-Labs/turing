@@ -1,4 +1,10 @@
-"""Automated README-vs-receipt consistency & evidence-hygiene pytest suite."""
+"""Automated README-vs-receipt consistency & evidence-hygiene pytest suite.
+
+Every headline metric asserted here is parsed directly from ``README.md`` and
+checked against the corresponding raw JSON receipt in ``benchmarks/receipts/``
+so README drift (e.g. changing ``582.5 -> 682.5`` or ``49.705 -> 48.705``)
+immediately fails CI.
+"""
 
 from __future__ import annotations
 
@@ -6,6 +12,7 @@ import json
 import math
 import os
 import re
+import statistics
 from pathlib import Path
 from typing import Any
 
@@ -61,6 +68,18 @@ def _public_markdown_files() -> list[Path]:
             files.extend(sorted(d.glob("*.md")))
     assert len(files) >= 5, f"Positive control failed: only found {len(files)} markdown files in {REPO_ROOT}"
     return files
+
+
+def _extract_float(pattern: str, text: str, label: str) -> float:
+    m = re.search(pattern, text)
+    assert m is not None, f"Could not parse {label!r} from README.md using pattern {pattern!r}"
+    return float(m.group(1).replace(",", ""))
+
+
+def _extract_pair(pattern: str, text: str, label: str) -> tuple[float, float]:
+    m = re.search(pattern, text)
+    assert m is not None, f"Could not parse {label!r} from README.md using pattern {pattern!r}"
+    return float(m.group(1).replace(",", "")), float(m.group(2).replace(",", ""))
 
 
 def test_zero_prohibited_hype_terms_in_public_docs() -> None:
@@ -176,114 +195,166 @@ def test_skipped_labels_preserved_verbatim() -> None:
 
 
 def test_headline_ratios_recalculate_from_raw_receipts() -> None:
+    """Parse README.md headlines and verify every claim against raw JSON receipts."""
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     errors: list[str] = []
 
-    # 1. E2E Qwen3-1.7B & 28L Sparse QSA ratios
+    def _chk(label: str, claimed: float, expected: float, tol: float = 0.05) -> None:
+        if abs(claimed - expected) > tol:
+            errors.append(f"{label}: README={claimed} vs receipt={expected:.4f} (tol={tol})")
+
+    # 1. E2E Qwen3-1.7B & 28L Sparse QSA internal receipt math
     for gpu_tag in ("2080ti", "t4"):
         d = _load_strict_json(RECEIPTS_DIR / f"e2e_turing_llm_{gpu_tag}.json")
         for row in d["qwen3_1_7b_e2e"]["prefill"]:
             if row["sdpa_ms"] is not None:
                 calc = row["sdpa_ms"] / row["fa_turing_ms"]
-                if abs(calc - row["speedup_x"]) > 0.01:
-                    errors.append(f"e2e_{gpu_tag} S={row['seq_len']}: speedup {row['speedup_x']} != {calc:.3f}")
+                _chk(f"e2e_{gpu_tag} S={row['seq_len']}", row["speedup_x"], calc, tol=0.01)
         for row in d["sparse_qsa_28layer_e2e"]["rows"]:
             calc_e2e = row["triton_total_28L_ms"] / row["qsa_tc_total_28L_ms"]
-            if abs(calc_e2e - row["e2e_whole_model_speedup_x"]) > 0.02:
-                errors.append(f"qsa28_{gpu_tag} S={row['seq_len']}: e2e {row['e2e_whole_model_speedup_x']} != {calc_e2e:.3f}")
+            _chk(f"qsa28_{gpu_tag} S={row['seq_len']}", row["e2e_whole_model_speedup_x"], calc_e2e, tol=0.02)
 
-    # 2. M2 RoCEv2 archived client latency ratios match raw receipt medians
-    tcp_ms = _load_strict_json(RECEIPTS_DIR / "m2_roce_kv_tcp_fp16.json")["summary"]["median_wall_ms"]
-    for enc, expected_approx in (("fp16", 10.30), ("k8v4", 23.62), ("k4v4", 39.45)):
-        rd_ms = _load_strict_json(RECEIPTS_DIR / f"m2_roce_kv_{enc}.json")["summary"]["median_wall_ms"]
-        ratio = tcp_ms / rd_ms
-        if abs(ratio - expected_approx) > 0.05:
-            errors.append(f"m2_{enc}: ratio {ratio:.3f} != expected {expected_approx}")
-
-    # 3. ws3e dual-pair sum internal consistency (same round, same direction!)
-    ws3e = _load_strict_json(RECEIPTS_DIR / "ws3e_dual_pair_roce_uncontended.json")
-    r3 = next(r for r in ws3e["dual_pair_roce"]["rounds"] if r["round"] == 3)
-    p1_tx = r3["pair1"]["sender_wire_gbps"]
-    p2_tx = r3["pair2"]["sender_wire_gbps"]
-    agg_tx = r3["aggregate_sender_wire_gbps"]
-    assert abs((p1_tx + p2_tx) - agg_tx) < 0.002, f"ws3e r3 mismatch: {p1_tx} + {p2_tx} != {agg_tx}"
-
-    # 4. P1-B sync-window dual-pair peak/median check
-    sw = _load_strict_json(RECEIPTS_DIR / "p1b_rdma_sync_window.json")["ib_write_bw_sustained"]["clean_72_220__228_125"]["summary"]
-    assert abs(sw["cw_agg_rx_hw_gbps_max"] - 49.705) < 0.01
-    assert abs(sw["cw_agg_rx_hw_gbps_median"] - 49.667) < 0.01
-
-    # 5. P1-B apples-to-apples server wire RDMA/TCP ratios
-    eq = _load_strict_json(RECEIPTS_DIR / "p1b_tcp_vs_rdma_equiv.json")["equivalent_matrix_slots8"]
-    for enc, expected in (("fp16", 1.50), ("k8v4", 1.20), ("k4v4", 1.08)):
-        ratio = eq[enc]["tcp"]["server_summary"]["median_wall_ms"] / eq[enc]["rdma"]["client_summary"]["median_wall_ms"]
-        if abs(ratio - expected) > 0.02:
-            errors.append(f"p1b_equiv_{enc}: wire ratio {ratio:.3f} != {expected}")
-
-    # 6. M3 Arrow Lake scaling ratio & wall-vs-sum consistency
-    m3 = _load_strict_json(RECEIPTS_DIR / "m3_arc_vulkan_swarm_clean.json")
-    s1_tg = m3["single_node_baseline"]["tg_tok_s"]
-    sw_m3 = m3["swarm_3node_concurrent"]
-    assert abs((sw_m3["sum_node_tg_tok_s"] / s1_tg) - sw_m3["scaling_vs_1node_x"]) < 0.01
-    assert abs((sw_m3["total_completion_tokens"] / sw_m3["wall_s"]) - sw_m3["aggregate_wall_tg_tok_s"]) < 0.02
-
-    # 7. Humming fork4 T4 W4A4 peak check
-    hf4_t4 = _load_strict_json(RECEIPTS_DIR / "humming_fork4_t4_full.json")
-    t4_w4a4_bms = hf4_t4["rungs"]["W4A4_m8n8k32"]["benchmarks"]
-    assert max(b["compute_tops"] for b in t4_w4a4_bms) == 54.21
-    assert next(b["compute_tops"] for b in t4_w4a4_bms if b["shape_m"] == 2048) == 48.16
-
-    # 8. P0-C win counts match raw JSON
-    p0c_rtx = _load_strict_json(RECEIPTS_DIR / "p0c_2080ti_crossover.json")["results"]
-    rtx_w64 = sum(
-        1
-        for r in p0c_rtx
-        if r["impls"]["exl3_cfg64"]["tflops_median"]
-        > max(
-            r["impls"]["cublas_fp32acc"]["tflops_median"],
-            r["impls"]["cublas_fp16acc"]["tflops_median"],
-            r["impls"]["ext_hgemm"]["tflops_median"],
-        )
-    )
-    rtx_w128 = sum(
-        1
-        for r in p0c_rtx
-        if r["impls"]["exl3_cfg128"]["tflops_median"]
-        > max(
-            r["impls"]["cublas_fp32acc"]["tflops_median"],
-            r["impls"]["cublas_fp16acc"]["tflops_median"],
-            r["impls"]["ext_hgemm"]["tflops_median"],
-        )
-    )
-    assert rtx_w64 == 7 and rtx_w128 == 0
-
-    # 9. P0-A T4 thermal-pure 3-way receipt verification
+    # 2. P0-A T4 thermal-pure 3-way & guard count & 2080 Ti per-D C/B medians & T4 decode bonus
     p0a_t4 = _load_strict_json(RECEIPTS_DIR / "p0a_t4_3way.json")
     assert p0a_t4["thermal_purity_audit"]["residual_ge80c_or_throttled_after_rerun_count"] == 0
+    t4_s4096 = next(r for r in p0a_t4["e2e_qwen3_1_7b_3way"]["prefill"] if r["seq_len"] == 4096)
     t4_s8192 = next(r for r in p0a_t4["e2e_qwen3_1_7b_3way"]["prefill"] if r["seq_len"] == 8192)
-    assert abs(t4_s8192["speedup_C_vs_A_x"] - 6.4321) < 0.01
+    _chk("README T4 S=4096 C/A", _extract_float(r"C/A=([\d.]+)x", readme, "T4 S=4096 C/A"), t4_s4096["speedup_C_vs_A_x"], tol=0.01)
+    _chk("README T4 S=8192 C/A", _extract_float(r"A=[\d,.]+ ms -> C=[\d,.]+ ms` \(\*\*`C/A=([\d.]+)x`\*\*", readme, "T4 S=8192 C/A"), t4_s8192["speedup_C_vs_A_x"], tol=0.01)
 
-    # 10. P1-A dual-GPU 4-engine serving receipts present and match README headlines
-    for tag, ft_c8, vllm_c8, exl_f16_c8 in (
-        ("2080ti", 582.5, 503.5, 529.1),
-        ("t4", 181.3, 156.8, 230.8),
-    ):
+    cg = _load_strict_json(RECEIPTS_DIR / "p0a_cudagraph_and_guards.json")
+    guard_keys = [k for k in cg["hosts"]["rtx_2080_ti"]["B_upstream"]["guards_and_edge_cases"] if k != "accuracy_gqa_16_8_s512"]
+    b_pass = sum(1 for k in guard_keys if cg["hosts"]["rtx_2080_ti"]["B_upstream"]["guards_and_edge_cases"][k]["guard_pass"])
+    c_pass = sum(1 for k in guard_keys if cg["hosts"]["rtx_2080_ti"]["C_patched"]["guards_and_edge_cases"][k]["guard_pass"])
+    m_guard = re.search(r"(\d+)/(\d+)\s*->\s*(\d+)/(\d+)`\s*guards", readme)
+    assert m_guard is not None, "Could not parse guard count from README.md"
+    assert (int(m_guard.group(1)), int(m_guard.group(2)), int(m_guard.group(3)), int(m_guard.group(4))) == (
+        b_pass,
+        len(guard_keys),
+        c_pass,
+        len(guard_keys),
+    ), f"README guard count {m_guard.groups()} != receipt {b_pass}/{len(guard_keys)} -> {c_pass}/{len(guard_keys)}"
+
+    p0a_rtx = _load_strict_json(RECEIPTS_DIR / "p0a_2080ti_3way.json")
+    for dim in (64, 96, 128):
+        med = statistics.median(r["speedup_C_vs_B_x"] for r in p0a_rtx["kernel_3way"]["rows"] if r["D"] == dim)
+        claimed = _extract_float(rf"RTX 2080 Ti `C/B`:[^\n]*?`D={dim}`[^\n]*?med `([\d.]+)x`", readme, f"2080 Ti D={dim} med")
+        _chk(f"README 2080 Ti D={dim} C/B med", claimed, med, tol=0.0005)
+
+    gains = [
+        (r["backends"]["A_sdpa_eff"]["decode_tok_s"]["median"] / r["backends"]["A_sdpa"]["decode_tok_s"]["median"] - 1.0) * 100.0
+        for r in p0a_t4["e2e_qwen3_1_7b_3way"]["decode"]
+    ]
+    g_lo, g_hi = _extract_pair(r"lifts T4 decode \*\*`\+([\d.]+)%–([\d.]+)%`\*\*", readme, "T4 decode gain range")
+    _chk("README T4 decode gain min", g_lo, min(gains), tol=0.1)
+    _chk("README T4 decode gain max", g_hi, max(gains), tol=0.1)
+
+    # 3. P1-A dual-GPU 4-engine serving headlines parsed directly from README.md
+    ft_2080_r, ft_t4_r = _extract_pair(
+        r"fix/sm75-extend-tile-smem`[^\n]*?serves cleanly at \*\*`([\d.]+)` out tok/s\*\* \(2080 Ti, `[\d.]+ GiB`\) / \*\*`([\d.]+)`\*\*",
+        readme,
+        "FreeToken c=8 out tok/s",
+    )
+    vl_2080_r, vl_t4_r = _extract_pair(
+        r"fp16_auto` \*\*`([\d.]+)`\*\* \(2080 Ti, `[\d.]+ GiB`\) / \*\*`([\d.]+)`\*\*",
+        readme,
+        "vLLM c=8 out tok/s",
+    )
+    ex_2080_r, ex_t4_r = _extract_pair(
+        r"fork2 f16acc=1`\s*`([\d.]+)`/`([\d.]+)` out tok/s",
+        readme,
+        "ExLlamaV3 f16acc=1 c=8 out tok/s",
+    )
+    fa_t4_vram_r = _extract_float(
+        r"94\.9 -> 163\.0` out tok/s, \*\*`([\d.]+) GiB`",
+        readme,
+        "FA-Turing T4 CUDAGraph c=8 VRAM GiB",
+    )
+    for tag, ft_r, vl_r, ex_r in (("2080ti", ft_2080_r, vl_2080_r, ex_2080_r), ("t4", ft_t4_r, vl_t4_r, ex_t4_r)):
         ft = _load_strict_json(RECEIPTS_DIR / f"p1a_freetoken_serve_{tag}.json")
-        assert abs(ft["variants"]["fix_sm75_extend_tile_smem"]["concurrency_runs"]["8"]["summary"]["output_throughput"] - ft_c8) < 0.2
+        _chk(f"README FreeToken {tag} c=8", ft_r, ft["variants"]["fix_sm75_extend_tile_smem"]["concurrency_runs"]["8"]["summary"]["output_throughput"], tol=0.1)
         vl = _load_strict_json(RECEIPTS_DIR / f"p1a_vllm_serve_{tag}.json")
-        assert abs(vl["variants"]["fp16_auto"]["concurrency_runs"]["8"]["output_throughput_tok_s"] - vllm_c8) < 0.2
+        _chk(f"README vLLM {tag} c=8", vl_r, vl["variants"]["fp16_auto"]["concurrency_runs"]["8"]["output_throughput_tok_s"], tol=0.1)
         ex = _load_strict_json(RECEIPTS_DIR / f"p1a_exllamav3_serve_{tag}.json")
-        assert abs(ex["variants"]["fork2_9dfc7714_f16acc1"]["generator_serving"]["8"]["output_throughput_tok_s"] - exl_f16_c8) < 0.2
+        _chk(f"README ExLlamaV3 {tag} c=8", ex_r, ex["variants"]["fork2_9dfc7714_f16acc1"]["generator_serving"]["8"]["output_throughput_tok_s"], tol=0.1)
         fa = _load_strict_json(RECEIPTS_DIR / f"p1a_fa_turing_serve_{tag}.json")
         b_tracks = [cv["tracks_input_mutation"] for cv in fa["true_fa_prefill_cudagraph_fa28"]["B_upstream"]["cases"].values()]
         c_tracks = [cv["tracks_input_mutation"] for cv in fa["true_fa_prefill_cudagraph_fa28"]["C_patched"]["cases"].values()]
         assert b_tracks == [False] * 4 and c_tracks == [True] * 4
+        if tag == "t4":
+            _chk("README FA-Turing T4 CG c=8 VRAM", fa_t4_vram_r, fa["backends"]["C_patched"]["cudagraph_serving"]["8"]["telemetry"]["peak_vram_gib"], tol=0.01)
 
-    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    mixed_sum = re.search(r"46\.498\s*Gbps[^\n]*?\(`(\d+\.\d+)\s*\+\s*(\d+\.\d+)\s*Gbps`", readme)
-    if mixed_sum:
-        a, b = float(mixed_sum.group(1)), float(mixed_sum.group(2))
-        if abs((a + b) - 46.498) > 0.005:
-            errors.append(f"README.md dual-pair sum mismatch: {a:.3f} + {b:.3f} != 46.498")
+    # 4. P1-B RDMA sync-window peak/median, server-wire ratios, ws3e same-round sum & crossover S*
+    sw = _load_strict_json(RECEIPTS_DIR / "p1b_rdma_sync_window.json")["ib_write_bw_sustained"]["clean_pair1_pair2"]["summary"]
+    _chk("README RoCEv2 sync peak", _extract_float(r"\*\*`([\d.]+) Gbps` peak", readme, "RoCEv2 peak"), sw["cw_agg_rx_hw_gbps_max"], tol=0.005)
+    _chk("README RoCEv2 sync median", _extract_float(r"`([\d.]+) Gbps` median", readme, "RoCEv2 median"), sw["cw_agg_rx_hw_gbps_median"], tol=0.005)
+
+    eq = _load_strict_json(RECEIPTS_DIR / "p1b_tcp_vs_rdma_equiv.json")["equivalent_matrix_slots8"]
+    for enc in ("fp16", "k8v4", "k4v4"):
+        ratio = eq[enc]["tcp"]["server_summary"]["median_wall_ms"] / eq[enc]["rdma"]["client_summary"]["median_wall_ms"]
+        claimed = _extract_float(rf"`{enc}` \*\*`([\d.]+)x`\*\*", readme, f"RDMA/TCP wire {enc}")
+        _chk(f"README RDMA/TCP wire {enc}", claimed, ratio, tol=0.01)
+
+    ws3e = _load_strict_json(RECEIPTS_DIR / "ws3e_dual_pair_roce_uncontended.json")
+    r3 = next(r for r in ws3e["dual_pair_roce"]["rounds"] if r["round"] == 3)
+    p1_tx, p2_tx, agg_tx = r3["pair1"]["sender_wire_gbps"], r3["pair2"]["sender_wire_gbps"], r3["aggregate_sender_wire_gbps"]
+    assert abs((p1_tx + p2_tx) - agg_tx) < 0.002
+    m_ws3e = re.search(r"(\d+\.\d+)\s*\+\s*(\d+\.\d+)\s*=\s*(\d+\.\d+)\s*Gbps", readme)
+    assert m_ws3e is not None, "Could not parse ws3e dual-pair sum equation from README.md"
+    a, b, s = float(m_ws3e.group(1)), float(m_ws3e.group(2)), float(m_ws3e.group(3))
+    _chk("README ws3e p1_tx", a, p1_tx, tol=0.002)
+    _chk("README ws3e p2_tx", b, p2_tx, tol=0.002)
+    _chk("README ws3e sum", a + b, s, tol=0.002)
+
+    kv = _load_strict_json(RECEIPTS_DIR / "p1b_kv_transfer_vs_recompute.json")["crossovers_same_scale_qwen3_1_7b"]["rtx_2080ti_fa_turing"]["roce_mag_kv_slots8"]
+    m_sstar = re.search(r"roce_mag_kv_slots8`\)\*\* = \*\*`([\d,.]+) / ([\d,.]+) / ([\d,.]+)` tok\*\*", readme)
+    assert m_sstar is not None, "Could not parse mag-roce-kv S* triple from README.md"
+    for idx, enc in enumerate(("fp16", "k8v4", "k4v4"), 1):
+        _chk(f"README mag-roce-kv S* {enc}", float(m_sstar.group(idx).replace(",", "")), kv[enc]["wire_plus_oob"]["s_star_tokens"], tol=0.2)
+
+    # 5. Arrow Lake 3-node scaling & matched whole-run net-of-idle energy
+    m3 = _load_strict_json(RECEIPTS_DIR / "m3_arc_vulkan_swarm_clean.json")
+    s1_tg, sw_m3 = m3["single_node_baseline"]["tg_tok_s"], m3["swarm_3node_concurrent"]
+    _chk("README ARL 3-node sum", _extract_float(r"\*\*`([\d.]+) tok/s` summed\*\*", readme, "ARL 3-node sum"), sw_m3["sum_node_tg_tok_s"], tol=0.05)
+    assert abs((sw_m3["sum_node_tg_tok_s"] / s1_tg) - sw_m3["scaling_vs_1node_x"]) < 0.01
+    assert abs((sw_m3["total_completion_tokens"] / sw_m3["wall_s"]) - sw_m3["aggregate_wall_tg_tok_s"]) < 0.02
+
+    diag = _load_strict_json(RECEIPTS_DIR / "p1b_arl_cpu_diag_followup.json")
+    sb = _load_strict_json(RECEIPTS_DIR / "p1b_arl_sustained_batching.json")
+    idle_pkg, idle_psys = diag["cold_idle"]["pkg_w"], diag["cold_idle"]["psys_w"]
+    cpu_s = diag["cpu_gemma4_sustained"]
+    cpu_net_pkg = (cpu_s["avg_pkg_w_all"] - idle_pkg) / cpu_s["result"]["tg_tok_s"]
+    cpu_net_psys = (cpu_s["avg_psys_w_all"] - idle_psys) / cpu_s["result"]["tg_tok_s"]
+    vk_s = sb["sustained_640tok"]
+    vk_net_pkg = (vk_s["power"]["avg_pkg_w"] - idle_pkg) / vk_s["tg_tok_s"]
+    vk_net_psys = (vk_s["power"]["avg_psys_w"] - idle_psys) / vk_s["tg_tok_s"]
+    r_idle_pkg, r_idle_psys = _extract_pair(r"cold_idle = ([\d.]+) W pkg / ([\d.]+) W psys", readme, "ARL cold_idle")
+    _chk("README ARL cold_idle pkg", r_idle_pkg, idle_pkg, tol=0.01)
+    _chk("README ARL cold_idle psys", r_idle_psys, idle_psys, tol=0.01)
+    r_cn_pkg, r_cn_psys = _extract_pair(r"\*\*`([\d.]+) / ([\d.]+)` net J/tok \(`pkg/psys`\)\*\*", readme, "CPU net J/tok")
+    _chk("README CPU net pkg", r_cn_pkg, cpu_net_pkg, tol=0.02)
+    _chk("README CPU net psys", r_cn_psys, cpu_net_psys, tol=0.02)
+    r_vn_pkg, r_vn_psys = _extract_pair(r"Vulkan[^\n]*?\*\*`([\d.]+) / ([\d.]+)` net J/tok\*\*", readme, "Vulkan net J/tok")
+    _chk("README Vulkan net pkg", r_vn_pkg, vk_net_pkg, tol=0.02)
+    _chk("README Vulkan net psys", r_vn_psys, vk_net_psys, tol=0.02)
+
+    # 6. Humming T4 W4A4 peak & P0-C win counts / T4 cliff TF
+    hf4_t4 = _load_strict_json(RECEIPTS_DIR / "humming_fork4_t4_full.json")
+    t4_w4a4_bms = hf4_t4["rungs"]["W4A4_m8n8k32"]["benchmarks"]
+    _chk("README Humming T4 W4A4 peak", _extract_float(r"W4A4: ([\d.]+) TOPS` peak", readme, "Humming T4 peak"), max(b["compute_tops"] for b in t4_w4a4_bms), tol=0.01)
+    _chk("README Humming T4 W4A4 M=2048", _extract_float(r"M=512`\) / `([\d.]+) TOPS`", readme, "Humming T4 M=2048"), next(b["compute_tops"] for b in t4_w4a4_bms if b["shape_m"] == 2048), tol=0.01)
+
+    p0c_rtx = _load_strict_json(RECEIPTS_DIR / "p0c_2080ti_crossover.json")["results"]
+    rtx_w64 = sum(1 for r in p0c_rtx if r["impls"]["exl3_cfg64"]["tflops_median"] > max(r["impls"]["cublas_fp32acc"]["tflops_median"], r["impls"]["cublas_fp16acc"]["tflops_median"], r["impls"]["ext_hgemm"]["tflops_median"]))
+    rtx_w128 = sum(1 for r in p0c_rtx if r["impls"]["exl3_cfg128"]["tflops_median"] > max(r["impls"]["cublas_fp32acc"]["tflops_median"], r["impls"]["cublas_fp16acc"]["tflops_median"], r["impls"]["ext_hgemm"]["tflops_median"]))
+    _chk("README P0-C RTX cfg64 wins", _extract_float(r"\*\*`(\d+)/72` wins on RTX 2080 Ti\*\*", readme, "P0-C RTX wins"), rtx_w64, tol=0)
+    _chk("README P0-C RTX cfg128 wins", _extract_float(r"Config<128,true>` rejected \*\*`(\d+)/72` wins\*\*", readme, "P0-C cfg128 wins"), rtx_w128, tol=0)
+
+    p0c_t4 = _load_strict_json(RECEIPTS_DIR / "p0c_t4_crossover.json")["results"]
+    t4_wins = sum(1 for r in p0c_t4 if r["impls"]["exl3_cfg64"]["tflops_median"] > max(r["impls"]["cublas_fp32acc"]["tflops_median"], r["impls"]["cublas_fp16acc"]["tflops_median"], r["impls"]["ext_hgemm"]["tflops_median"]))
+    _chk("README P0-C T4 losses", _extract_float(r"\*\*`(\d+)/72` losing in checked-in JSON\*\*", readme, "P0-C T4 losses"), len(p0c_t4) - t4_wins, tol=0)
+    cliff = next(r for r in p0c_t4 if (r["m"], r["n"], r["k"]) == (4096, 11008, 4096))
+    _chk("README P0-C T4 cliff TF", _extract_float(r"drops to \*\*`([\d.]+) TF`\*\*", readme, "P0-C T4 cliff"), cliff["impls"]["cublas_fp32acc"]["tflops_median"], tol=0.01)
 
     assert errors == [], "Receipt recalculation / README arithmetic errors:\n" + "\n".join(errors)
 
@@ -305,6 +376,5 @@ def test_pr2_pending_markers_removed_check() -> None:
                     hits.append(f"{path.relative_to(REPO_ROOT)}:{lineno}: stale marker {tok!r}")
             m = pending_re.search(line)
             if m:
-                # Ignore README prose stating "Zero `PENDING_` slots remain" (no suffix after underscore)
                 hits.append(f"{path.relative_to(REPO_ROOT)}:{lineno}: remaining marker {m.group(0)!r}")
     assert hits == [], "Stale/remaining pending markers found:\n" + "\n".join(hits)

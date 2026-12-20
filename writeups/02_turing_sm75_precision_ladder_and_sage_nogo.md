@@ -31,7 +31,7 @@ Two upstream bugs blocked `W4A4` and WSL2 builds before `mcboyle/humming` (`patc
 
 **Historical Receipt Note & `MXFP4` Status:**
 - `benchmarks/receipts/humming_fork4_t4.json` is retained strictly as a **superseded historical harness error** (`TypeError("LayerConfig.__init__() got an unexpected keyword argument 'group_size'")`); all live T4 `W4A4` numbers above come from the clean replacement receipt `benchmarks/receipts/humming_fork4_t4_full.json` (`patch_cubin_disabled="0"`). Note that `humming_fork4_t4_full.json` uses the unified rung key `W4A4_m8n8k32` (not split `gs=0`/`gs=128` keys) and omits `W8A8_MoE_64E_top8`.
-- Test-count reconciliation: CPU-stubbed runs recorded `1,572` (`test_sm75_heuristics.py` + `test_jit_infrastructure.py`) + `297` (`test_sm8x_heuristics.py`) = **`1,869` tests**; the separate earlier T4 pytest invocation recorded `1,655 / 1,655` passed.
+- Test-count reconciliation (from fork PR verification notes; raw pytest logs not bundled in `benchmarks/receipts/`): CPU-stubbed runs recorded `1,572` (`test_sm75_heuristics.py` + `test_jit_infrastructure.py`) + `297` (`test_sm8x_heuristics.py`) = **`1,869` tests**; the separate earlier T4 pytest invocation recorded `1,655 / 1,655` passed.
 - `MXFP4xFP16` produces `NONFINITE_OUTPUT` during benchmarking on both Tesla T4 and GeForce RTX 2080 Ti (reproduced in both `humming_fork4_2080ti.json` and `humming_fork4_t4_full.json`), so it must stay marked unsupported on `sm_75`.
 
 ### 1.2 Impact of Disabling Humming's Cubin Patch (`patch_cubin_disabled="1"` vs `"0"`)
