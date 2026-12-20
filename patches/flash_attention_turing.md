@@ -29,7 +29,7 @@ Built with `nvcc 12.4.131`, `g++-13`, `PyTorch 2.11.0+cu128`, CUDA `12.8`, `-arc
 | Repeated `cudaFuncSetAttribute` (20 warm iters) | `20` | **`0`** |
 | `head_dim=256` guard (silent all-zero bug on `B`) | `raised = False` (silent zeros) | **`raised = True`** (`RuntimeError`) |
 
-### Performance Attribution (100% Thermal-Pure on Both RTX 2080 Ti & Tesla T4)
+### Performance Attribution (`residual_ge80c_or_throttled_after_rerun_count = 0` on P0-A; P0-A/P1-A thermal caveats disclosed below)
 
 - **Pretrained `Qwen/Qwen3-1.7B` FP16 (`S=4096`, RTX 2080 Ti):**
   - `A_sdpa` (MATH fallback): `1,217.67 ms` (`3,363.8 pp tok/s`, `5,900.79 MiB`)

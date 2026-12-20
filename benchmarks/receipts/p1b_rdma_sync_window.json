@@ -25,8 +25,9 @@
     "cyberpower_1500_pct": 34.0,
     "node_watts": {
       "rdma-host-1": 31.66,
-      "t4-node-b": 14.26,
-      "t4-node-a": 32.18
+      "t4-node-b": 31.22,
+      "t4-node-a": 32.18,
+      "t4-node-c": 14.26
     }
   },
   "ib_write_bw_sustained": {
@@ -58,8 +59,9 @@
             "cyberpower_1500_pct": 34.0,
             "node_watts": {
               "rdma-host-1": 31.66,
-              "t4-node-b": 14.26,
-              "t4-node-a": 32.18
+              "t4-node-b": 31.22,
+              "t4-node-a": 32.18,
+              "t4-node-c": 14.26
             }
           },
           "power_during": [
@@ -71,8 +73,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.66,
-                "t4-node-b": 14.26,
-                "t4-node-a": 32.18
+                "t4-node-b": 31.22,
+                "t4-node-a": 32.18,
+                "t4-node-c": 14.26
               }
             },
             {
@@ -83,8 +86,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.76,
-                "t4-node-b": 14.35,
-                "t4-node-a": 32.08
+                "t4-node-b": 31.26,
+                "t4-node-a": 32.08,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -95,8 +99,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.76,
-                "t4-node-b": 14.35,
-                "t4-node-a": 32.08
+                "t4-node-b": 31.26,
+                "t4-node-a": 32.08,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -107,8 +112,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.76,
-                "t4-node-b": 14.35,
-                "t4-node-a": 32.08
+                "t4-node-b": 31.26,
+                "t4-node-a": 32.08,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -119,8 +125,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.76,
-                "t4-node-b": 14.35,
-                "t4-node-a": 32.08
+                "t4-node-b": 31.26,
+                "t4-node-a": 32.08,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -131,8 +138,9 @@
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
                 "rdma-host-1": 31.64,
-                "t4-node-b": 14.26,
-                "t4-node-a": 42.6
+                "t4-node-b": 31.3,
+                "t4-node-a": 42.6,
+                "t4-node-c": 14.26
               }
             }
           ],
@@ -144,8 +152,9 @@
             "cyberpower_1500_pct": 35.0,
             "node_watts": {
               "rdma-host-1": 31.64,
-              "t4-node-b": 14.26,
-              "t4-node-a": 42.6
+              "t4-node-b": 31.3,
+              "t4-node-a": 42.6,
+              "t4-node-c": 14.26
             }
           },
           "common_window": {
@@ -383,8 +392,9 @@
             "cyberpower_1500_pct": 35.0,
             "node_watts": {
               "rdma-host-1": 31.64,
-              "t4-node-b": 14.26,
-              "t4-node-a": 42.6
+              "t4-node-b": 31.3,
+              "t4-node-a": 42.6,
+              "t4-node-c": 14.26
             }
           },
           "power_during": [
@@ -396,8 +406,9 @@
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
                 "rdma-host-1": 31.64,
-                "t4-node-b": 14.26,
-                "t4-node-a": 42.6
+                "t4-node-b": 31.3,
+                "t4-node-a": 42.6,
+                "t4-node-c": 14.26
               }
             },
             {
@@ -408,8 +419,9 @@
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
                 "rdma-host-1": 31.64,
-                "t4-node-b": 14.26,
-                "t4-node-a": 42.6
+                "t4-node-b": 31.3,
+                "t4-node-a": 42.6,
+                "t4-node-c": 14.26
               }
             },
             {
@@ -420,8 +432,9 @@
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
                 "rdma-host-1": 31.64,
-                "t4-node-b": 14.26,
-                "t4-node-a": 42.6
+                "t4-node-b": 31.3,
+                "t4-node-a": 42.6,
+                "t4-node-c": 14.26
               }
             },
             {
@@ -432,8 +445,9 @@
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
                 "rdma-host-1": 31.76,
-                "t4-node-b": 14.27,
-                "t4-node-a": 52.9
+                "t4-node-b": 31.34,
+                "t4-node-a": 52.9,
+                "t4-node-c": 14.27
               }
             },
             {
@@ -444,8 +458,9 @@
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
                 "rdma-host-1": 31.76,
-                "t4-node-b": 14.27,
-                "t4-node-a": 52.9
+                "t4-node-b": 31.34,
+                "t4-node-a": 52.9,
+                "t4-node-c": 14.27
               }
             },
             {
@@ -456,8 +471,9 @@
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
                 "rdma-host-1": 31.76,
-                "t4-node-b": 14.27,
-                "t4-node-a": 52.9
+                "t4-node-b": 31.34,
+                "t4-node-a": 52.9,
+                "t4-node-c": 14.27
               }
             }
           ],
@@ -469,8 +485,9 @@
             "cyberpower_1500_pct": 35.0,
             "node_watts": {
               "rdma-host-1": 31.76,
-              "t4-node-b": 14.27,
-              "t4-node-a": 52.9
+              "t4-node-b": 31.34,
+              "t4-node-a": 52.9,
+              "t4-node-c": 14.27
             }
           },
           "common_window": {
@@ -708,8 +725,9 @@
             "cyberpower_1500_pct": 34.0,
             "node_watts": {
               "rdma-host-1": 31.74,
-              "t4-node-b": 14.26,
-              "t4-node-a": 32.84
+              "t4-node-b": 31.28,
+              "t4-node-a": 32.84,
+              "t4-node-c": 14.26
             }
           },
           "power_during": [
@@ -721,8 +739,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.74,
-                "t4-node-b": 14.26,
-                "t4-node-a": 32.84
+                "t4-node-b": 31.28,
+                "t4-node-a": 32.84,
+                "t4-node-c": 14.26
               }
             },
             {
@@ -733,8 +752,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.74,
-                "t4-node-b": 14.26,
-                "t4-node-a": 32.84
+                "t4-node-b": 31.28,
+                "t4-node-a": 32.84,
+                "t4-node-c": 14.26
               }
             },
             {
@@ -745,8 +765,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.74,
-                "t4-node-b": 14.26,
-                "t4-node-a": 32.84
+                "t4-node-b": 31.28,
+                "t4-node-a": 32.84,
+                "t4-node-c": 14.26
               }
             },
             {
@@ -757,8 +778,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.74,
-                "t4-node-b": 14.26,
-                "t4-node-a": 32.84
+                "t4-node-b": 31.28,
+                "t4-node-a": 32.84,
+                "t4-node-c": 14.26
               }
             },
             {
@@ -769,8 +791,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.74,
-                "t4-node-b": 14.26,
-                "t4-node-a": 32.84
+                "t4-node-b": 31.28,
+                "t4-node-a": 32.84,
+                "t4-node-c": 14.26
               }
             },
             {
@@ -781,8 +804,9 @@
               "cyberpower_1500_pct": 37.0,
               "node_watts": {
                 "rdma-host-1": 31.64,
-                "t4-node-b": 14.26,
-                "t4-node-a": 32.47
+                "t4-node-b": 31.25,
+                "t4-node-a": 32.47,
+                "t4-node-c": 14.26
               }
             }
           ],
@@ -794,8 +818,9 @@
             "cyberpower_1500_pct": 37.0,
             "node_watts": {
               "rdma-host-1": 31.64,
-              "t4-node-b": 14.26,
-              "t4-node-a": 32.47
+              "t4-node-b": 31.25,
+              "t4-node-a": 32.47,
+              "t4-node-c": 14.26
             }
           },
           "common_window": {
@@ -1051,8 +1076,9 @@
             "cyberpower_1500_pct": 37.0,
             "node_watts": {
               "rdma-host-1": 31.64,
-              "t4-node-b": 14.26,
-              "t4-node-a": 32.47
+              "t4-node-b": 31.25,
+              "t4-node-a": 32.47,
+              "t4-node-c": 14.26
             }
           },
           "power_during": [
@@ -1064,8 +1090,9 @@
               "cyberpower_1500_pct": 37.0,
               "node_watts": {
                 "rdma-host-1": 31.64,
-                "t4-node-b": 14.26,
-                "t4-node-a": 32.47
+                "t4-node-b": 31.25,
+                "t4-node-a": 32.47,
+                "t4-node-c": 14.26
               }
             },
             {
@@ -1076,8 +1103,9 @@
               "cyberpower_1500_pct": 37.0,
               "node_watts": {
                 "rdma-host-1": 31.64,
-                "t4-node-b": 14.26,
-                "t4-node-a": 32.47
+                "t4-node-b": 31.25,
+                "t4-node-a": 32.47,
+                "t4-node-c": 14.26
               }
             },
             {
@@ -1088,8 +1116,9 @@
               "cyberpower_1500_pct": 33.0,
               "node_watts": {
                 "rdma-host-1": 31.76,
-                "t4-node-b": 14.35,
-                "t4-node-a": 32.28
+                "t4-node-b": 31.28,
+                "t4-node-a": 32.28,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -1100,8 +1129,9 @@
               "cyberpower_1500_pct": 33.0,
               "node_watts": {
                 "rdma-host-1": 31.76,
-                "t4-node-b": 14.35,
-                "t4-node-a": 32.28
+                "t4-node-b": 31.28,
+                "t4-node-a": 32.28,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -1112,8 +1142,9 @@
               "cyberpower_1500_pct": 33.0,
               "node_watts": {
                 "rdma-host-1": 31.76,
-                "t4-node-b": 14.35,
-                "t4-node-a": 32.28
+                "t4-node-b": 31.28,
+                "t4-node-a": 32.28,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -1124,8 +1155,9 @@
               "cyberpower_1500_pct": 33.0,
               "node_watts": {
                 "rdma-host-1": 31.76,
-                "t4-node-b": 14.35,
-                "t4-node-a": 32.28
+                "t4-node-b": 31.28,
+                "t4-node-a": 32.28,
+                "t4-node-c": 14.35
               }
             }
           ],
@@ -1137,8 +1169,9 @@
             "cyberpower_1500_pct": 33.0,
             "node_watts": {
               "rdma-host-1": 31.76,
-              "t4-node-b": 14.35,
-              "t4-node-a": 32.28
+              "t4-node-b": 31.28,
+              "t4-node-a": 32.28,
+              "t4-node-c": 14.35
             }
           },
           "common_window": {
@@ -1376,8 +1409,9 @@
             "cyberpower_1500_pct": 33.0,
             "node_watts": {
               "rdma-host-1": 31.76,
-              "t4-node-b": 14.35,
-              "t4-node-a": 31.98
+              "t4-node-b": 31.3,
+              "t4-node-a": 31.98,
+              "t4-node-c": 14.35
             }
           },
           "power_during": [
@@ -1389,8 +1423,9 @@
               "cyberpower_1500_pct": 33.0,
               "node_watts": {
                 "rdma-host-1": 31.76,
-                "t4-node-b": 14.35,
-                "t4-node-a": 31.98
+                "t4-node-b": 31.3,
+                "t4-node-a": 31.98,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -1401,8 +1436,9 @@
               "cyberpower_1500_pct": 33.0,
               "node_watts": {
                 "rdma-host-1": 31.76,
-                "t4-node-b": 14.35,
-                "t4-node-a": 31.98
+                "t4-node-b": 31.3,
+                "t4-node-a": 31.98,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -1413,8 +1449,9 @@
               "cyberpower_1500_pct": 33.0,
               "node_watts": {
                 "rdma-host-1": 31.76,
-                "t4-node-b": 14.35,
-                "t4-node-a": 31.98
+                "t4-node-b": 31.3,
+                "t4-node-a": 31.98,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -1425,8 +1462,9 @@
               "cyberpower_1500_pct": 33.0,
               "node_watts": {
                 "rdma-host-1": 31.74,
-                "t4-node-b": 14.35,
-                "t4-node-a": 31.89
+                "t4-node-b": 31.28,
+                "t4-node-a": 31.89,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -1437,8 +1475,9 @@
               "cyberpower_1500_pct": 33.0,
               "node_watts": {
                 "rdma-host-1": 31.74,
-                "t4-node-b": 14.35,
-                "t4-node-a": 31.89
+                "t4-node-b": 31.28,
+                "t4-node-a": 31.89,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -1449,8 +1488,9 @@
               "cyberpower_1500_pct": 33.0,
               "node_watts": {
                 "rdma-host-1": 31.74,
-                "t4-node-b": 14.35,
-                "t4-node-a": 31.89
+                "t4-node-b": 31.28,
+                "t4-node-a": 31.89,
+                "t4-node-c": 14.35
               }
             }
           ],
@@ -1462,8 +1502,9 @@
             "cyberpower_1500_pct": 33.0,
             "node_watts": {
               "rdma-host-1": 31.74,
-              "t4-node-b": 14.35,
-              "t4-node-a": 31.89
+              "t4-node-b": 31.28,
+              "t4-node-a": 31.89,
+              "t4-node-c": 14.35
             }
           },
           "common_window": {
@@ -1701,8 +1742,9 @@
             "cyberpower_1500_pct": 33.0,
             "node_watts": {
               "rdma-host-1": 31.74,
-              "t4-node-b": 14.35,
-              "t4-node-a": 31.89
+              "t4-node-b": 31.28,
+              "t4-node-a": 31.89,
+              "t4-node-c": 14.35
             }
           },
           "power_during": [
@@ -1714,8 +1756,9 @@
               "cyberpower_1500_pct": 33.0,
               "node_watts": {
                 "rdma-host-1": 31.74,
-                "t4-node-b": 14.35,
-                "t4-node-a": 31.89
+                "t4-node-b": 31.28,
+                "t4-node-a": 31.89,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -1726,8 +1769,9 @@
               "cyberpower_1500_pct": 33.0,
               "node_watts": {
                 "rdma-host-1": 31.74,
-                "t4-node-b": 14.35,
-                "t4-node-a": 31.89
+                "t4-node-b": 31.28,
+                "t4-node-a": 31.89,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -1738,8 +1782,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.76,
-                "t4-node-b": 14.35,
-                "t4-node-a": 49.4
+                "t4-node-b": 31.24,
+                "t4-node-a": 49.4,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -1750,8 +1795,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.76,
-                "t4-node-b": 14.35,
-                "t4-node-a": 49.4
+                "t4-node-b": 31.24,
+                "t4-node-a": 49.4,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -1762,8 +1808,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.76,
-                "t4-node-b": 14.35,
-                "t4-node-a": 49.4
+                "t4-node-b": 31.24,
+                "t4-node-a": 49.4,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -1774,8 +1821,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.74,
-                "t4-node-b": 14.35,
-                "t4-node-a": 34.1
+                "t4-node-b": 31.26,
+                "t4-node-a": 34.1,
+                "t4-node-c": 14.35
               }
             }
           ],
@@ -1787,8 +1835,9 @@
             "cyberpower_1500_pct": 34.0,
             "node_watts": {
               "rdma-host-1": 31.74,
-              "t4-node-b": 14.35,
-              "t4-node-a": 34.1
+              "t4-node-b": 31.26,
+              "t4-node-a": 34.1,
+              "t4-node-c": 14.35
             }
           },
           "common_window": {
@@ -2049,8 +2098,9 @@
             "cyberpower_1500_pct": 34.0,
             "node_watts": {
               "rdma-host-1": 31.66,
-              "t4-node-b": 14.34,
-              "t4-node-a": 32.08
+              "t4-node-b": 31.32,
+              "t4-node-a": 32.08,
+              "t4-node-c": 14.34
             }
           },
           "power_during": [
@@ -2062,8 +2112,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.66,
-                "t4-node-b": 14.34,
-                "t4-node-a": 32.08
+                "t4-node-b": 31.32,
+                "t4-node-a": 32.08,
+                "t4-node-c": 14.34
               }
             },
             {
@@ -2074,8 +2125,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.66,
-                "t4-node-b": 14.34,
-                "t4-node-a": 32.08
+                "t4-node-b": 31.32,
+                "t4-node-a": 32.08,
+                "t4-node-c": 14.34
               }
             },
             {
@@ -2086,8 +2138,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.66,
-                "t4-node-b": 14.34,
-                "t4-node-a": 32.08
+                "t4-node-b": 31.32,
+                "t4-node-a": 32.08,
+                "t4-node-c": 14.34
               }
             },
             {
@@ -2098,8 +2151,9 @@
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
                 "rdma-host-1": 31.64,
-                "t4-node-b": 14.36,
-                "t4-node-a": 31.89
+                "t4-node-b": 31.26,
+                "t4-node-a": 31.89,
+                "t4-node-c": 14.36
               }
             },
             {
@@ -2110,8 +2164,9 @@
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
                 "rdma-host-1": 31.64,
-                "t4-node-b": 14.36,
-                "t4-node-a": 31.89
+                "t4-node-b": 31.26,
+                "t4-node-a": 31.89,
+                "t4-node-c": 14.36
               }
             },
             {
@@ -2122,8 +2177,9 @@
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
                 "rdma-host-1": 31.64,
-                "t4-node-b": 14.36,
-                "t4-node-a": 31.89
+                "t4-node-b": 31.26,
+                "t4-node-a": 31.89,
+                "t4-node-c": 14.36
               }
             },
             {
@@ -2134,8 +2190,9 @@
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
                 "rdma-host-1": 31.64,
-                "t4-node-b": 14.36,
-                "t4-node-a": 31.89
+                "t4-node-b": 31.26,
+                "t4-node-a": 31.89,
+                "t4-node-c": 14.36
               }
             },
             {
@@ -2146,8 +2203,9 @@
               "cyberpower_1500_pct": 36.0,
               "node_watts": {
                 "rdma-host-1": 31.66,
-                "t4-node-b": 14.36,
-                "t4-node-a": 57.64
+                "t4-node-b": 31.24,
+                "t4-node-a": 57.64,
+                "t4-node-c": 14.36
               }
             }
           ],
@@ -2159,8 +2217,9 @@
             "cyberpower_1500_pct": 36.0,
             "node_watts": {
               "rdma-host-1": 31.66,
-              "t4-node-b": 14.36,
-              "t4-node-a": 57.64
+              "t4-node-b": 31.24,
+              "t4-node-a": 57.64,
+              "t4-node-c": 14.36
             }
           },
           "common_window": {
@@ -2518,8 +2577,9 @@
             "cyberpower_1500_pct": 36.0,
             "node_watts": {
               "rdma-host-1": 31.66,
-              "t4-node-b": 14.36,
-              "t4-node-a": 57.64
+              "t4-node-b": 31.24,
+              "t4-node-a": 57.64,
+              "t4-node-c": 14.36
             }
           },
           "power_during": [
@@ -2531,8 +2591,9 @@
               "cyberpower_1500_pct": 36.0,
               "node_watts": {
                 "rdma-host-1": 31.66,
-                "t4-node-b": 14.36,
-                "t4-node-a": 57.64
+                "t4-node-b": 31.24,
+                "t4-node-a": 57.64,
+                "t4-node-c": 14.36
               }
             },
             {
@@ -2543,8 +2604,9 @@
               "cyberpower_1500_pct": 36.0,
               "node_watts": {
                 "rdma-host-1": 31.66,
-                "t4-node-b": 14.36,
-                "t4-node-a": 57.64
+                "t4-node-b": 31.24,
+                "t4-node-a": 57.64,
+                "t4-node-c": 14.36
               }
             },
             {
@@ -2555,8 +2617,9 @@
               "cyberpower_1500_pct": 36.0,
               "node_watts": {
                 "rdma-host-1": 31.66,
-                "t4-node-b": 14.36,
-                "t4-node-a": 57.64
+                "t4-node-b": 31.24,
+                "t4-node-a": 57.64,
+                "t4-node-c": 14.36
               }
             },
             {
@@ -2567,8 +2630,9 @@
               "cyberpower_1500_pct": 32.0,
               "node_watts": {
                 "rdma-host-1": 31.64,
-                "t4-node-b": 14.36,
-                "t4-node-a": 33.03
+                "t4-node-b": 31.28,
+                "t4-node-a": 33.03,
+                "t4-node-c": 14.36
               }
             },
             {
@@ -2579,8 +2643,9 @@
               "cyberpower_1500_pct": 32.0,
               "node_watts": {
                 "rdma-host-1": 31.64,
-                "t4-node-b": 14.36,
-                "t4-node-a": 33.03
+                "t4-node-b": 31.28,
+                "t4-node-a": 33.03,
+                "t4-node-c": 14.36
               }
             },
             {
@@ -2591,8 +2656,9 @@
               "cyberpower_1500_pct": 32.0,
               "node_watts": {
                 "rdma-host-1": 31.64,
-                "t4-node-b": 14.36,
-                "t4-node-a": 33.03
+                "t4-node-b": 31.28,
+                "t4-node-a": 33.03,
+                "t4-node-c": 14.36
               }
             },
             {
@@ -2603,8 +2669,9 @@
               "cyberpower_1500_pct": 32.0,
               "node_watts": {
                 "rdma-host-1": 31.64,
-                "t4-node-b": 14.36,
-                "t4-node-a": 33.03
+                "t4-node-b": 31.28,
+                "t4-node-a": 33.03,
+                "t4-node-c": 14.36
               }
             }
           ],
@@ -2616,8 +2683,9 @@
             "cyberpower_1500_pct": 32.0,
             "node_watts": {
               "rdma-host-1": 31.64,
-              "t4-node-b": 14.36,
-              "t4-node-a": 33.03
+              "t4-node-b": 31.28,
+              "t4-node-a": 33.03,
+              "t4-node-c": 14.36
             }
           },
           "common_window": {
@@ -2975,8 +3043,9 @@
             "cyberpower_1500_pct": 32.0,
             "node_watts": {
               "rdma-host-1": 31.64,
-              "t4-node-b": 14.36,
-              "t4-node-a": 33.03
+              "t4-node-b": 31.28,
+              "t4-node-a": 33.03,
+              "t4-node-c": 14.36
             }
           },
           "power_during": [
@@ -2988,8 +3057,9 @@
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
                 "rdma-host-1": 31.66,
-                "t4-node-b": 14.34,
-                "t4-node-a": 32.56
+                "t4-node-b": 31.3,
+                "t4-node-a": 32.56,
+                "t4-node-c": 14.34
               }
             },
             {
@@ -3000,8 +3070,9 @@
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
                 "rdma-host-1": 31.66,
-                "t4-node-b": 14.34,
-                "t4-node-a": 32.56
+                "t4-node-b": 31.3,
+                "t4-node-a": 32.56,
+                "t4-node-c": 14.34
               }
             },
             {
@@ -3012,8 +3083,9 @@
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
                 "rdma-host-1": 31.66,
-                "t4-node-b": 14.34,
-                "t4-node-a": 32.56
+                "t4-node-b": 31.3,
+                "t4-node-a": 32.56,
+                "t4-node-c": 14.34
               }
             },
             {
@@ -3024,8 +3096,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.74,
-                "t4-node-b": 14.35,
-                "t4-node-a": 32.28
+                "t4-node-b": 31.26,
+                "t4-node-a": 32.28,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -3036,8 +3109,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.74,
-                "t4-node-b": 14.35,
-                "t4-node-a": 32.28
+                "t4-node-b": 31.26,
+                "t4-node-a": 32.28,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -3048,8 +3122,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.74,
-                "t4-node-b": 14.35,
-                "t4-node-a": 32.28
+                "t4-node-b": 31.26,
+                "t4-node-a": 32.28,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -3060,8 +3135,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.74,
-                "t4-node-b": 14.35,
-                "t4-node-a": 32.28
+                "t4-node-b": 31.26,
+                "t4-node-a": 32.28,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -3072,8 +3148,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.74,
-                "t4-node-b": 14.35,
-                "t4-node-a": 32.28
+                "t4-node-b": 31.26,
+                "t4-node-a": 32.28,
+                "t4-node-c": 14.35
               }
             }
           ],
@@ -3085,8 +3162,9 @@
             "cyberpower_1500_pct": 34.0,
             "node_watts": {
               "rdma-host-1": 31.66,
-              "t4-node-b": 14.35,
-              "t4-node-a": 36.4
+              "t4-node-b": 31.34,
+              "t4-node-a": 36.4,
+              "t4-node-c": 14.35
             }
           },
           "common_window": {
@@ -3465,8 +3543,9 @@
             "cyberpower_1500_pct": 34.0,
             "node_watts": {
               "rdma-host-1": 31.66,
-              "t4-node-b": 14.35,
-              "t4-node-a": 36.4
+              "t4-node-b": 31.34,
+              "t4-node-a": 36.4,
+              "t4-node-c": 14.35
             }
           },
           "power_during": [
@@ -3478,8 +3557,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.66,
-                "t4-node-b": 14.35,
-                "t4-node-a": 36.4
+                "t4-node-b": 31.34,
+                "t4-node-a": 36.4,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -3490,8 +3570,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.66,
-                "t4-node-b": 14.35,
-                "t4-node-a": 36.4
+                "t4-node-b": 31.34,
+                "t4-node-a": 36.4,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -3502,8 +3583,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.66,
-                "t4-node-b": 14.35,
-                "t4-node-a": 36.4
+                "t4-node-b": 31.34,
+                "t4-node-a": 36.4,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -3514,8 +3596,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.66,
-                "t4-node-b": 14.35,
-                "t4-node-a": 36.4
+                "t4-node-b": 31.34,
+                "t4-node-a": 36.4,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -3526,8 +3609,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.64,
-                "t4-node-b": 14.34,
-                "t4-node-a": 32.37
+                "t4-node-b": 31.26,
+                "t4-node-a": 32.37,
+                "t4-node-c": 14.34
               }
             },
             {
@@ -3538,8 +3622,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.64,
-                "t4-node-b": 14.34,
-                "t4-node-a": 32.37
+                "t4-node-b": 31.26,
+                "t4-node-a": 32.37,
+                "t4-node-c": 14.34
               }
             },
             {
@@ -3550,8 +3635,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.64,
-                "t4-node-b": 14.34,
-                "t4-node-a": 32.37
+                "t4-node-b": 31.26,
+                "t4-node-a": 32.37,
+                "t4-node-c": 14.34
               }
             }
           ],
@@ -3563,8 +3649,9 @@
             "cyberpower_1500_pct": 34.0,
             "node_watts": {
               "rdma-host-1": 31.64,
-              "t4-node-b": 14.34,
-              "t4-node-a": 32.37
+              "t4-node-b": 31.26,
+              "t4-node-a": 32.37,
+              "t4-node-c": 14.34
             }
           },
           "common_window": {
@@ -3922,8 +4009,9 @@
             "cyberpower_1500_pct": 34.0,
             "node_watts": {
               "rdma-host-1": 31.76,
-              "t4-node-b": 14.35,
-              "t4-node-a": 32.18
+              "t4-node-b": 31.32,
+              "t4-node-a": 32.18,
+              "t4-node-c": 14.35
             }
           },
           "power_during": [
@@ -3935,8 +4023,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.76,
-                "t4-node-b": 14.35,
-                "t4-node-a": 32.18
+                "t4-node-b": 31.32,
+                "t4-node-a": 32.18,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -3947,8 +4036,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.76,
-                "t4-node-b": 14.35,
-                "t4-node-a": 32.18
+                "t4-node-b": 31.32,
+                "t4-node-a": 32.18,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -3959,8 +4049,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.76,
-                "t4-node-b": 14.35,
-                "t4-node-a": 32.18
+                "t4-node-b": 31.32,
+                "t4-node-a": 32.18,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -3971,8 +4062,9 @@
               "cyberpower_1500_pct": 34.0,
               "node_watts": {
                 "rdma-host-1": 31.76,
-                "t4-node-b": 14.35,
-                "t4-node-a": 32.18
+                "t4-node-b": 31.32,
+                "t4-node-a": 32.18,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -3983,8 +4075,9 @@
               "cyberpower_1500_pct": 36.0,
               "node_watts": {
                 "rdma-host-1": 31.64,
-                "t4-node-b": 14.44,
-                "t4-node-a": 32.08
+                "t4-node-b": 31.3,
+                "t4-node-a": 32.08,
+                "t4-node-c": 14.44
               }
             },
             {
@@ -3995,8 +4088,9 @@
               "cyberpower_1500_pct": 36.0,
               "node_watts": {
                 "rdma-host-1": 31.64,
-                "t4-node-b": 14.44,
-                "t4-node-a": 32.08
+                "t4-node-b": 31.3,
+                "t4-node-a": 32.08,
+                "t4-node-c": 14.44
               }
             }
           ],
@@ -4008,8 +4102,9 @@
             "cyberpower_1500_pct": 36.0,
             "node_watts": {
               "rdma-host-1": 31.64,
-              "t4-node-b": 14.44,
-              "t4-node-a": 32.08
+              "t4-node-b": 31.3,
+              "t4-node-a": 32.08,
+              "t4-node-c": 14.44
             }
           },
           "common_window": {
@@ -4367,8 +4462,9 @@
             "cyberpower_1500_pct": 36.0,
             "node_watts": {
               "rdma-host-1": 31.64,
-              "t4-node-b": 14.44,
-              "t4-node-a": 32.08
+              "t4-node-b": 31.3,
+              "t4-node-a": 32.08,
+              "t4-node-c": 14.44
             }
           },
           "power_during": [
@@ -4380,8 +4476,9 @@
               "cyberpower_1500_pct": 36.0,
               "node_watts": {
                 "rdma-host-1": 31.66,
-                "t4-node-b": 14.35,
-                "t4-node-a": 31.89
+                "t4-node-b": 31.28,
+                "t4-node-a": 31.89,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -4392,8 +4489,9 @@
               "cyberpower_1500_pct": 36.0,
               "node_watts": {
                 "rdma-host-1": 31.66,
-                "t4-node-b": 14.35,
-                "t4-node-a": 31.89
+                "t4-node-b": 31.28,
+                "t4-node-a": 31.89,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -4404,8 +4502,9 @@
               "cyberpower_1500_pct": 36.0,
               "node_watts": {
                 "rdma-host-1": 31.66,
-                "t4-node-b": 14.35,
-                "t4-node-a": 31.89
+                "t4-node-b": 31.28,
+                "t4-node-a": 31.89,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -4416,8 +4515,9 @@
               "cyberpower_1500_pct": 36.0,
               "node_watts": {
                 "rdma-host-1": 31.66,
-                "t4-node-b": 14.35,
-                "t4-node-a": 31.89
+                "t4-node-b": 31.28,
+                "t4-node-a": 31.89,
+                "t4-node-c": 14.35
               }
             },
             {
@@ -4428,8 +4528,9 @@
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
                 "rdma-host-1": 31.64,
-                "t4-node-b": 14.44,
-                "t4-node-a": 31.79
+                "t4-node-b": 31.28,
+                "t4-node-a": 31.79,
+                "t4-node-c": 14.44
               }
             },
             {
@@ -4440,8 +4541,9 @@
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
                 "rdma-host-1": 31.64,
-                "t4-node-b": 14.44,
-                "t4-node-a": 31.79
+                "t4-node-b": 31.28,
+                "t4-node-a": 31.79,
+                "t4-node-c": 14.44
               }
             },
             {
@@ -4452,8 +4554,9 @@
               "cyberpower_1500_pct": 35.0,
               "node_watts": {
                 "rdma-host-1": 31.64,
-                "t4-node-b": 14.44,
-                "t4-node-a": 31.79
+                "t4-node-b": 31.28,
+                "t4-node-a": 31.79,
+                "t4-node-c": 14.44
               }
             }
           ],
@@ -4465,8 +4568,9 @@
             "cyberpower_1500_pct": 35.0,
             "node_watts": {
               "rdma-host-1": 31.64,
-              "t4-node-b": 14.44,
-              "t4-node-a": 31.79
+              "t4-node-b": 31.28,
+              "t4-node-a": 31.79,
+              "t4-node-c": 14.44
             }
           },
           "common_window": {
@@ -4829,8 +4933,9 @@
     "cyberpower_1500_pct": 35.0,
     "node_watts": {
       "rdma-host-1": 31.64,
-      "t4-node-b": 14.44,
-      "t4-node-a": 31.79
+      "t4-node-b": 31.28,
+      "t4-node-a": 31.79,
+      "t4-node-c": 14.44
     }
   },
   "finished_utc": "2026-12-20T14:41:46Z"
