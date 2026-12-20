@@ -1,0 +1,2553 @@
+{
+  "schema": "bd.p1b.arl_sustained_batching.v1",
+  "timestamp_utc": "2026-12-20T14:38:55Z",
+  "node": "edge-node-1",
+  "model": "gemma4-p1b",
+  "server_config": {
+    "node": "edge-node-1",
+    "vulkan": true,
+    "num_parallel": 4,
+    "ollama_version": "ollama version is 0.40.18",
+    "startup_log": "{\"version\":\"0.40.18\"}\ntime=2026-12-20T14:38:55.758Z level=INFO source=types.go:32 msg=\"inference compute\" id=0 filter_id=0 library=Vulkan compute=0.0 name=Vulkan0 description=\"Intel(R) Graphics (ARL)\" libdirs=ollama,vulkan driver=0.0 pci_id=0000:00:02.0 type=iGPU total=\"22.6 GiB\" available=\"18.6 GiB\"\ntime=2026-12-20T14:38:55.758Z level=INFO source=routes.go:2596 msg=\"vram-based default context\" total_vram=\"22.6 GiB\" default_num_ctx=4096"
+  },
+  "ps_snapshot": "---PS---\nNAME                 ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL               \ngemma4-p1b:latest    d3c22aec044f    14 GB    100% GPU     4096       llamacpp    29 minutes from now    \n---API_PS---\n{\"models\":[{\"name\":\"gemma4-p1b:latest\",\"model\":\"gemma4-p1b:latest\",\"size\":14927171418,\"digest\":\"d3c22aec044f1c07f8acfb2a272d21245f6b34f10621e46c7240152f2b7751f7\",\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"gemma4\",\"families\":[\"gemma4\"],\"parameter_size\":\"25.2B\",\"quantization_level\":\"Q3_K_L\"},\"expires_at\":\"2026-12-20T15:09:17.405803015Z\",\"size_vram\":14927171418,\"context_length\":4096,\"runner\":\"llamacpp\"}]}\n---MEM---\n               total        used        free      shared  buff/cache   available\nMem:           30835       23964         233       18028       25126        6871\nSwap:          15900       15900           0\n---RSS---\n   2196 38188 2714948 ollama\n1444361 40412 2640672 ollama\n1444454 440552 17270300 llama-server\n---LOG_OFFLOAD---\nload_tensors: offloading output layer to GPU\nload_tensors: offloading 29 repeating layers to GPU\nload_tensors: offloaded 31/31 layers to GPU\nload_tensors:   CPU_Mapped model buffer size =   577.50 MiB\nload_tensors:      Vulkan0 model buffer size = 13168.97 MiB\nllama_kv_cache_iswa: creating non-SWA KV cache, size = 4096 cells\nllama_kv_cache: size =  170.00 MiB (  4096 cells,   5 layers,  4/4 seqs), K (q8_0):   85.00 MiB, V (q8_0):   85.00 MiB\nllama_kv_cache_iswa: creating     SWA KV cache, size = 2048 cells\nllama_kv_cache: size =  850.00 MiB (  2048 cells,  25 layers,  4/4 seqs), K (q8_0):  425.00 MiB, V (q8_0):  425.00 MiB\nsched_reserve:    Vulkan0 compute buffer size =   210.05 MiB\nsched_reserve: Vulkan_Host compute buffer size =    56.06 MiB\ncmn  common_init_: KV cache shifting is not supported for this context, disabling KV cache shifting",
+  "burst_160tok": {
+    "wall_s": 29.139,
+    "ttft_s": 0.497,
+    "load_s": 0.002,
+    "prompt_eval_s": 0.487,
+    "eval_s": 28.64,
+    "prompt_tokens": 69,
+    "completion_tokens": 160,
+    "pp_tok_s": 141.81,
+    "tg_tok_s": 5.59,
+    "stream_chunks": 160,
+    "windows": [
+      {
+        "window": 1,
+        "t_start_s": 0.5,
+        "t_end_s": 7.66,
+        "chunks": 40,
+        "tok_s": 5.59
+      },
+      {
+        "window": 2,
+        "t_start_s": 7.66,
+        "t_end_s": 14.82,
+        "chunks": 40,
+        "tok_s": 5.59
+      },
+      {
+        "window": 3,
+        "t_start_s": 14.82,
+        "t_end_s": 21.98,
+        "chunks": 40,
+        "tok_s": 5.59
+      },
+      {
+        "window": 4,
+        "t_start_s": 21.98,
+        "t_end_s": 29.14,
+        "chunks": 40,
+        "tok_s": 5.59
+      }
+    ],
+    "done_reason": "length",
+    "response_len": 714,
+    "thinking_len": 0,
+    "preview": "To explain how Vulken 1.4-compliant integrated GPUs (iGPUs) optimize the decoding phase of a Mixture-of-Experts (MoE) Large Language Model (LLM), we must look at the intersection o",
+    "node": "edge-node-1",
+    "measured_wall_s": 29.208,
+    "power": {
+      "sample_count": 30,
+      "avg_pkg_w": 20.95,
+      "peak_pkg_w": 22.19,
+      "avg_psys_w": 49.57,
+      "peak_psys_w": 51.21,
+      "apc_1500_min_pct": 73.0,
+      "apc_1500_max_pct": 74.0,
+      "per_node_pkg": {
+        "edge-node-1": {
+          "avg_w": 20.95,
+          "peak_w": 22.19
+        }
+      },
+      "per_node_psys": {
+        "edge-node-1": {
+          "avg_w": 49.57,
+          "peak_w": 51.21
+        }
+      }
+    },
+    "energy_pkg": {
+      "tok_s_per_w": 0.2668,
+      "joules_per_token_steady": 3.748,
+      "joules_per_token_wall": 3.824,
+      "wh_per_1000_tok_steady": 1.041,
+      "wh_per_1000_tok_wall": 1.062,
+      "energy_joules_wall": 611.9
+    },
+    "energy_psys": {
+      "tok_s_per_w": 0.1128,
+      "joules_per_token_steady": 8.868,
+      "joules_per_token_wall": 9.049,
+      "wh_per_1000_tok_steady": 2.463,
+      "wh_per_1000_tok_wall": 2.514,
+      "energy_joules_wall": 1447.8
+    },
+    "telemetry": {
+      "samples": [
+        {
+          "ts": 1797777557.5355794,
+          "cpu_pkg_c": 44.0,
+          "cpu_core_max_c": 44.0,
+          "dell_temps_c": {
+            "dell_Memory": 31.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 43.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 0,
+          "gpu_act_mhz": 0,
+          "gpu_card_cur_mhz": 0,
+          "cpu_avg_mhz": 1901.0,
+          "cpu_max_mhz": 4401.0,
+          "mem_used_mib": 23962,
+          "mem_avail_mib": 6873,
+          "shmem_mib": 18028,
+          "swap_used_mib": 15900,
+          "elapsed_s": 0.05
+        },
+        {
+          "ts": 1797777559.5867245,
+          "cpu_pkg_c": 40.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 31.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 43.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 1894.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 23973,
+          "mem_avail_mib": 6862,
+          "shmem_mib": 18028,
+          "swap_used_mib": 15900,
+          "elapsed_s": 2.1
+        },
+        {
+          "ts": 1797777561.588214,
+          "cpu_pkg_c": 41.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 31.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 43.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2541.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 23986,
+          "mem_avail_mib": 6849,
+          "shmem_mib": 18028,
+          "swap_used_mib": 15900,
+          "elapsed_s": 4.1
+        },
+        {
+          "ts": 1797777563.5882435,
+          "cpu_pkg_c": 40.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 31.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 43.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2093.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 23987,
+          "mem_avail_mib": 6848,
+          "shmem_mib": 18028,
+          "swap_used_mib": 15900,
+          "elapsed_s": 6.1
+        },
+        {
+          "ts": 1797777565.5909972,
+          "cpu_pkg_c": 40.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 31.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 43.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 1100,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2083.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 23987,
+          "mem_avail_mib": 6848,
+          "shmem_mib": 18028,
+          "swap_used_mib": 15900,
+          "elapsed_s": 8.1
+        },
+        {
+          "ts": 1797777567.5893874,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 31.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 43.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2225.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 23985,
+          "mem_avail_mib": 6850,
+          "shmem_mib": 18028,
+          "swap_used_mib": 15900,
+          "elapsed_s": 10.1
+        },
+        {
+          "ts": 1797777569.5870032,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 31.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 43.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2236.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 23986,
+          "mem_avail_mib": 6849,
+          "shmem_mib": 18028,
+          "swap_used_mib": 15900,
+          "elapsed_s": 12.1
+        },
+        {
+          "ts": 1797777571.5893545,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 43.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2091.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 23985,
+          "mem_avail_mib": 6850,
+          "shmem_mib": 18028,
+          "swap_used_mib": 15900,
+          "elapsed_s": 14.1
+        },
+        {
+          "ts": 1797777573.5942874,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 43.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2099.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 23989,
+          "mem_avail_mib": 6846,
+          "shmem_mib": 18028,
+          "swap_used_mib": 15900,
+          "elapsed_s": 16.1
+        },
+        {
+          "ts": 1797777575.5977168,
+          "cpu_pkg_c": 41.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 43.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2371.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 23988,
+          "mem_avail_mib": 6847,
+          "shmem_mib": 18028,
+          "swap_used_mib": 15900,
+          "elapsed_s": 18.11
+        },
+        {
+          "ts": 1797777577.5902717,
+          "cpu_pkg_c": 41.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 43.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 1970.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 23986,
+          "mem_avail_mib": 6849,
+          "shmem_mib": 18028,
+          "swap_used_mib": 15900,
+          "elapsed_s": 20.1
+        },
+        {
+          "ts": 1797777579.5934017,
+          "cpu_pkg_c": 41.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 43.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 1940.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 23988,
+          "mem_avail_mib": 6847,
+          "shmem_mib": 18028,
+          "swap_used_mib": 15900,
+          "elapsed_s": 22.1
+        },
+        {
+          "ts": 1797777581.5879316,
+          "cpu_pkg_c": 41.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 43.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 1856.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 23991,
+          "mem_avail_mib": 6844,
+          "shmem_mib": 18028,
+          "swap_used_mib": 15900,
+          "elapsed_s": 24.1
+        },
+        {
+          "ts": 1797777583.5925114,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 43.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 1600,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2115.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 23993,
+          "mem_avail_mib": 6842,
+          "shmem_mib": 18028,
+          "swap_used_mib": 15900,
+          "elapsed_s": 26.1
+        },
+        {
+          "ts": 1797777585.5941212,
+          "cpu_pkg_c": 40.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 43.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 800,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 1954.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 23994,
+          "mem_avail_mib": 6841,
+          "shmem_mib": 18028,
+          "swap_used_mib": 15900,
+          "elapsed_s": 28.11
+        }
+      ],
+      "summary": {
+        "sample_count": 15,
+        "cpu_pkg_c": {
+          "min": 40.0,
+          "avg": 41.3,
+          "max": 44.0
+        },
+        "cpu_core_max_c": {
+          "min": 40.0,
+          "avg": 40.9,
+          "max": 44.0
+        },
+        "gpu_act_mhz": {
+          "min": 0,
+          "avg": 1700,
+          "max": 2000
+        },
+        "gpu_cur_mhz": {
+          "min": 0,
+          "avg": 1866.7,
+          "max": 2000
+        },
+        "cpu_avg_mhz": {
+          "min": 1856.0,
+          "avg": 2091.3,
+          "max": 2541.0
+        },
+        "mem_used_mib": {
+          "min": 23962,
+          "avg": 23985.3,
+          "max": 23994
+        },
+        "mem_avail_mib": {
+          "min": 6841,
+          "avg": 6849.7,
+          "max": 6873
+        },
+        "shmem_mib": {
+          "min": 18028,
+          "avg": 18028,
+          "max": 18028
+        },
+        "swap_used_mib": {
+          "min": 15900,
+          "avg": 15900,
+          "max": 15900
+        }
+      }
+    }
+  },
+  "sustained_640tok": {
+    "wall_s": 120.921,
+    "ttft_s": 2.537,
+    "load_s": 0.001,
+    "prompt_eval_s": 2.406,
+    "eval_s": 118.381,
+    "prompt_tokens": 76,
+    "completion_tokens": 640,
+    "pp_tok_s": 31.59,
+    "tg_tok_s": 5.41,
+    "stream_chunks": 640,
+    "windows": [
+      {
+        "window": 1,
+        "t_start_s": 2.54,
+        "t_end_s": 32.13,
+        "chunks": 165,
+        "tok_s": 5.58
+      },
+      {
+        "window": 2,
+        "t_start_s": 32.13,
+        "t_end_s": 61.73,
+        "chunks": 160,
+        "tok_s": 5.41
+      },
+      {
+        "window": 3,
+        "t_start_s": 61.73,
+        "t_end_s": 91.32,
+        "chunks": 158,
+        "tok_s": 5.34
+      },
+      {
+        "window": 4,
+        "t_start_s": 91.32,
+        "t_end_s": 120.92,
+        "chunks": 157,
+        "tok_s": 5.3
+      }
+    ],
+    "done_reason": "length",
+    "response_len": 2324,
+    "thinking_len": 0,
+    "preview": "# Engineering Monograph: High-Throughput Sparse MoE Inference via Unified-Memory Vulken Architectures on Intel Arrow Lake\n\n**Date:** May 22, 2024  \n**Subject:** Low-Latency Sparse ",
+    "node": "edge-node-1",
+    "measured_wall_s": 120.981,
+    "power": {
+      "sample_count": 121,
+      "avg_pkg_w": 22.12,
+      "peak_pkg_w": 25.91,
+      "avg_psys_w": 51.16,
+      "peak_psys_w": 58.78,
+      "apc_1500_min_pct": 73.0,
+      "apc_1500_max_pct": 83.0,
+      "per_node_pkg": {
+        "edge-node-1": {
+          "avg_w": 22.12,
+          "peak_w": 25.91
+        }
+      },
+      "per_node_psys": {
+        "edge-node-1": {
+          "avg_w": 51.16,
+          "peak_w": 58.78
+        }
+      }
+    },
+    "energy_pkg": {
+      "tok_s_per_w": 0.2446,
+      "joules_per_token_steady": 4.089,
+      "joules_per_token_wall": 4.181,
+      "wh_per_1000_tok_steady": 1.136,
+      "wh_per_1000_tok_wall": 1.162,
+      "energy_joules_wall": 2676.1
+    },
+    "energy_psys": {
+      "tok_s_per_w": 0.1057,
+      "joules_per_token_steady": 9.457,
+      "joules_per_token_wall": 9.671,
+      "wh_per_1000_tok_steady": 2.627,
+      "wh_per_1000_tok_wall": 2.686,
+      "energy_joules_wall": 6189.4
+    },
+    "telemetry": {
+      "samples": [
+        {
+          "ts": 1797777591.803028,
+          "cpu_pkg_c": 39.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 31.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 1600,
+          "gpu_act_mhz": 1050,
+          "gpu_card_cur_mhz": 1600,
+          "cpu_avg_mhz": 2300.0,
+          "cpu_max_mhz": 4804.0,
+          "mem_used_mib": 24028,
+          "mem_avail_mib": 6807,
+          "shmem_mib": 18048,
+          "swap_used_mib": 15900,
+          "elapsed_s": 0.1
+        },
+        {
+          "ts": 1797777593.8039005,
+          "cpu_pkg_c": 39.0,
+          "cpu_core_max_c": 38.0,
+          "dell_temps_c": {
+            "dell_Memory": 31.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2186.0,
+          "cpu_max_mhz": 4809.0,
+          "mem_used_mib": 24052,
+          "mem_avail_mib": 6783,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 2.1
+        },
+        {
+          "ts": 1797777595.7551954,
+          "cpu_pkg_c": 41.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 1921.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24063,
+          "mem_avail_mib": 6772,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 4.05
+        },
+        {
+          "ts": 1797777597.802835,
+          "cpu_pkg_c": 39.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 1982.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24060,
+          "mem_avail_mib": 6775,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 6.1
+        },
+        {
+          "ts": 1797777599.8061895,
+          "cpu_pkg_c": 39.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 1920.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24059,
+          "mem_avail_mib": 6776,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 8.1
+        },
+        {
+          "ts": 1797777601.8072848,
+          "cpu_pkg_c": 39.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2250.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24063,
+          "mem_avail_mib": 6772,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 10.1
+        },
+        {
+          "ts": 1797777603.8070846,
+          "cpu_pkg_c": 40.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 1100,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2412.0,
+          "cpu_max_mhz": 4804.0,
+          "mem_used_mib": 24064,
+          "mem_avail_mib": 6771,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 12.1
+        },
+        {
+          "ts": 1797777605.8084342,
+          "cpu_pkg_c": 41.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2058.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24054,
+          "mem_avail_mib": 6781,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 14.11
+        },
+        {
+          "ts": 1797777607.8051085,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2270.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24058,
+          "mem_avail_mib": 6777,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 16.1
+        },
+        {
+          "ts": 1797777609.8068898,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2060.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24054,
+          "mem_avail_mib": 6781,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 18.1
+        },
+        {
+          "ts": 1797777611.8070161,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2297.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24058,
+          "mem_avail_mib": 6777,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 20.1
+        },
+        {
+          "ts": 1797777613.8037362,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 4055.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24061,
+          "mem_avail_mib": 6774,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 22.1
+        },
+        {
+          "ts": 1797777615.8040328,
+          "cpu_pkg_c": 41.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2187.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24051,
+          "mem_avail_mib": 6784,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 24.1
+        },
+        {
+          "ts": 1797777617.746404,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 3760.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24063,
+          "mem_avail_mib": 6772,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 26.04
+        },
+        {
+          "ts": 1797777619.802337,
+          "cpu_pkg_c": 44.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 3081.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24104,
+          "mem_avail_mib": 6731,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 28.1
+        },
+        {
+          "ts": 1797777621.8025858,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 44.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 3966.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24092,
+          "mem_avail_mib": 6743,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 30.1
+        },
+        {
+          "ts": 1797777623.8055527,
+          "cpu_pkg_c": 44.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2299.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24086,
+          "mem_avail_mib": 6749,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 32.1
+        },
+        {
+          "ts": 1797777625.7466235,
+          "cpu_pkg_c": 47.0,
+          "cpu_core_max_c": 48.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 4047.0,
+          "cpu_max_mhz": 4806.0,
+          "mem_used_mib": 24074,
+          "mem_avail_mib": 6761,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 34.04
+        },
+        {
+          "ts": 1797777627.808636,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 3516.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24072,
+          "mem_avail_mib": 6763,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 36.11
+        },
+        {
+          "ts": 1797777629.8091793,
+          "cpu_pkg_c": 44.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2944.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24076,
+          "mem_avail_mib": 6759,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 38.11
+        },
+        {
+          "ts": 1797777631.803596,
+          "cpu_pkg_c": 44.0,
+          "cpu_core_max_c": 44.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2516.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24108,
+          "mem_avail_mib": 6727,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 40.1
+        },
+        {
+          "ts": 1797777633.8036833,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 850,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2414.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24111,
+          "mem_avail_mib": 6724,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 42.1
+        },
+        {
+          "ts": 1797777635.8069553,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 44.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2014.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24105,
+          "mem_avail_mib": 6730,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 44.1
+        },
+        {
+          "ts": 1797777637.8066764,
+          "cpu_pkg_c": 44.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 1882.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24089,
+          "mem_avail_mib": 6746,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 46.1
+        },
+        {
+          "ts": 1797777639.7470994,
+          "cpu_pkg_c": 43.0,
+          "cpu_core_max_c": 44.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 3152.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24083,
+          "mem_avail_mib": 6752,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 48.04
+        },
+        {
+          "ts": 1797777641.8120027,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 44.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2057.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24078,
+          "mem_avail_mib": 6757,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 50.11
+        },
+        {
+          "ts": 1797777643.8147366,
+          "cpu_pkg_c": 41.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2161.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24101,
+          "mem_avail_mib": 6734,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 52.11
+        },
+        {
+          "ts": 1797777645.8063781,
+          "cpu_pkg_c": 41.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 33.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2244.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24085,
+          "mem_avail_mib": 6750,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 54.1
+        },
+        {
+          "ts": 1797777647.747153,
+          "cpu_pkg_c": 44.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 33.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 3462.0,
+          "cpu_max_mhz": 4459.0,
+          "mem_used_mib": 24101,
+          "mem_avail_mib": 6734,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 56.04
+        },
+        {
+          "ts": 1797777649.8057928,
+          "cpu_pkg_c": 41.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 1893.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24100,
+          "mem_avail_mib": 6735,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 58.1
+        },
+        {
+          "ts": 1797777651.8049898,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 44.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2618.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24089,
+          "mem_avail_mib": 6746,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 60.1
+        },
+        {
+          "ts": 1797777653.8051004,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 33.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2360.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24090,
+          "mem_avail_mib": 6745,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 62.1
+        },
+        {
+          "ts": 1797777655.747099,
+          "cpu_pkg_c": 44.0,
+          "cpu_core_max_c": 44.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2662.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24088,
+          "mem_avail_mib": 6747,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 64.04
+        },
+        {
+          "ts": 1797777657.81162,
+          "cpu_pkg_c": 41.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 33.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2157.0,
+          "cpu_max_mhz": 4804.0,
+          "mem_used_mib": 24084,
+          "mem_avail_mib": 6751,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 66.11
+        },
+        {
+          "ts": 1797777659.809708,
+          "cpu_pkg_c": 41.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2124.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24082,
+          "mem_avail_mib": 6753,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 68.11
+        },
+        {
+          "ts": 1797777661.811196,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 44.0,
+          "dell_temps_c": {
+            "dell_Memory": 33.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2025.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24086,
+          "mem_avail_mib": 6749,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 70.11
+        },
+        {
+          "ts": 1797777663.7795541,
+          "cpu_pkg_c": 44.0,
+          "cpu_core_max_c": 44.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 42.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 3955.0,
+          "cpu_max_mhz": 4801.0,
+          "mem_used_mib": 24091,
+          "mem_avail_mib": 6744,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 72.08
+        },
+        {
+          "ts": 1797777665.816685,
+          "cpu_pkg_c": 41.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 41.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 1842.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24068,
+          "mem_avail_mib": 6767,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 74.11
+        },
+        {
+          "ts": 1797777667.810261,
+          "cpu_pkg_c": 41.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 33.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 41.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2186.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24076,
+          "mem_avail_mib": 6759,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 76.11
+        },
+        {
+          "ts": 1797777669.8126624,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 33.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 41.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2066.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24065,
+          "mem_avail_mib": 6770,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 78.11
+        },
+        {
+          "ts": 1797777671.8139253,
+          "cpu_pkg_c": 41.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 41.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 1100,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2470.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24065,
+          "mem_avail_mib": 6770,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 80.11
+        },
+        {
+          "ts": 1797777673.8227808,
+          "cpu_pkg_c": 41.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 41.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2220.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24073,
+          "mem_avail_mib": 6762,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 82.12
+        },
+        {
+          "ts": 1797777675.810129,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 33.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 41.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2090.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24072,
+          "mem_avail_mib": 6763,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 84.11
+        },
+        {
+          "ts": 1797777677.7594376,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 44.0,
+          "dell_temps_c": {
+            "dell_Memory": 33.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 41.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 1631.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24072,
+          "mem_avail_mib": 6763,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 86.06
+        },
+        {
+          "ts": 1797777679.8082926,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 33.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 41.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2114.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24073,
+          "mem_avail_mib": 6762,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 88.11
+        },
+        {
+          "ts": 1797777681.8121555,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 44.0,
+          "dell_temps_c": {
+            "dell_Memory": 33.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 41.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2339.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24075,
+          "mem_avail_mib": 6760,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 90.11
+        },
+        {
+          "ts": 1797777683.8130405,
+          "cpu_pkg_c": 41.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 33.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 41.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 1972.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24075,
+          "mem_avail_mib": 6760,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 92.11
+        },
+        {
+          "ts": 1797777685.8124244,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 33.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 41.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2165.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24073,
+          "mem_avail_mib": 6762,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 94.11
+        },
+        {
+          "ts": 1797777687.8104143,
+          "cpu_pkg_c": 41.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 33.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 41.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 1050,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 1789.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24072,
+          "mem_avail_mib": 6763,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 96.11
+        },
+        {
+          "ts": 1797777689.815584,
+          "cpu_pkg_c": 40.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 33.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 41.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 1883.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24075,
+          "mem_avail_mib": 6760,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 98.11
+        },
+        {
+          "ts": 1797777691.8146358,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 41.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2281.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24076,
+          "mem_avail_mib": 6759,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 100.11
+        },
+        {
+          "ts": 1797777693.813099,
+          "cpu_pkg_c": 41.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 41.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2243.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24074,
+          "mem_avail_mib": 6761,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 102.11
+        },
+        {
+          "ts": 1797777695.818354,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 41.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2213.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24077,
+          "mem_avail_mib": 6758,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 104.12
+        },
+        {
+          "ts": 1797777697.8081405,
+          "cpu_pkg_c": 41.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 33.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 41.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 1913.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24079,
+          "mem_avail_mib": 6756,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 106.1
+        },
+        {
+          "ts": 1797777699.8111982,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 44.0,
+          "dell_temps_c": {
+            "dell_Memory": 33.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 41.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2226.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24079,
+          "mem_avail_mib": 6756,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 108.11
+        },
+        {
+          "ts": 1797777701.753215,
+          "cpu_pkg_c": 44.0,
+          "cpu_core_max_c": 44.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 41.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2527.0,
+          "cpu_max_mhz": 4402.0,
+          "mem_used_mib": 24079,
+          "mem_avail_mib": 6756,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 110.05
+        },
+        {
+          "ts": 1797777703.812278,
+          "cpu_pkg_c": 42.0,
+          "cpu_core_max_c": 42.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 41.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2177.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24083,
+          "mem_avail_mib": 6752,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 112.11
+        },
+        {
+          "ts": 1797777705.813953,
+          "cpu_pkg_c": 40.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 32.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 41.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 1050,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 1827.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24082,
+          "mem_avail_mib": 6753,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 114.11
+        },
+        {
+          "ts": 1797777707.755098,
+          "cpu_pkg_c": 45.0,
+          "cpu_core_max_c": 46.0,
+          "dell_temps_c": {
+            "dell_Memory": 33.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 41.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 1860.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24073,
+          "mem_avail_mib": 6762,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 116.05
+        },
+        {
+          "ts": 1797777709.8151402,
+          "cpu_pkg_c": 40.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 33.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 41.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 900,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 1896.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24075,
+          "mem_avail_mib": 6760,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 118.11
+        },
+        {
+          "ts": 1797777711.8189015,
+          "cpu_pkg_c": 41.0,
+          "cpu_core_max_c": 40.0,
+          "dell_temps_c": {
+            "dell_Memory": 33.0,
+            "dell_Other": 26.0,
+            "dell_CPU": 41.0,
+            "dell_Ambient": 46.0
+          },
+          "gpu_cur_mhz": 2000,
+          "gpu_act_mhz": 2000,
+          "gpu_card_cur_mhz": 2000,
+          "cpu_avg_mhz": 2181.0,
+          "cpu_max_mhz": 4800.0,
+          "mem_used_mib": 24076,
+          "mem_avail_mib": 6759,
+          "shmem_mib": 18053,
+          "swap_used_mib": 15900,
+          "elapsed_s": 120.12
+        }
+      ],
+      "summary": {
+        "sample_count": 61,
+        "cpu_pkg_c": {
+          "min": 39.0,
+          "avg": 41.8,
+          "max": 47.0
+        },
+        "cpu_core_max_c": {
+          "min": 38.0,
+          "avg": 41.8,
+          "max": 48.0
+        },
+        "gpu_act_mhz": {
+          "min": 850,
+          "avg": 1886.9,
+          "max": 2000
+        },
+        "gpu_cur_mhz": {
+          "min": 1600,
+          "avg": 1993.4,
+          "max": 2000
+        },
+        "cpu_avg_mhz": {
+          "min": 1631.0,
+          "avg": 2382.3,
+          "max": 4055.0
+        },
+        "mem_used_mib": {
+          "min": 24028,
+          "avg": 24076.2,
+          "max": 24111
+        },
+        "mem_avail_mib": {
+          "min": 6724,
+          "avg": 6758.8,
+          "max": 6807
+        },
+        "shmem_mib": {
+          "min": 18048,
+          "avg": 18052.9,
+          "max": 18053
+        },
+        "swap_used_mib": {
+          "min": 15900,
+          "avg": 15900,
+          "max": 15900
+        }
+      }
+    }
+  },
+  "concurrency_sweep": [
+    {
+      "concurrency": 1,
+      "wall_s": 29.542,
+      "total_completion_tokens": 160,
+      "sum_per_req_tg_tok_s": 5.59,
+      "aggregate_wall_tg_tok_s": 5.42,
+      "ttft_s": {
+        "median": 0.872,
+        "min": 0.872,
+        "max": 0.872,
+        "values": [
+          0.872
+        ]
+      },
+      "per_req_tg_tok_s": {
+        "median": 5.59,
+        "min": 5.59,
+        "max": 5.59,
+        "values": [
+          5.59
+        ]
+      },
+      "power": {
+        "sample_count": 30,
+        "avg_pkg_w": 19.68,
+        "peak_pkg_w": 21.71,
+        "avg_psys_w": 46.99,
+        "peak_psys_w": 50.43,
+        "apc_1500_min_pct": 75.0,
+        "apc_1500_max_pct": 83.0,
+        "per_node_pkg": {
+          "edge-node-1": {
+            "avg_w": 19.68,
+            "peak_w": 21.71
+          }
+        },
+        "per_node_psys": {
+          "edge-node-1": {
+            "avg_w": 46.99,
+            "peak_w": 50.43
+          }
+        }
+      },
+      "energy_pkg_wall": {
+        "tok_s_per_w": 0.2754,
+        "joules_per_token_steady": 3.631,
+        "joules_per_token_wall": 3.634,
+        "wh_per_1000_tok_steady": 1.009,
+        "wh_per_1000_tok_wall": 1.009,
+        "energy_joules_wall": 581.4
+      },
+      "energy_psys_wall": {
+        "tok_s_per_w": 0.1153,
+        "joules_per_token_steady": 8.67,
+        "joules_per_token_wall": 8.676,
+        "wh_per_1000_tok_steady": 2.408,
+        "wh_per_1000_tok_wall": 2.41,
+        "energy_joules_wall": 1388.2
+      },
+      "telemetry_summary": {
+        "sample_count": 15,
+        "cpu_pkg_c": {
+          "min": 39.0,
+          "avg": 41.4,
+          "max": 43.0
+        },
+        "cpu_core_max_c": {
+          "min": 40.0,
+          "avg": 41.5,
+          "max": 42.0
+        },
+        "gpu_act_mhz": {
+          "min": 950,
+          "avg": 1746.7,
+          "max": 2000
+        },
+        "gpu_cur_mhz": {
+          "min": 1533,
+          "avg": 1968.9,
+          "max": 2000
+        },
+        "cpu_avg_mhz": {
+          "min": 1829.0,
+          "avg": 2162.5,
+          "max": 2434.0
+        },
+        "mem_used_mib": {
+          "min": 24134,
+          "avg": 24228.7,
+          "max": 24240
+        },
+        "mem_avail_mib": {
+          "min": 6595,
+          "avg": 6606.3,
+          "max": 6701
+        },
+        "shmem_mib": {
+          "min": 18109,
+          "avg": 18109,
+          "max": 18109
+        },
+        "swap_used_mib": {
+          "min": 15900,
+          "avg": 15900,
+          "max": 15900
+        }
+      },
+      "requests": [
+        {
+          "wall_s": 29.483,
+          "ttft_s": 0.872,
+          "load_s": 0.001,
+          "prompt_eval_s": 0.491,
+          "eval_s": 28.609,
+          "prompt_tokens": 69,
+          "completion_tokens": 160,
+          "pp_tok_s": 140.45,
+          "tg_tok_s": 5.59,
+          "stream_chunks": 160,
+          "windows": [
+            {
+              "window": 1,
+              "t_start_s": 0.87,
+              "t_end_s": 8.02,
+              "chunks": 40,
+              "tok_s": 5.59
+            },
+            {
+              "window": 2,
+              "t_start_s": 8.02,
+              "t_end_s": 15.18,
+              "chunks": 40,
+              "tok_s": 5.59
+            },
+            {
+              "window": 3,
+              "t_start_s": 15.18,
+              "t_end_s": 22.33,
+              "chunks": 40,
+              "tok_s": 5.59
+            },
+            {
+              "window": 4,
+              "t_start_s": 22.33,
+              "t_end_s": 29.48,
+              "chunks": 40,
+              "tok_s": 5.59
+            }
+          ],
+          "done_reason": "length",
+          "response_len": 714,
+          "thinking_len": 0,
+          "preview": "To explain how Vulken 1.4-compliant integrated GPUs (iGPUs) optimize the decoding phase of a Mixture-of-Experts (MoE) Large Language Model (LLM), we must look at the intersection o",
+          "node": "edge-node-1"
+        }
+      ]
+    },
+    {
+      "concurrency": 2,
+      "wall_s": 60.228,
+      "total_completion_tokens": 320,
+      "sum_per_req_tg_tok_s": 5.56,
+      "aggregate_wall_tg_tok_s": 5.31,
+      "ttft_s": {
+        "median": 2.5425,
+        "min": 2.289,
+        "max": 2.796,
+        "values": [
+          2.796,
+          2.289
+        ]
+      },
+      "per_req_tg_tok_s": {
+        "median": 2.78,
+        "min": 2.77,
+        "max": 2.79,
+        "values": [
+          2.79,
+          2.77
+        ]
+      },
+      "power": {
+        "sample_count": 61,
+        "avg_pkg_w": 19.0,
+        "peak_pkg_w": 21.71,
+        "avg_psys_w": 46.64,
+        "peak_psys_w": 50.43,
+        "apc_1500_min_pct": 74.0,
+        "apc_1500_max_pct": 75.0,
+        "per_node_pkg": {
+          "edge-node-1": {
+            "avg_w": 19.0,
+            "peak_w": 21.71
+          }
+        },
+        "per_node_psys": {
+          "edge-node-1": {
+            "avg_w": 46.64,
+            "peak_w": 50.43
+          }
+        }
+      },
+      "energy_pkg_wall": {
+        "tok_s_per_w": 0.2795,
+        "joules_per_token_steady": 3.578,
+        "joules_per_token_wall": 3.576,
+        "wh_per_1000_tok_steady": 0.994,
+        "wh_per_1000_tok_wall": 0.993,
+        "energy_joules_wall": 1144.3
+      },
+      "energy_psys_wall": {
+        "tok_s_per_w": 0.1139,
+        "joules_per_token_steady": 8.783,
+        "joules_per_token_wall": 8.778,
+        "wh_per_1000_tok_steady": 2.44,
+        "wh_per_1000_tok_wall": 2.438,
+        "energy_joules_wall": 2809.0
+      },
+      "telemetry_summary": {
+        "sample_count": 31,
+        "cpu_pkg_c": {
+          "min": 38.0,
+          "avg": 40.0,
+          "max": 42.0
+        },
+        "cpu_core_max_c": {
+          "min": 38.0,
+          "avg": 39.8,
+          "max": 42.0
+        },
+        "gpu_act_mhz": {
+          "min": 1000,
+          "avg": 1871.0,
+          "max": 2000
+        },
+        "gpu_cur_mhz": {
+          "min": 1783,
+          "avg": 1993,
+          "max": 2000
+        },
+        "cpu_avg_mhz": {
+          "min": 1308.0,
+          "avg": 1879.3,
+          "max": 3182.0
+        },
+        "mem_used_mib": {
+          "min": 24211,
+          "avg": 24230.5,
+          "max": 24247
+        },
+        "mem_avail_mib": {
+          "min": 6588,
+          "avg": 6604.5,
+          "max": 6624
+        },
+        "shmem_mib": {
+          "min": 18109,
+          "avg": 18109,
+          "max": 18109
+        },
+        "swap_used_mib": {
+          "min": 15900,
+          "avg": 15900,
+          "max": 15900
+        }
+      },
+      "requests": [
+        {
+          "wall_s": 60.164,
+          "ttft_s": 2.796,
+          "load_s": 0.0,
+          "prompt_eval_s": 0.954,
+          "eval_s": 57.367,
+          "prompt_tokens": 69,
+          "completion_tokens": 160,
+          "pp_tok_s": 72.33,
+          "tg_tok_s": 2.79,
+          "stream_chunks": 160,
+          "windows": [
+            {
+              "window": 1,
+              "t_start_s": 2.8,
+              "t_end_s": 17.14,
+              "chunks": 40,
+              "tok_s": 2.79
+            },
+            {
+              "window": 2,
+              "t_start_s": 17.14,
+              "t_end_s": 31.48,
+              "chunks": 40,
+              "tok_s": 2.79
+            },
+            {
+              "window": 3,
+              "t_start_s": 31.48,
+              "t_end_s": 45.82,
+              "chunks": 39,
+              "tok_s": 2.72
+            },
+            {
+              "window": 4,
+              "t_start_s": 45.82,
+              "t_end_s": 60.16,
+              "chunks": 41,
+              "tok_s": 2.86
+            }
+          ],
+          "done_reason": "length",
+          "response_len": 714,
+          "thinking_len": 0,
+          "preview": "To explain how Vulken 1.4-compliant integrated GPUs (iGPUs) optimize the decoding phase of a Mixture-of-Experts (MoE) Large Language Model (LLM), we must look at the intersection o",
+          "node": "edge-node-1"
+        },
+        {
+          "wall_s": 59.955,
+          "ttft_s": 2.289,
+          "load_s": 0.001,
+          "prompt_eval_s": 2.281,
+          "eval_s": 57.665,
+          "prompt_tokens": 67,
+          "completion_tokens": 160,
+          "pp_tok_s": 29.37,
+          "tg_tok_s": 2.77,
+          "stream_chunks": 160,
+          "windows": [
+            {
+              "window": 1,
+              "t_start_s": 2.29,
+              "t_end_s": 16.71,
+              "chunks": 40,
+              "tok_s": 2.77
+            },
+            {
+              "window": 2,
+              "t_start_s": 16.71,
+              "t_end_s": 31.12,
+              "chunks": 40,
+              "tok_s": 2.77
+            },
+            {
+              "window": 3,
+              "t_start_s": 31.12,
+              "t_end_s": 45.54,
+              "chunks": 40,
+              "tok_s": 2.77
+            },
+            {
+              "window": 4,
+              "t_start_s": 45.54,
+              "t_end_s": 59.95,
+              "chunks": 40,
+              "tok_s": 2.77
+            }
+          ],
+          "done_reason": "length",
+          "response_len": 621,
+          "thinking_len": 0,
+          "preview": "To understand how KV-cache quantization (e.g., moving from `FP16` to `Q8_0`) affects long-context autoregressive decoding, we must look at the interplay between memory capacity, da",
+          "node": "edge-node-1"
+        }
+      ]
+    },
+    {
+      "concurrency": 4,
+      "wall_s": 71.365,
+      "total_completion_tokens": 640,
+      "sum_per_req_tg_tok_s": 9.68,
+      "aggregate_wall_tg_tok_s": 8.97,
+      "ttft_s": {
+        "median": 5.208,
+        "min": 5.162,
+        "max": 5.258,
+        "values": [
+          5.226,
+          5.162,
+          5.19,
+          5.258
+        ]
+      },
+      "per_req_tg_tok_s": {
+        "median": 2.42,
+        "min": 2.42,
+        "max": 2.42,
+        "values": [
+          2.42,
+          2.42,
+          2.42,
+          2.42
+        ]
+      },
+      "power": {
+        "sample_count": 72,
+        "avg_pkg_w": 19.1,
+        "peak_pkg_w": 19.79,
+        "avg_psys_w": 46.46,
+        "peak_psys_w": 47.51,
+        "apc_1500_min_pct": 74.0,
+        "apc_1500_max_pct": 77.0,
+        "per_node_pkg": {
+          "edge-node-1": {
+            "avg_w": 19.1,
+            "peak_w": 19.79
+          }
+        },
+        "per_node_psys": {
+          "edge-node-1": {
+            "avg_w": 46.46,
+            "peak_w": 47.51
+          }
+        }
+      },
+      "energy_pkg_wall": {
+        "tok_s_per_w": 0.4696,
+        "joules_per_token_steady": 2.129,
+        "joules_per_token_wall": 2.13,
+        "wh_per_1000_tok_steady": 0.591,
+        "wh_per_1000_tok_wall": 0.592,
+        "energy_joules_wall": 1363.1
+      },
+      "energy_psys_wall": {
+        "tok_s_per_w": 0.1931,
+        "joules_per_token_steady": 5.179,
+        "joules_per_token_wall": 5.181,
+        "wh_per_1000_tok_steady": 1.439,
+        "wh_per_1000_tok_wall": 1.439,
+        "energy_joules_wall": 3315.6
+      },
+      "telemetry_summary": {
+        "sample_count": 36,
+        "cpu_pkg_c": {
+          "min": 39.0,
+          "avg": 40.1,
+          "max": 43.0
+        },
+        "cpu_core_max_c": {
+          "min": 38.0,
+          "avg": 40.0,
+          "max": 44.0
+        },
+        "gpu_act_mhz": {
+          "min": 800,
+          "avg": 1641.7,
+          "max": 2000
+        },
+        "gpu_cur_mhz": {
+          "min": 1650,
+          "avg": 1990.3,
+          "max": 2000
+        },
+        "cpu_avg_mhz": {
+          "min": 1429.0,
+          "avg": 2026.0,
+          "max": 4452.0
+        },
+        "mem_used_mib": {
+          "min": 24241,
+          "avg": 24337.6,
+          "max": 24351
+        },
+        "mem_avail_mib": {
+          "min": 6484,
+          "avg": 6497.4,
+          "max": 6594
+        },
+        "shmem_mib": {
+          "min": 18109,
+          "avg": 18112.7,
+          "max": 18113
+        },
+        "swap_used_mib": {
+          "min": 15900,
+          "avg": 15900,
+          "max": 15900
+        }
+      },
+      "requests": [
+        {
+          "wall_s": 71.268,
+          "ttft_s": 5.226,
+          "load_s": 0.001,
+          "prompt_eval_s": 4.951,
+          "eval_s": 66.04,
+          "prompt_tokens": 69,
+          "completion_tokens": 160,
+          "pp_tok_s": 13.94,
+          "tg_tok_s": 2.42,
+          "stream_chunks": 160,
+          "windows": [
+            {
+              "window": 1,
+              "t_start_s": 5.23,
+              "t_end_s": 21.74,
+              "chunks": 41,
+              "tok_s": 2.48
+            },
+            {
+              "window": 2,
+              "t_start_s": 21.74,
+              "t_end_s": 38.25,
+              "chunks": 40,
+              "tok_s": 2.42
+            },
+            {
+              "window": 3,
+              "t_start_s": 38.25,
+              "t_end_s": 54.76,
+              "chunks": 39,
+              "tok_s": 2.36
+            },
+            {
+              "window": 4,
+              "t_start_s": 54.76,
+              "t_end_s": 71.27,
+              "chunks": 40,
+              "tok_s": 2.42
+            }
+          ],
+          "done_reason": "length",
+          "response_len": 712,
+          "thinking_len": 0,
+          "preview": "To explain how Vulken 1.4-compliant integrated GPUs (iGPUs) optimize Mixture-of-Experts (MoE) LLM decoding, we must look at the intersection of hardware-level memory architecture a",
+          "node": "edge-node-1"
+        },
+        {
+          "wall_s": 71.205,
+          "ttft_s": 5.162,
+          "load_s": 0.0,
+          "prompt_eval_s": 4.918,
+          "eval_s": 66.041,
+          "prompt_tokens": 67,
+          "completion_tokens": 160,
+          "pp_tok_s": 13.62,
+          "tg_tok_s": 2.42,
+          "stream_chunks": 160,
+          "windows": [
+            {
+              "window": 1,
+              "t_start_s": 5.16,
+              "t_end_s": 21.67,
+              "chunks": 41,
+              "tok_s": 2.48
+            },
+            {
+              "window": 2,
+              "t_start_s": 21.67,
+              "t_end_s": 38.18,
+              "chunks": 40,
+              "tok_s": 2.42
+            },
+            {
+              "window": 3,
+              "t_start_s": 38.18,
+              "t_end_s": 54.69,
+              "chunks": 39,
+              "tok_s": 2.36
+            },
+            {
+              "window": 4,
+              "t_start_s": 54.69,
+              "t_end_s": 71.2,
+              "chunks": 40,
+              "tok_s": 2.42
+            }
+          ],
+          "done_reason": "length",
+          "response_len": 659,
+          "thinking_len": 0,
+          "preview": "To understand how KV-cache quantization (e.g., moving from `FP16` to `Q8_0`) affects long-context autoregressive decoding, we must distinguish between the **weights** (static) and ",
+          "node": "edge-node-1"
+        },
+        {
+          "wall_s": 71.233,
+          "ttft_s": 5.19,
+          "load_s": 0.0,
+          "prompt_eval_s": 4.919,
+          "eval_s": 66.041,
+          "prompt_tokens": 66,
+          "completion_tokens": 160,
+          "pp_tok_s": 13.42,
+          "tg_tok_s": 2.42,
+          "stream_chunks": 160,
+          "windows": [
+            {
+              "window": 1,
+              "t_start_s": 5.19,
+              "t_end_s": 21.7,
+              "chunks": 41,
+              "tok_s": 2.48
+            },
+            {
+              "window": 2,
+              "t_start_s": 21.7,
+              "t_end_s": 38.21,
+              "chunks": 40,
+              "tok_s": 2.42
+            },
+            {
+              "window": 3,
+              "t_start_s": 38.21,
+              "t_end_s": 54.72,
+              "chunks": 39,
+              "tok_s": 2.36
+            },
+            {
+              "window": 4,
+              "t_start_s": 54.72,
+              "t_end_s": 71.23,
+              "chunks": 40,
+              "tok_s": 2.42
+            }
+          ],
+          "done_reason": "length",
+          "response_len": 734,
+          "thinking_len": 0,
+          "preview": "Continuous batching is an optimization technique designed to solve the inefficiency of \"static batching,\" where a GPU must wait for the longest sequence in a batch to finish before",
+          "node": "edge-node-1"
+        },
+        {
+          "wall_s": 71.3,
+          "ttft_s": 5.258,
+          "load_s": 0.0,
+          "prompt_eval_s": 4.953,
+          "eval_s": 66.039,
+          "prompt_tokens": 62,
+          "completion_tokens": 160,
+          "pp_tok_s": 12.52,
+          "tg_tok_s": 2.42,
+          "stream_chunks": 160,
+          "windows": [
+            {
+              "window": 1,
+              "t_start_s": 5.26,
+              "t_end_s": 21.77,
+              "chunks": 41,
+              "tok_s": 2.48
+            },
+            {
+              "window": 2,
+              "t_start_s": 21.77,
+              "t_end_s": 38.28,
+              "chunks": 40,
+              "tok_s": 2.42
+            },
+            {
+              "window": 3,
+              "t_start_s": 38.28,
+              "t_end_s": 54.79,
+              "chunks": 39,
+              "tok_s": 2.36
+            },
+            {
+              "window": 4,
+              "t_start_s": 54.79,
+              "t_end_s": 71.3,
+              "chunks": 40,
+              "tok_s": 2.42
+            }
+          ],
+          "done_reason": "length",
+          "response_len": 708,
+          "thinking_len": 0,
+          "preview": "To understand how the Linux `i915` kernel driver manages sustained matrix-multiplication (GEM-based) workloads, one must look at the interaction between the kernel-mode driver (KMD",
+          "node": "edge-node-1"
+        }
+      ]
+    }
+  ]
+}

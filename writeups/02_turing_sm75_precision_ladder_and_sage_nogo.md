@@ -1,36 +1,38 @@
 # The Turing (`sm_75`) Precision Ladder & Honest `SageAttention` `NO-GO` Proof
 
-This writeup documents two complementary sides of disciplined kernel engineering on Turing: (1) unlocking Turing's full native quantization ladder up to **`155.86 TOPS` (`W4A4` INT4 Tensor Cores)** in `humming` while diagnosing a `-14.5%` to `-18.0%` cubin-patch regression on T4 (and `0.945 ms` vs `0.042 ms` collapse on RTX 2080 Ti), and (2) killing a tempting INT8 attention port (`SageAttention`) *before* burning engineering hours because Amdahl's Law caps it at **`1.29x`**.
+This writeup documents two complementary sides of disciplined kernel engineering on Turing: (1) unlocking Turing's full native quantization ladder up to **`155.86 TOPS` (`W4A4` INT4 Tensor Cores on RTX 2080 Ti)** and **`54.21 TOPS` peak (`M=512`) / `48.16 TOPS` (`M=2048`) on Tesla T4** in `humming` while diagnosing a `-14.5%` to `-18.0%` cubin-patch regression on T4 (and `0.945 ms` vs `0.042 ms` collapse on RTX 2080 Ti), and (2) killing a tempting INT8 attention port (`SageAttention`) *before* burning engineering hours because Amdahl's Law caps it at **`1.29x`**.
 
 ---
 
 ## 1. Humming `sm_75` Precision Ladder (`N=K=4096`, PyTorch `2.11.0+cu128`, CUDA `12.8`)
 
-Measured across `benchmarks/receipts/humming_t4_*.json`, `benchmarks/receipts/humming_2080ti_*.json`, and `benchmarks/receipts/humming_fork4_2080ti.json`:
+Measured across `benchmarks/receipts/humming_t4_*.json`, `benchmarks/receipts/humming_2080ti_*.json`, `benchmarks/receipts/humming_fork4_2080ti.json`, and `benchmarks/receipts/humming_fork4_t4_full.json`:
 
 ### 1.1 Peak Compute & Decode Bandwidth (Cubin Patch Enabled: `patch_cubin_disabled="0"`)
 
-| Rung (MMA Shape) | Tesla T4 `M=1` BW | Tesla T4 Peak TOPS | RTX 2080 Ti `M=1` BW | RTX 2080 Ti Peak TOPS | Verification |
+| Rung (MMA Shape) | Tesla T4 `M=1` BW | Tesla T4 Peak TOPS (Receipt) | RTX 2080 Ti `M=1` BW | RTX 2080 Ti Peak TOPS | Verification |
 | --- | ---: | ---: | ---: | ---: | --- |
-| `cuBLAS FP16` (baseline) | `184.29 GB/s` | `26.22 TOPS` (`M=512`) | `441.07 GB/s` | `62.08 TOPS` (`M=2048`) | Baseline |
-| `W8A16` (`m16n8k8`) | `208.67 GB/s` | `25.52 TOPS` (`M=512`) | `396.91 GB/s` | `52.83 TOPS` (`M=2048`) | `3/3 PASS` |
-| `W4A16_f32acc` (`m16n8k8`) | `165.88 GB/s` | `28.41 TOPS` (`M=128`) | `316.71 GB/s` | `58.43 TOPS` (`M=512`) | `3/3 PASS` |
-| `W4A16_f16acc` (`m16n8k8`) | `167.97 GB/s` | `29.16 TOPS` (`M=128`) | `321.95 GB/s` | **`95.61 TOPS`** (`M=512`) | `3/3 PASS` |
-| `W8A8` (`m8n8k16`) | `211.80 GB/s` | `39.41 TOPS` (`M=512`) | `400.03 GB/s` | **`116.65 TOPS`** (`M=2048`) | `3/3 PASS` |
-| `W4A8` (`m8n8k16`) | `110.54 GB/s` | `43.67 TOPS` (`M=512`) | `13.84 GB/s` (`M=32`: `236.33`) | **`126.69 TOPS`** (`M=2048`) | `3/3 PASS` |
-| `MoE_W4A16_64E_top8` | `225.20 GB/s` | `13.85 TOPS` (`M=512`) | `446.66 GB/s` (`M=8`: `556.20`) | `46.19 TOPS` (`M=512`) | `3/3 PASS` |
-| `W8A8_MoE_64E_top8` (`mcboyle/humming` fix) | *Pending T4 re-run* | *Pending* | — | **`66.68 TOPS`** (`M=512`) | `3/3 PASS` (2080 Ti) |
-| `W4A4_gs128` (`m8n8k32`, `mcboyle/humming` fix) | *Pending T4 re-run* | *Pending* | — | **`137.34 TOPS`** (`M=2048`) | `3/3 PASS` (2080 Ti) |
-| `W4A4_gs0` (`m8n8k32`, `mcboyle/humming` fix) | *Pending T4 re-run* | *Pending* | — | **`155.86 TOPS`** (`M=2048`) | `3/3 PASS` (2080 Ti) |
+| `cuBLAS FP16` (baseline) | `184.29 GB/s` | `26.22 TOPS` (`M=512`, `t4_patch`; `19.60` `M=2048`, `fork4_t4_full`) | `441.07 GB/s` | `62.08 TOPS` (`M=2048`) | Baseline |
+| `W8A16` (`m16n8k8`) | `208.67 GB/s` | `25.52 TOPS` (`M=512`, `t4_patch`) / `27.84` (`M=512`, `fork4_t4_full`) | `396.91 GB/s` | `52.83 TOPS` (`M=2048`) | `3/3 PASS` |
+| `W4A16_f32acc` (`m16n8k8`) | `165.88 GB/s` | `28.41 TOPS` (`M=128`, `t4_patch`) / `27.99` (`M=128`, `fork4_t4_full`) | `316.71 GB/s` | `58.43 TOPS` (`M=512`) | `3/3 PASS` |
+| `W4A16_f16acc` (`m16n8k8`) | `167.97 GB/s` | `29.16 TOPS` (`M=128`, `t4_patch`) / `26.47` (`M=128`, `fork4_t4_full`) | `321.95 GB/s` | **`95.61 TOPS`** (`M=512`) | `3/3 PASS` |
+| `W8A8` (`m8n8k16`) | `211.80 GB/s` | `39.41 TOPS` (`M=512`, `t4_patch`) / **`40.68`** (`M=512`, `fork4_t4_full`; `37.87` @ `M=2048`) | `400.03 GB/s` | **`116.65 TOPS`** (`M=2048`) | `3/3 PASS` |
+| `W4A8` (`m8n8k16`) | `110.54 GB/s` | `43.67 TOPS` (`M=512`, `t4_patch`) / **`46.19`** (`M=512`, `fork4_t4_full`; `36.50` @ `M=2048`) | `13.84 GB/s` (`M=32`: `236.33`) | **`126.69 TOPS`** (`M=2048`) | `3/3 PASS` |
+| `MoE_W4A16_64E_top8` | `225.20 GB/s` | `13.85 TOPS` (`M=512`, `humming_t4_patch.json`) / **`14.16 TOPS`** (`M=512`, `humming_fork4_t4_full.json`) | `446.66 GB/s` (`M=8`: `556.20`) | `46.19 TOPS` (`M=512`) | `3/3 PASS` |
+| `W8A8_MoE_64E_top8` (`mcboyle/humming` fix) | — *(not in `fork4_t4_full` schema)* | — | — | **`66.68 TOPS`** (`M=512`) | `3/3 PASS` (2080 Ti) |
+| `W4A4` (`m8n8k32`, `mcboyle/humming` fix) | — | **`54.21 TOPS` peak (`M=512`) / `48.16 TOPS` (`M=2048`, `2.46x` vs FP16)** (`humming_fork4_t4_full.json`, `W4A4_m8n8k32`) | — | **`155.86 TOPS`** (`gs=0`, `M=2048`) / **`137.34 TOPS`** (`gs=128`, `M=2048`) | `3/3 PASS` (both GPUs) |
 | `MXFP4xFP16` (`m16n8k8`) | `NONFINITE_OUTPUT` | — | `NONFINITE_OUTPUT` | — | **FAIL** (honest report) |
 
-Two upstream bugs blocked `W4A4` and WSL2 builds before `mcboyle/humming` (`patches/humming.md`):
-1. **64 KiB SMEM overflow:** `Sm75Heuristics.get_base_config` doubled `warp_shape_k` even for 4-bit activations (`81,920–92,160 B > 65,536 B`), triggering `CUDA_ERROR_INVALID_VALUE` in `cuFuncSetAttribute`. Fixing the guard + clamping `output_chunk_rows=64` for MoE + adding `_fit_smem_budget` unlocked `W4A4_gs0` (`155.86 TOPS`), `W4A4_gs128` (`137.34 TOPS`), and `W8A8_MoE` (`66.68 TOPS`) on RTX 2080 Ti!
+Two upstream bugs blocked `W4A4` and WSL2 builds before `mcboyle/humming` (`patches/humming.md`, commit `e78ec9e`):
+1. **64 KiB SMEM overflow:** `Sm75Heuristics.get_base_config` doubled `warp_shape_k` even for 4-bit activations (`81,920–92,160 B > 65,536 B`), triggering `CUDA_ERROR_INVALID_VALUE` in `cuFuncSetAttribute`. Fixing the guard + clamping `output_chunk_rows=64` for MoE + adding `_fit_smem_budget` unlocked `W4A4` on **both** RTX 2080 Ti (`155.86 TOPS` `gs=0`, `137.34 TOPS` `gs=128`) and Tesla T4 (`54.21 TOPS` peak at `M=512`, `48.16 TOPS` at `M=2048`) plus `W8A8_MoE` (`66.68 TOPS`) on RTX 2080 Ti.
 2. **WSL2 `libcuda.so.1` link failure:** `build_device_info_extension` and `init_humming_launcher` hardcoded `-lcuda`, failing on WSL2 hosts that only ship `/usr/lib/wsl/lib/libcuda.so.1`. Our `get_linux_cuda_driver_link_args` helper links `-l:libcuda.so.1` cleanly with zero hardcoded `RPATH`/`RUNPATH`.
 
-**Honest status on T4 fork receipt & `MXFP4`:**
-- `benchmarks/receipts/humming_fork4_t4.json` recorded a harness `TypeError("LayerConfig.__init__() got an unexpected keyword argument 'group_size'")` and needs a clean T4 re-run with the updated API before flipping `humming`'s README matrix row from `SM80+` to `SM75+`.
-- `MXFP4xFP16` produces `NONFINITE_OUTPUT` during benchmarking on both Tesla T4 and GeForce RTX 2080 Ti (reproduced again in `humming_fork4_2080ti.json`), so it must stay marked unsupported on `sm_75`.
+*Precision comparison caveat:* Ratios such as `2.46x` (`48.16 / 19.60` at `M=2048`) and `2.51x` (`155.86 / 62.08` at `M=2048`) compare **INT4 TOPS vs FP16 TFLOPS**, which reflects Turing's architectural `2x` INT4 Tensor Core rate plus quantization bandwidth savings.
+
+**Historical Receipt Note & `MXFP4` Status:**
+- `benchmarks/receipts/humming_fork4_t4.json` is retained strictly as a **superseded historical harness error** (`TypeError("LayerConfig.__init__() got an unexpected keyword argument 'group_size'")`); all live T4 `W4A4` numbers above come from the clean replacement receipt `benchmarks/receipts/humming_fork4_t4_full.json` (`patch_cubin_disabled="0"`). Note that `humming_fork4_t4_full.json` uses the unified rung key `W4A4_m8n8k32` (not split `gs=0`/`gs=128` keys) and omits `W8A8_MoE_64E_top8`.
+- Test-count reconciliation: CPU-stubbed runs recorded `1,572` (`test_sm75_heuristics.py` + `test_jit_infrastructure.py`) + `297` (`test_sm8x_heuristics.py`) = **`1,869` tests**; the separate earlier T4 pytest invocation recorded `1,655 / 1,655` passed.
+- `MXFP4xFP16` produces `NONFINITE_OUTPUT` during benchmarking on both Tesla T4 and GeForce RTX 2080 Ti (reproduced in both `humming_fork4_2080ti.json` and `humming_fork4_t4_full.json`), so it must stay marked unsupported on `sm_75`.
 
 ### 1.2 Impact of Disabling Humming's Cubin Patch (`patch_cubin_disabled="1"` vs `"0"`)
 

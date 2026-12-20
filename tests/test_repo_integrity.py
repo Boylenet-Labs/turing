@@ -15,6 +15,9 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 REQUIRED_CHARTS = (
+    "fa_turing_3way_attribution.png",
+    "exl3_hgemm_m_crossover.png",
+    "rocev2_kv_vs_recompute_crossover.png",
     "fa75_vs_sdpa_turing.png",
     "m1_qsa_tc_vs_triton36.png",
     "humming_sm75_precision_ladder.png",

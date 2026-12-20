@@ -1,0 +1,1411 @@
+{
+  "timestamp_utc": "2026-12-20T15:09:03Z",
+  "build_provenance": {
+    "build_host": "t4-node-a (192.0.2.125)",
+    "nvcc": "12.4.131",
+    "host_compiler": "g++-13 (13.4.0)",
+    "torch_build_env": "2.11.0+cu128",
+    "flags": "-std=c++17 --expt-relaxed-constexpr -arch=sm_75 -O3 --use_fast_math --ptxas-options=-v -lineinfo",
+    "upstream_B_commit": "9ef98fcb506bb1e2fe3cece50935e2935bf6b124",
+    "patched_C_commit": "4558dc36ecd503fd26057bce1f19aac73956f1d0",
+    "orig_fork_commit": "34a5ca6adc05b785dc2ec988b09aef9f7aba0011",
+    "cutlass_commit": "df18f5e4f5de76bed8be1de8e4c245f2f5ec3020",
+    "upstream_so_sha256": "02c22753b8130f84dc0ba04ee8e2658557f624d33e38353816f1b2bc55ea28eb",
+    "patched_so_sha256": "06a11601662f66e086ac14c91dc5f43423e6896758e4195eab15905da49bd1c7"
+  },
+  "ptxas_summary": {
+    "note": "Zero local-memory spills across all 42 compiled kernels in both builds. fwd hd=64 uses 234-254 regs/thread x 256 threads = 59,904-65,024 regs/CTA out of 65,536 regs/SM -> still register-limited at 1 CTA/SM even after cutting dynamic SMEM from 65,536 B to 32,768 B.",
+    "dynamic_smem_formula_fwd": {
+      "upstream_B_bytes": {
+        "hd64": 65536,
+        "hd96": 65536,
+        "hd128": 65536
+      },
+      "patched_C_bytes": {
+        "hd64": 32768,
+        "hd96": 36864,
+        "hd128": 49152
+      },
+      "note": "Runtime profiler verified hd=64 and hd=128 exact values on BOTH T4 and RTX 2080 Ti."
+    },
+    "upstream_ptxas": {
+      "flash_fwd_kernel_d64_M128_N128_w8_c1_e0": {
+        "regs": 254,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_fwd_kernel_d64_M128_N128_w8_c1_e1": {
+        "regs": 254,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_fwd_kernel_d128_M128_N64_w8_c0_e0": {
+        "regs": 210,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_fwd_kernel_d128_M128_N64_w8_c0_e1": {
+        "regs": 222,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_fwd_kernel_d128_M128_N64_w8_c1_e0": {
+        "regs": 222,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_fwd_kernel_d128_M128_N64_w8_c1_e1": {
+        "regs": 242,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c0_e0": {
+        "regs": 167,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c0_e1": {
+        "regs": 168,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c0_e0": {
+        "regs": 155,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c0_e1": {
+        "regs": 153,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dot_do_o_kernel_d64_M64_N64_w8_c0": {
+        "regs": 16,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c1_e0": {
+        "regs": 168,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c1_e1": {
+        "regs": 168,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c1_e0": {
+        "regs": 128,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c1_e1": {
+        "regs": 149,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dot_do_o_kernel_d64_M64_N64_w8_c1": {
+        "regs": 16,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c0_e0": {
+        "regs": 196,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c0_e1": {
+        "regs": 206,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c0_e0": {
+        "regs": 156,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c0_e1": {
+        "regs": 158,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dot_do_o_kernel_d128_M64_N64_w8_c0": {
+        "regs": 20,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c1_e0": {
+        "regs": 200,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c1_e1": {
+        "regs": 206,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c1_e0": {
+        "regs": 168,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c1_e1": {
+        "regs": 167,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dot_do_o_kernel_d128_M64_N64_w8_c1": {
+        "regs": 20,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c0_e0": {
+        "regs": 168,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c0_e1": {
+        "regs": 168,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c0_e0": {
+        "regs": 142,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c0_e1": {
+        "regs": 156,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dot_do_o_kernel_d96_M64_N64_w8_c0": {
+        "regs": 18,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c1_e0": {
+        "regs": 170,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c1_e1": {
+        "regs": 168,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c1_e0": {
+        "regs": 141,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c1_e1": {
+        "regs": 150,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dot_do_o_kernel_d96_M64_N64_w8_c1": {
+        "regs": 18,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_fwd_kernel_d64_M128_N128_w8_c0_e0": {
+        "regs": 238,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_fwd_kernel_d64_M128_N128_w8_c0_e1": {
+        "regs": 236,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_fwd_kernel_d96_M128_N64_w8_c1_e0": {
+        "regs": 222,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_fwd_kernel_d96_M128_N64_w8_c1_e1": {
+        "regs": 214,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_fwd_kernel_d96_M128_N64_w8_c0_e0": {
+        "regs": 178,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_fwd_kernel_d96_M128_N64_w8_c0_e1": {
+        "regs": 176,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      }
+    },
+    "patched_ptxas": {
+      "flash_fwd_kernel_d64_M128_N128_w8_c1_e0": {
+        "regs": 254,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_fwd_kernel_d64_M128_N128_w8_c1_e1": {
+        "regs": 254,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_fwd_kernel_d128_M128_N64_w8_c0_e0": {
+        "regs": 212,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_fwd_kernel_d128_M128_N64_w8_c0_e1": {
+        "regs": 222,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_fwd_kernel_d128_M128_N64_w8_c1_e0": {
+        "regs": 228,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_fwd_kernel_d128_M128_N64_w8_c1_e1": {
+        "regs": 240,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c0_e0": {
+        "regs": 167,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c0_e1": {
+        "regs": 168,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c0_e0": {
+        "regs": 155,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c0_e1": {
+        "regs": 153,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dot_do_o_kernel_d64_M64_N64_w8_c0": {
+        "regs": 16,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c1_e0": {
+        "regs": 168,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c1_e1": {
+        "regs": 168,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c1_e0": {
+        "regs": 128,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c1_e1": {
+        "regs": 149,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dot_do_o_kernel_d64_M64_N64_w8_c1": {
+        "regs": 16,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c0_e0": {
+        "regs": 168,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c0_e1": {
+        "regs": 168,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c0_e0": {
+        "regs": 142,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c0_e1": {
+        "regs": 156,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dot_do_o_kernel_d96_M64_N64_w8_c0": {
+        "regs": 18,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c0_e0": {
+        "regs": 196,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c0_e1": {
+        "regs": 206,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c0_e0": {
+        "regs": 156,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c0_e1": {
+        "regs": 158,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dot_do_o_kernel_d128_M64_N64_w8_c0": {
+        "regs": 20,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c1_e0": {
+        "regs": 200,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c1_e1": {
+        "regs": 206,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c1_e0": {
+        "regs": 168,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c1_e1": {
+        "regs": 167,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dot_do_o_kernel_d128_M64_N64_w8_c1": {
+        "regs": 20,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c1_e0": {
+        "regs": 170,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c1_e1": {
+        "regs": 168,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c1_e0": {
+        "regs": 141,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c1_e1": {
+        "regs": 150,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_bwd_dot_do_o_kernel_d96_M64_N64_w8_c1": {
+        "regs": 18,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_fwd_kernel_d64_M128_N128_w8_c0_e0": {
+        "regs": 238,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_fwd_kernel_d64_M128_N128_w8_c0_e1": {
+        "regs": 234,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_fwd_kernel_d96_M128_N64_w8_c1_e0": {
+        "regs": 230,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_fwd_kernel_d96_M128_N64_w8_c1_e1": {
+        "regs": 214,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_fwd_kernel_d96_M128_N64_w8_c0_e0": {
+        "regs": 178,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      },
+      "flash_fwd_kernel_d96_M128_N64_w8_c0_e1": {
+        "regs": 176,
+        "static_smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores_bytes": 0,
+        "spill_loads_bytes": 0
+      }
+    }
+  },
+  "direct_hd256_zero_check_t4": {
+    "B_upstream_fwd_hd256_o_all_zero": true,
+    "B_upstream_fwd_hd256_l_all_zero": true,
+    "note": "Verified separately on .228 because raw_ext.fwd returns a Python list [o, l], not a tuple (in the guard script, raised=False still confirmed silent non-raise)."
+  },
+  "hosts": {
+    "rtx_2080_ti": {
+      "B_upstream": {
+        "variant": "B_upstream",
+        "ext_dir": "<p0a-workdir>/ext_upstream",
+        "ext_file": "<p0a-workdir>/ext_upstream/flash_attn_turing.cpython-312-x86_64-linux-gnu.so",
+        "device": "NVIDIA GeForce RTX 2080 Ti",
+        "torch_version": "2.11.0+cu128",
+        "cuda_version": "12.8",
+        "pre_telem": {
+          "ts_utc": "2026-12-20T14:45:04Z",
+          "temp_c": 30.0,
+          "power_w": 19.85,
+          "sm_clock_mhz": 300.0,
+          "mem_clock_mhz": 405.0,
+          "mem_used_mib": 143.0,
+          "mem_free_mib": 10885.0,
+          "throttle_reasons_hex": "0x0000000000000001",
+          "throttle_reasons": [
+            "GpuIdle"
+          ]
+        },
+        "cudagraph": {
+          "fwd_d64_causal": {
+            "status": "PASS",
+            "replay1_max_abs_diff": 3.425781,
+            "replay2_mutated_max_abs_diff": 3.240234,
+            "replay_tracks_mutation": false
+          },
+          "fwd_d64_noncausal": {
+            "status": "PASS",
+            "replay1_max_abs_diff": 0.623195,
+            "replay2_mutated_max_abs_diff": 0.510374,
+            "replay_tracks_mutation": false
+          },
+          "fwd_d96_causal": {
+            "status": "PASS",
+            "replay1_max_abs_diff": 3.68645,
+            "replay2_mutated_max_abs_diff": 4.308594,
+            "replay_tracks_mutation": false
+          },
+          "fwd_d96_noncausal": {
+            "status": "PASS",
+            "replay1_max_abs_diff": 0.581329,
+            "replay2_mutated_max_abs_diff": 0.677216,
+            "replay_tracks_mutation": false
+          },
+          "fwd_d128_causal": {
+            "status": "PASS",
+            "replay1_max_abs_diff": 3.507812,
+            "replay2_mutated_max_abs_diff": 3.435547,
+            "replay_tracks_mutation": false
+          },
+          "fwd_d128_noncausal": {
+            "status": "PASS",
+            "replay1_max_abs_diff": 0.553011,
+            "replay2_mutated_max_abs_diff": 0.733722,
+            "replay_tracks_mutation": false
+          },
+          "bwd_d128_causal": {
+            "status": "PASS",
+            "dq_finite": true,
+            "dk_finite": true,
+            "dv_finite": true
+          }
+        },
+        "stream_and_smem": {
+          "sleep_calibration_ms": 388.88,
+          "sleep_cycles_used": 600000000,
+          "default_still_busy_when_s_work_done": true,
+          "host_ms_until_s_work_done": 1.812,
+          "host_ms_until_all_done": 362.997,
+          "s_work_event_ms": 1.714,
+          "snap_all_zero_before_s0_sync": true,
+          "snap_fraction_match_before_s0_sync": 0.4787,
+          "snap_max_err_before_s0_sync": 3.694663,
+          "out_max_err_after_s0_sync": 0.001015,
+          "ref_max_err_baseline": 0.001015,
+          "async_stream_isolated_pass": false,
+          "profiler_flash_fwd_stream_ids": [
+            7
+          ],
+          "profiler_probe_streams": {
+            "void at::native::vectorized_elementwise_": 45
+          },
+          "s_work_cuda_stream_ptr": 990862144,
+          "profiler_flash_fwd_smem_d128": [
+            65536
+          ],
+          "profiler_flash_fwd_smem_d64": [
+            65536
+          ],
+          "cudaFuncSetAttribute_calls_d128_20iters_warm": 20,
+          "cudaFuncSetAttribute_calls_d64_20iters_cold": 20,
+          "tiny_s64_d64_avg_us_per_call": 64.56,
+          "sample_kernel_name": "void flash_fwd_kernel<Flash_fwd_kernel_traits<128, 128, 64, 8, cutlass::half_t, Flash_kernel_traits<",
+          "gpu_sm_count": 68,
+          "gpu_max_smem_per_sm": 65536
+        },
+        "guards_and_edge_cases": {
+          "accuracy_gqa_16_8_s512": {
+            "d64_causal": {
+              "max_abs_err": 0.000975,
+              "mean_abs_err": 2.6e-05,
+              "cos_sim": 1.0
+            },
+            "d64_noncausal": {
+              "max_abs_err": 0.000215,
+              "mean_abs_err": 1.5e-05,
+              "cos_sim": 0.99999994
+            },
+            "d96_causal": {
+              "max_abs_err": 0.000895,
+              "mean_abs_err": 2.6e-05,
+              "cos_sim": 0.99999994
+            },
+            "d96_noncausal": {
+              "max_abs_err": 0.0002,
+              "mean_abs_err": 1.5e-05,
+              "cos_sim": 1.00000012
+            },
+            "d128_causal": {
+              "max_abs_err": 0.001067,
+              "mean_abs_err": 2.6e-05,
+              "cos_sim": 1.0
+            },
+            "d128_noncausal": {
+              "max_abs_err": 0.000163,
+              "mean_abs_err": 1.5e-05,
+              "cos_sim": 1.0
+            }
+          },
+          "fwd_head_dim_256": {
+            "raised": false,
+            "expected_raise": true,
+            "guard_pass": false,
+            "returned_all_zero": null,
+            "returned_has_nan": null,
+            "output_absmax": null
+          },
+          "fwd_transposed_noncontig_bhsd": {
+            "raised": false,
+            "expected_raise": true,
+            "guard_pass": false,
+            "silent_corruption_max_abs_err": 5.050781
+          },
+          "fwd_causal_sq_gt_sk_nan_poison": {
+            "raised": false,
+            "o_has_nan": false,
+            "o_has_inf": false,
+            "l_has_nan": false,
+            "guard_pass": true
+          },
+          "fwd_float32_input": {
+            "raised": false,
+            "returncode": 0,
+            "expected_raise": true,
+            "guard_pass": false,
+            "stdout": "all_zero=False has_nan=True absmax=nan"
+          },
+          "fwd_bfloat16_input": {
+            "raised": false,
+            "returncode": 0,
+            "expected_raise": true,
+            "guard_pass": false,
+            "stdout": "all_zero=False has_nan=False absmax=2.2832"
+          },
+          "fwd_cpu_tensor": {
+            "raised": true,
+            "crashed_signal": null,
+            "returncode": 1,
+            "expected_raise": true,
+            "guard_pass": true,
+            "error_tail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nRuntimeError: Tensor o is not on CUDA"
+          },
+          "bwd_fp16_lse": {
+            "raised": false,
+            "returncode": 0,
+            "expected_raise": true,
+            "guard_pass": false,
+            "stdout": "dq_nan=True dk_nan=True"
+          }
+        },
+        "post_telem": {
+          "ts_utc": "2026-12-20T14:45:13Z",
+          "temp_c": 33.0,
+          "power_w": 63.01,
+          "sm_clock_mhz": 1350.0,
+          "mem_clock_mhz": 6800.0,
+          "mem_used_mib": 464.0,
+          "mem_free_mib": 10564.0,
+          "throttle_reasons_hex": "0x0000000000000000",
+          "throttle_reasons": []
+        }
+      },
+      "C_patched": {
+        "variant": "C_patched",
+        "ext_dir": "<p0a-workdir>/ext_patched",
+        "ext_file": "<p0a-workdir>/ext_patched/flash_attn_turing.cpython-312-x86_64-linux-gnu.so",
+        "device": "NVIDIA GeForce RTX 2080 Ti",
+        "torch_version": "2.11.0+cu128",
+        "cuda_version": "12.8",
+        "pre_telem": {
+          "ts_utc": "2026-12-20T14:45:15Z",
+          "temp_c": 33.0,
+          "power_w": 63.14,
+          "sm_clock_mhz": 1350.0,
+          "mem_clock_mhz": 6800.0,
+          "mem_used_mib": 143.0,
+          "mem_free_mib": 10885.0,
+          "throttle_reasons_hex": "0x0000000000000000",
+          "throttle_reasons": []
+        },
+        "cudagraph": {
+          "fwd_d64_causal": {
+            "status": "PASS",
+            "replay1_max_abs_diff": 0.00087,
+            "replay2_mutated_max_abs_diff": 0.001154,
+            "replay_tracks_mutation": true
+          },
+          "fwd_d64_noncausal": {
+            "status": "PASS",
+            "replay1_max_abs_diff": 0.000155,
+            "replay2_mutated_max_abs_diff": 0.000163,
+            "replay_tracks_mutation": true
+          },
+          "fwd_d96_causal": {
+            "status": "PASS",
+            "replay1_max_abs_diff": 0.00105,
+            "replay2_mutated_max_abs_diff": 0.001016,
+            "replay_tracks_mutation": true
+          },
+          "fwd_d96_noncausal": {
+            "status": "PASS",
+            "replay1_max_abs_diff": 0.00023,
+            "replay2_mutated_max_abs_diff": 0.00024,
+            "replay_tracks_mutation": true
+          },
+          "fwd_d128_causal": {
+            "status": "PASS",
+            "replay1_max_abs_diff": 0.001129,
+            "replay2_mutated_max_abs_diff": 0.000967,
+            "replay_tracks_mutation": true
+          },
+          "fwd_d128_noncausal": {
+            "status": "PASS",
+            "replay1_max_abs_diff": 0.000212,
+            "replay2_mutated_max_abs_diff": 0.000233,
+            "replay_tracks_mutation": true
+          },
+          "bwd_d128_causal": {
+            "status": "PASS",
+            "dq_finite": true,
+            "dk_finite": true,
+            "dv_finite": true
+          }
+        },
+        "stream_and_smem": {
+          "sleep_calibration_ms": 367.55,
+          "sleep_cycles_used": 600000000,
+          "default_still_busy_when_s_work_done": true,
+          "host_ms_until_s_work_done": 2.035,
+          "host_ms_until_all_done": 351.719,
+          "s_work_event_ms": 1.942,
+          "snap_all_zero_before_s0_sync": false,
+          "snap_fraction_match_before_s0_sync": 1.0,
+          "snap_max_err_before_s0_sync": 0.001015,
+          "out_max_err_after_s0_sync": 0.001015,
+          "ref_max_err_baseline": 0.001015,
+          "async_stream_isolated_pass": true,
+          "profiler_flash_fwd_stream_ids": [
+            45
+          ],
+          "profiler_probe_streams": {
+            "void at::native::vectorized_elementwise_": 45
+          },
+          "s_work_cuda_stream_ptr": 363135552,
+          "profiler_flash_fwd_smem_d128": [
+            49152
+          ],
+          "profiler_flash_fwd_smem_d64": [
+            32768
+          ],
+          "cudaFuncSetAttribute_calls_d128_20iters_warm": 0,
+          "cudaFuncSetAttribute_calls_d64_20iters_cold": 0,
+          "tiny_s64_d64_avg_us_per_call": 32.73,
+          "sample_kernel_name": "void flash_fwd_kernel<Flash_fwd_kernel_traits<128, 128, 64, 8, cutlass::half_t, Flash_kernel_traits<",
+          "gpu_sm_count": 68,
+          "gpu_max_smem_per_sm": 65536
+        },
+        "guards_and_edge_cases": {
+          "accuracy_gqa_16_8_s512": {
+            "d64_causal": {
+              "max_abs_err": 0.000975,
+              "mean_abs_err": 2.6e-05,
+              "cos_sim": 1.0
+            },
+            "d64_noncausal": {
+              "max_abs_err": 0.000215,
+              "mean_abs_err": 1.5e-05,
+              "cos_sim": 1.0
+            },
+            "d96_causal": {
+              "max_abs_err": 0.000895,
+              "mean_abs_err": 2.6e-05,
+              "cos_sim": 0.99999994
+            },
+            "d96_noncausal": {
+              "max_abs_err": 0.0002,
+              "mean_abs_err": 1.5e-05,
+              "cos_sim": 1.0
+            },
+            "d128_causal": {
+              "max_abs_err": 0.001067,
+              "mean_abs_err": 2.6e-05,
+              "cos_sim": 1.0
+            },
+            "d128_noncausal": {
+              "max_abs_err": 0.000163,
+              "mean_abs_err": 1.5e-05,
+              "cos_sim": 1.0
+            }
+          },
+          "fwd_head_dim_256": {
+            "raised": true,
+            "expected_raise": true,
+            "guard_pass": true,
+            "error_type": "RuntimeError",
+            "error_msg": "Unsupported head_dim: 256 (supported: 64, 96, 128)"
+          },
+          "fwd_transposed_noncontig_bhsd": {
+            "raised": true,
+            "expected_raise": true,
+            "guard_pass": true,
+            "error_type": "RuntimeError",
+            "error_msg": "q must be contiguous"
+          },
+          "fwd_causal_sq_gt_sk_nan_poison": {
+            "raised": false,
+            "o_has_nan": false,
+            "o_has_inf": false,
+            "l_has_nan": false,
+            "guard_pass": true
+          },
+          "fwd_float32_input": {
+            "raised": true,
+            "crashed_signal": null,
+            "returncode": 1,
+            "expected_raise": true,
+            "guard_pass": true,
+            "error_tail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nRuntimeError: q must have dtype torch.float16"
+          },
+          "fwd_bfloat16_input": {
+            "raised": true,
+            "crashed_signal": null,
+            "returncode": 1,
+            "expected_raise": true,
+            "guard_pass": true,
+            "error_tail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nRuntimeError: q must have dtype torch.float16"
+          },
+          "fwd_cpu_tensor": {
+            "raised": true,
+            "crashed_signal": null,
+            "returncode": 1,
+            "expected_raise": true,
+            "guard_pass": true,
+            "error_tail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nRuntimeError: q must be a CUDA tensor"
+          },
+          "bwd_fp16_lse": {
+            "raised": true,
+            "crashed_signal": null,
+            "returncode": 1,
+            "expected_raise": true,
+            "guard_pass": true,
+            "error_tail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nRuntimeError: l must have dtype torch.float32"
+          }
+        },
+        "post_telem": {
+          "ts_utc": "2026-12-20T14:45:24Z",
+          "temp_c": 33.0,
+          "power_w": 62.81,
+          "sm_clock_mhz": 1350.0,
+          "mem_clock_mhz": 6800.0,
+          "mem_used_mib": 464.0,
+          "mem_free_mib": 10564.0,
+          "throttle_reasons_hex": "0x0000000000000000",
+          "throttle_reasons": []
+        }
+      }
+    },
+    "tesla_t4": {
+      "B_upstream": {
+        "variant": "B_upstream",
+        "ext_dir": "<p0a-workdir>/ext_upstream",
+        "ext_file": "<p0a-workdir>/ext_upstream/flash_attn_turing.cpython-312-x86_64-linux-gnu.so",
+        "device": "Tesla T4",
+        "torch_version": "2.11.0+cu128",
+        "cuda_version": "12.8",
+        "pre_telem": {
+          "ts_utc": "2026-12-20T14:44:56Z",
+          "temp_c": 55.0,
+          "power_w": 14.45,
+          "sm_clock_mhz": 300.0,
+          "mem_clock_mhz": 405.0,
+          "mem_used_mib": 3.0,
+          "mem_free_mib": 15093.0,
+          "throttle_reasons_hex": "0x0000000000000001",
+          "throttle_reasons": [
+            "GpuIdle"
+          ]
+        },
+        "cudagraph": {
+          "fwd_d64_causal": {
+            "status": "PASS",
+            "replay1_max_abs_diff": 2.988281,
+            "replay2_mutated_max_abs_diff": 2.941406,
+            "replay_tracks_mutation": false
+          },
+          "fwd_d64_noncausal": {
+            "status": "PASS",
+            "replay1_max_abs_diff": 0.775786,
+            "replay2_mutated_max_abs_diff": 0.802164,
+            "replay_tracks_mutation": false
+          },
+          "fwd_d96_causal": {
+            "status": "PASS",
+            "replay1_max_abs_diff": 3.179349,
+            "replay2_mutated_max_abs_diff": 3.615234,
+            "replay_tracks_mutation": false
+          },
+          "fwd_d96_noncausal": {
+            "status": "PASS",
+            "replay1_max_abs_diff": 0.62369,
+            "replay2_mutated_max_abs_diff": 0.691316,
+            "replay_tracks_mutation": false
+          },
+          "fwd_d128_causal": {
+            "status": "PASS",
+            "replay1_max_abs_diff": 3.308594,
+            "replay2_mutated_max_abs_diff": 3.604289,
+            "replay_tracks_mutation": false
+          },
+          "fwd_d128_noncausal": {
+            "status": "PASS",
+            "replay1_max_abs_diff": 0.646891,
+            "replay2_mutated_max_abs_diff": 0.683912,
+            "replay_tracks_mutation": false
+          },
+          "bwd_d128_causal": {
+            "status": "PASS",
+            "dq_finite": true,
+            "dk_finite": true,
+            "dv_finite": true
+          }
+        },
+        "stream_and_smem": {
+          "sleep_calibration_ms": 528.48,
+          "sleep_cycles_used": 600000000,
+          "default_still_busy_when_s_work_done": true,
+          "host_ms_until_s_work_done": 1.044,
+          "host_ms_until_all_done": 511.363,
+          "s_work_event_ms": 0.934,
+          "snap_all_zero_before_s0_sync": true,
+          "snap_fraction_match_before_s0_sync": 0.4816,
+          "snap_max_err_before_s0_sync": 3.367188,
+          "out_max_err_after_s0_sync": 0.001069,
+          "ref_max_err_baseline": 0.001069,
+          "async_stream_isolated_pass": false,
+          "profiler_flash_fwd_stream_ids": [
+            7
+          ],
+          "profiler_probe_streams": {
+            "void at::native::vectorized_elementwise_": 45
+          },
+          "s_work_cuda_stream_ptr": 448602784,
+          "profiler_flash_fwd_smem_d128": [
+            65536
+          ],
+          "profiler_flash_fwd_smem_d64": [
+            65536
+          ],
+          "cudaFuncSetAttribute_calls_d128_20iters_warm": 20,
+          "cudaFuncSetAttribute_calls_d64_20iters_cold": 20,
+          "tiny_s64_d64_avg_us_per_call": 76.18,
+          "sample_kernel_name": "void flash_fwd_kernel<Flash_fwd_kernel_traits<128, 128, 64, 8, cutlass::half_t, Flash_kernel_traits<",
+          "gpu_sm_count": 40,
+          "gpu_max_smem_per_sm": 65536
+        },
+        "guards_and_edge_cases": {
+          "accuracy_gqa_16_8_s512": {
+            "d64_causal": {
+              "max_abs_err": 0.000955,
+              "mean_abs_err": 2.6e-05,
+              "cos_sim": 1.0
+            },
+            "d64_noncausal": {
+              "max_abs_err": 0.000172,
+              "mean_abs_err": 1.5e-05,
+              "cos_sim": 1.0
+            },
+            "d96_causal": {
+              "max_abs_err": 0.001227,
+              "mean_abs_err": 2.6e-05,
+              "cos_sim": 0.99999988
+            },
+            "d96_noncausal": {
+              "max_abs_err": 0.000172,
+              "mean_abs_err": 1.5e-05,
+              "cos_sim": 0.99999982
+            },
+            "d128_causal": {
+              "max_abs_err": 0.000947,
+              "mean_abs_err": 2.6e-05,
+              "cos_sim": 1.0
+            },
+            "d128_noncausal": {
+              "max_abs_err": 0.000221,
+              "mean_abs_err": 1.5e-05,
+              "cos_sim": 0.99999994
+            }
+          },
+          "fwd_head_dim_256": {
+            "raised": false,
+            "expected_raise": true,
+            "guard_pass": false,
+            "returned_all_zero": null,
+            "returned_has_nan": null,
+            "output_absmax": null
+          },
+          "fwd_transposed_noncontig_bhsd": {
+            "raised": false,
+            "expected_raise": true,
+            "guard_pass": false,
+            "silent_corruption_max_abs_err": 4.916992
+          },
+          "fwd_causal_sq_gt_sk_nan_poison": {
+            "raised": false,
+            "o_has_nan": false,
+            "o_has_inf": false,
+            "l_has_nan": false,
+            "guard_pass": true
+          },
+          "fwd_float32_input": {
+            "raised": false,
+            "returncode": 0,
+            "expected_raise": true,
+            "guard_pass": false,
+            "stdout": "all_zero=False has_nan=True absmax=nan"
+          },
+          "fwd_bfloat16_input": {
+            "raised": false,
+            "returncode": 0,
+            "expected_raise": true,
+            "guard_pass": false,
+            "stdout": "all_zero=False has_nan=False absmax=2.2637"
+          },
+          "fwd_cpu_tensor": {
+            "raised": true,
+            "crashed_signal": null,
+            "returncode": 1,
+            "expected_raise": true,
+            "guard_pass": true,
+            "error_tail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nRuntimeError: Tensor o is not on CUDA"
+          },
+          "bwd_fp16_lse": {
+            "raised": false,
+            "returncode": 0,
+            "expected_raise": true,
+            "guard_pass": false,
+            "stdout": "dq_nan=False dk_nan=True"
+          }
+        },
+        "post_telem": {
+          "ts_utc": "2026-12-20T14:45:11Z",
+          "temp_c": 58.0,
+          "power_w": 28.45,
+          "sm_clock_mhz": 585.0,
+          "mem_clock_mhz": 5000.0,
+          "mem_used_mib": 271.0,
+          "mem_free_mib": 14825.0,
+          "throttle_reasons_hex": "0x0000000000000000",
+          "throttle_reasons": []
+        }
+      },
+      "C_patched": {
+        "variant": "C_patched",
+        "ext_dir": "<p0a-workdir>/ext_patched",
+        "ext_file": "<p0a-workdir>/ext_patched/flash_attn_turing.cpython-312-x86_64-linux-gnu.so",
+        "device": "Tesla T4",
+        "torch_version": "2.11.0+cu128",
+        "cuda_version": "12.8",
+        "pre_telem": {
+          "ts_utc": "2026-12-20T14:45:14Z",
+          "temp_c": 57.0,
+          "power_w": 14.64,
+          "sm_clock_mhz": 300.0,
+          "mem_clock_mhz": 405.0,
+          "mem_used_mib": 3.0,
+          "mem_free_mib": 15093.0,
+          "throttle_reasons_hex": "0x0000000000000001",
+          "throttle_reasons": [
+            "GpuIdle"
+          ]
+        },
+        "cudagraph": {
+          "fwd_d64_causal": {
+            "status": "PASS",
+            "replay1_max_abs_diff": 0.000841,
+            "replay2_mutated_max_abs_diff": 0.001109,
+            "replay_tracks_mutation": true
+          },
+          "fwd_d64_noncausal": {
+            "status": "PASS",
+            "replay1_max_abs_diff": 0.000158,
+            "replay2_mutated_max_abs_diff": 0.000204,
+            "replay_tracks_mutation": true
+          },
+          "fwd_d96_causal": {
+            "status": "PASS",
+            "replay1_max_abs_diff": 0.001002,
+            "replay2_mutated_max_abs_diff": 0.000986,
+            "replay_tracks_mutation": true
+          },
+          "fwd_d96_noncausal": {
+            "status": "PASS",
+            "replay1_max_abs_diff": 0.000229,
+            "replay2_mutated_max_abs_diff": 0.000239,
+            "replay_tracks_mutation": true
+          },
+          "fwd_d128_causal": {
+            "status": "PASS",
+            "replay1_max_abs_diff": 0.000946,
+            "replay2_mutated_max_abs_diff": 0.00104,
+            "replay_tracks_mutation": true
+          },
+          "fwd_d128_noncausal": {
+            "status": "PASS",
+            "replay1_max_abs_diff": 0.000238,
+            "replay2_mutated_max_abs_diff": 0.00017,
+            "replay_tracks_mutation": true
+          },
+          "bwd_d128_causal": {
+            "status": "PASS",
+            "dq_finite": true,
+            "dk_finite": true,
+            "dv_finite": true
+          }
+        },
+        "stream_and_smem": {
+          "sleep_calibration_ms": 540.57,
+          "sleep_cycles_used": 600000000,
+          "default_still_busy_when_s_work_done": true,
+          "host_ms_until_s_work_done": 1.282,
+          "host_ms_until_all_done": 471.816,
+          "s_work_event_ms": 1.17,
+          "snap_all_zero_before_s0_sync": false,
+          "snap_fraction_match_before_s0_sync": 1.0,
+          "snap_max_err_before_s0_sync": 0.001069,
+          "out_max_err_after_s0_sync": 0.001069,
+          "ref_max_err_baseline": 0.001069,
+          "async_stream_isolated_pass": true,
+          "profiler_flash_fwd_stream_ids": [
+            45
+          ],
+          "profiler_probe_streams": {
+            "void at::native::vectorized_elementwise_": 45
+          },
+          "s_work_cuda_stream_ptr": 1073664864,
+          "profiler_flash_fwd_smem_d128": [
+            49152
+          ],
+          "profiler_flash_fwd_smem_d64": [
+            32768
+          ],
+          "cudaFuncSetAttribute_calls_d128_20iters_warm": 0,
+          "cudaFuncSetAttribute_calls_d64_20iters_cold": 0,
+          "tiny_s64_d64_avg_us_per_call": 54.42,
+          "sample_kernel_name": "void flash_fwd_kernel<Flash_fwd_kernel_traits<128, 128, 64, 8, cutlass::half_t, Flash_kernel_traits<",
+          "gpu_sm_count": 40,
+          "gpu_max_smem_per_sm": 65536
+        },
+        "guards_and_edge_cases": {
+          "accuracy_gqa_16_8_s512": {
+            "d64_causal": {
+              "max_abs_err": 0.000955,
+              "mean_abs_err": 2.6e-05,
+              "cos_sim": 1.0
+            },
+            "d64_noncausal": {
+              "max_abs_err": 0.000172,
+              "mean_abs_err": 1.5e-05,
+              "cos_sim": 1.0
+            },
+            "d96_causal": {
+              "max_abs_err": 0.001227,
+              "mean_abs_err": 2.6e-05,
+              "cos_sim": 1.0
+            },
+            "d96_noncausal": {
+              "max_abs_err": 0.000172,
+              "mean_abs_err": 1.5e-05,
+              "cos_sim": 0.99999988
+            },
+            "d128_causal": {
+              "max_abs_err": 0.000947,
+              "mean_abs_err": 2.6e-05,
+              "cos_sim": 1.0
+            },
+            "d128_noncausal": {
+              "max_abs_err": 0.000221,
+              "mean_abs_err": 1.5e-05,
+              "cos_sim": 1.0
+            }
+          },
+          "fwd_head_dim_256": {
+            "raised": true,
+            "expected_raise": true,
+            "guard_pass": true,
+            "error_type": "RuntimeError",
+            "error_msg": "Unsupported head_dim: 256 (supported: 64, 96, 128)"
+          },
+          "fwd_transposed_noncontig_bhsd": {
+            "raised": true,
+            "expected_raise": true,
+            "guard_pass": true,
+            "error_type": "RuntimeError",
+            "error_msg": "q must be contiguous"
+          },
+          "fwd_causal_sq_gt_sk_nan_poison": {
+            "raised": false,
+            "o_has_nan": false,
+            "o_has_inf": false,
+            "l_has_nan": false,
+            "guard_pass": true
+          },
+          "fwd_float32_input": {
+            "raised": true,
+            "crashed_signal": null,
+            "returncode": 1,
+            "expected_raise": true,
+            "guard_pass": true,
+            "error_tail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nRuntimeError: q must have dtype torch.float16"
+          },
+          "fwd_bfloat16_input": {
+            "raised": true,
+            "crashed_signal": null,
+            "returncode": 1,
+            "expected_raise": true,
+            "guard_pass": true,
+            "error_tail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nRuntimeError: q must have dtype torch.float16"
+          },
+          "fwd_cpu_tensor": {
+            "raised": true,
+            "crashed_signal": null,
+            "returncode": 1,
+            "expected_raise": true,
+            "guard_pass": true,
+            "error_tail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nRuntimeError: q must be a CUDA tensor"
+          },
+          "bwd_fp16_lse": {
+            "raised": true,
+            "crashed_signal": null,
+            "returncode": 1,
+            "expected_raise": true,
+            "guard_pass": true,
+            "error_tail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nRuntimeError: l must have dtype torch.float32"
+          }
+        },
+        "post_telem": {
+          "ts_utc": "2026-12-20T14:45:28Z",
+          "temp_c": 60.0,
+          "power_w": 28.83,
+          "sm_clock_mhz": 585.0,
+          "mem_clock_mhz": 5000.0,
+          "mem_used_mib": 271.0,
+          "mem_free_mib": 14825.0,
+          "throttle_reasons_hex": "0x0000000000000000",
+          "throttle_reasons": []
+        }
+      }
+    }
+  }
+}

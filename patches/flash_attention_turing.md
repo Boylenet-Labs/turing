@@ -1,72 +1,56 @@
 # fix(sm75): stream propagation, exact SMEM sizing, cached attrs, input guards, and exp2f softmax
 
+> **Upstream Readiness Triage:** **`SPLIT_PR` (blocked)** — Do not open upstream as one bundle until **(1)** upstream adds a repository **`LICENSE`** file (currently absent), **(2)** the **`head_dim=256` rejection** is coordinated with open upstream **PR #27** (`Add support for head_dim = 256`, which touches the same `flash_api.cpp` entry checks), and **(3)** the 6 independent fixes are split into focused PRs (stream propagation & CUDAGraph fix first).
+
 ## Summary
 
-Addresses six correctness and performance issues in the `sm_75` FP16 FlashAttention-2 extension on branch `fix/sm75-stream-smem-guards-perf` (base `9ef98fc`, commit `34a5ca6`):
+Addresses six correctness and performance issues in the `sm_75` FP16 FlashAttention-2 extension on branch `fix/sm75-stream-smem-guards-perf` (base `9ef98fc`, commit **`4558dc3`**, superseding earlier CPU-only commit `34a5ca6`):
 
-1. **Current CUDA stream propagation (enables CUDA Graphs & multi-stream)**
-   - Adds `cudaStream_t stream` to `Flash_fwd_params` (`csrc/flash_attn/src/flash.h`).
-   - Enters `c10::cuda::CUDAGuard(q.device())` and sets `params.stream = at::cuda::getCurrentCUDAStream().stream()` across `mha_fwd`, `mha_bwd`, `mha_varlen_fwd`, and `mha_varlen_bwd` (`csrc/flash_attn/flash_api.cpp`).
-   - Passes `params.stream` to all forward and backward kernel launches (`flash_fwd_launch_template.h`, `flash_bwd_launch_template.h`), including `flash_bwd_dot_do_o_kernel`.
+1. **Current CUDA stream propagation (fixes CUDA Graphs & multi-stream corruption):** Adds `cudaStream_t stream` to `Flash_fwd_params`, enters `c10::cuda::CUDAGuard(q.device())`, sets `params.stream = at::cuda::getCurrentCUDAStream().stream()` across `mha_fwd`, `mha_bwd`, `mha_varlen_fwd`, and `mha_varlen_bwd`, and passes `params.stream` to every forward/backward kernel launch.
+2. **Exact dynamic SMEM sizing:** Replaces hardcoded `65,536 B` with compile-time exact sizes — Forward: **`32,768 B`** (`hdim=64`), **`36,864 B`** (`hdim=96`), **`49,152 B`** (`hdim=128`); Backward: `40,960 B` (`hdim=64`), `53,248 B` (`hdim=96`), `65,536 B` (`hdim=128`). Verified at runtime via profiler on both RTX 2080 Ti and Tesla T4. *(Note: `fwd hd=64` remains register-limited at 234–254 regs/thread × 256 threads = 1 CTA/SM even after halving SMEM.)*
+3. **One-time per-specialization per-device `cudaFuncSetAttribute` cache:** Lock-free atomic acquire/release fast path keyed by specialization, `KernelKind`, and device index; cuts repeated attribute calls over 20 iterations from **`20 -> 0`**.
+4. **Skip unnecessary `torch::zeros` on fully overwritten buffers:** Preserves zero-init only where kernels can early-return (`seqlen_k == 0`, causal `seqlen_q > seqlen_k`, varlen padding tails).
+5. **Input validation guards & latent varlen backward fix:** Rejects unsupported `head_dim` (e.g. `256` — **coordinate with open PR #27**), `float32`/`bfloat16`, CPU tensors, and non-contiguous transposed BHSD layouts (previously silently returning zeros or corrupted outputs). Adds `&& params.cu_seqlens_k == nullptr` to backward `is_even_MN`.
+6. **Forward online softmax & epilogue micro-optimizations:** Pre-multiplies `softmax_scale_log2` on host, replaces `expf` with `exp2f`, hoists `row_scale[i]`, and multiplies by `1.0f / rL[i]`.
 
-2. **Exact dynamic SMEM sizing (fixes `fwd hdim=64` occupancy wall)**
-   - Replaces hardcoded `maxbytes = 65536` with compile-time exact sizes:
-     - Forward: `(kBlockM + kBlockN) * kHeadDim * sizeof(Element)` → **32,768 B** (`hdim=64`), **36,864 B** (`hdim=96`), **49,152 B** (`hdim=128`). Unlocks 2 CTAs/SM potential for `hdim=64` on 64 KiB `sm_75` SMEM when registers allow.
-     - Backward: `2 * kSmemQ + kSmemKV + max(kSmemKV, 2 * kBlockM * kBlockN * sizeof(half_t))` → **40,960 B** (`hdim=64`), **53,248 B** (`hdim=96`), **65,536 B** (`hdim=128`).
+## Live Hardware Verification (3-Way Attribution: `A_sdpa` / `A_sdpa_eff` / `B_upstream` / `C_patched`)
 
-3. **One-time per-specialization per-device `cudaFuncSetAttribute` cache**
-   - Adds `maybe_set_max_dynamic_smem<Kernel_traits, Is_causal, Is_even_MN, KernelKind>` in `csrc/flash_attn/src/flash.h` using lock-free atomic acquire/release fast path and mutex-guarded initialization, keyed by specialization, `KernelKind` (`0=fwd`, `1=dq`, `2=dk_dv` to avoid pointer-type aliasing), and device index. Checks CUDA return codes via `TORCH_CHECK`.
+Built with `nvcc 12.4.131`, `g++-13`, `PyTorch 2.11.0+cu128`, CUDA `12.8`, `-arch=sm_75 -O3 --use_fast_math --ptxas-options=-v` (zero local-memory spills across all 42 compiled kernels in both builds).
 
-4. **Avoid unnecessary `torch::zeros` on fully overwritten buffers**
-   - `mha_fwd`: uses `torch::empty` for `o` and `l` unless `(seqlen_k == 0) || (is_causal && seqlen_q > seqlen_k)` (where `n_block_max == 0` early-returns and leaves rows unwritten).
-   - `mha_bwd`: uses `torch::empty` for `do_o`, `dk`, `dv`, `dk_expanded`, `dv_expanded` (when `seqlen_q > 0 && seqlen_k > 0`), and for `dq` unless `(seqlen_k == 0) || (is_causal && seqlen_q > seqlen_k)`.
-   - `mha_varlen_fwd` / `mha_varlen_bwd`: keeps zero-init for `out`, `l`, `dq`, and `do_o` (per-batch `actual_seqlen_k == 0` or causal `actual_seqlen_q > actual_seqlen_k` can early-return on device, and `l`/`do_o` have unwritten padding tails); uses `torch::empty` for `dk`, `dv`, `dk_expanded`, `dv_expanded` when `max_seqlen_q > 0`.
-   - Adds early returns when batch size or sequence dimensions are zero to avoid zero-sized CUDA grid launches.
+### Correctness, Stream Isolation & CUDAGraphs (Both RTX 2080 Ti & Tesla T4)
 
-5. **Input validation guards & latent varlen backward fix**
-   - `static_switch.h`: adds `else { TORCH_CHECK(false, "Unsupported head_dim: ..."); }` to `HEADDIM_SWITCH` (previously silently returned zero-filled outputs for unsupported head dims such as `256`).
-   - `flash_api.cpp`: validates `is_cuda()`, `dtype == torch::kFloat16` (`float32` for `l`), `is_contiguous()` (catching transposed BHSD layouts where `stride(-1) == 1` silently read garbage), matching CUDA devices, rank checks before indexing `sizes()`, positive `num_heads`/`num_heads_k`, non-negative `max_seqlen_q`/`max_seqlen_k`, `l` shape in `mha_bwd`, and supported `head_dim ∈ {64, 96, 128}`.
-   - `flash_bwd_launch_template.h`: adds `&& params.cu_seqlens_k == nullptr` to the `is_even_MN` check (matching `flash_fwd_launch_template.h`).
+| Check | Upstream `ssiu` (`B`, `9ef98fc`) | Patched Fork (`C`, `4558dc3`) |
+| --- | :---: | :---: |
+| `async_stream_isolated_pass` | **`False`** (leaks to default stream `7`) | **`True`** (stays on caller stream `45`) |
+| CUDAGraph `fwd` mutation tracking | **`0 / 6`** | **`6 / 6`** |
+| Forced 28L `Qwen3-1.7B` prefill CUDAGraph (`FORCED28`, both GPUs, `c=1..8`) | `tracks_input_mutation = 0/4` (`NaN`/stale) | **`tracks_input_mutation = 4/4`** (`13,224.8` / `3,433.1 pp tok/s`) |
+| `StaticCache` CUDAGraph `c=8` decode (`out tok/s`, both GPUs) | — | **`4.43x`** 2080 Ti (`122.2 -> 541.2`) / **`1.72x`** T4 (`94.9 -> 163.0`, `thermal_pure=True`) |
+| Dynamic SMEM `hd=64` / `hd=128` (profiler) | `65,536 B` / `65,536 B` | **`32,768 B` / `49,152 B`** |
+| Repeated `cudaFuncSetAttribute` (20 warm iters) | `20` | **`0`** |
+| `head_dim=256` guard (silent all-zero bug on `B`) | `raised = False` (silent zeros) | **`raised = True`** (`RuntimeError`) |
 
-6. **Forward online softmax & epilogue micro-optimizations**
-   - Pre-multiplies `softmax_scale_log2 = params.softmax_scale * 1.4426950408889634f` on the host (`flash_fwd_launch_template.h`) and replaces `expf` with `exp2f` in both masking and main loops (`flash_fwd_kernel.h`).
-   - Hoists per-row rescale factor `row_scale[i] = exp2f(rM_old[i] - m)` outside the inner `tOrO_float` element loop.
-   - Replaces per-element `/ rL[i]` with `* (1.0f / rL[i])` in the epilogue and converts base-2 running max back to natural-log LSE (`rM[i] * 0.6931471805599453f + logf(rL[i])`) for full backward compatibility.
+### Performance Attribution (100% Thermal-Pure on Both RTX 2080 Ti & Tesla T4)
 
-## Tests Added
-
-- `tests/test_sm75_fixes.py` (leaves `test_flash_attn.py` untouched):
-  - FP32 reference accuracy for `head_dim ∈ {64, 96, 128}`, causal & non-causal, fwd & bwd, aligned/unaligned/`seqlen_q > seqlen_k` (with allocator poisoning to catch missing zero-init), GQA, and varlen.
-  - Explicit `lse` verification (natural-log values and zeros on fully masked causal rows).
-  - `RuntimeError` guards for `head_dim=256` (`fwd`/`bwd`/`varlen_fwd`/`varlen_bwd`), `float32`/`bfloat16`, CPU tensors, transposed non-contiguous BHSD inputs, and `float16` `lse`.
-  - Non-default `torch.cuda.Stream` execution and `torch.cuda.CUDAGraph` capture/replay (fwd + bwd) with in-place input mutation across replays.
-
-## Changes
-
-| File | Delta |
-|---|---|
-| `csrc/flash_attn/flash_api.cpp` | +171 / -85 |
-| `csrc/flash_attn/src/flash.h` | +33 / -0 |
-| `csrc/flash_attn/src/flash_bwd_launch_template.h` | +15 / -7 |
-| `csrc/flash_attn/src/flash_fwd_kernel.h` | +51 / -50 |
-| `csrc/flash_attn/src/flash_fwd_launch_template.h` | +25 / -21 |
-| `csrc/flash_attn/src/static_switch.h` | +7 / -0 |
-| `tests/test_sm75_fixes.py` | +334 / -0 (new) |
-
-## Verification Status
-
-- **Verified locally (CPU-only environment):**
-  - `python3 -m py_compile tests/test_sm75_fixes.py flash_attention_interface.py` — passed.
-  - `ruff check tests/test_sm75_fixes.py` — passed (`All checks passed!`).
-  - `g++ -std=c++17 -Wall -Wextra -fsyntax-only` against minimal CUDA/PyTorch stubs on `flash_api.cpp`, `flash.h`, `static_switch.h`, and all 12 `fwd`/`bwd` launch-template instantiations (verifying 4-argument `<<<grid, block, smem, stream>>>` launches) — passed with zero warnings.
-  - Exact float32 constant equivalence verified for `kLog2e` and `kLn2`, exact SMEM byte math verified for `hdim ∈ {64, 96, 128}`, balanced delimiters and macro line continuations verified across all 6 C++/CUDA files.
-- **Pending live GPU validation (not yet run):**
-  - `nvcc` build with `csrc/cutlass` on `sm_75` (Tesla T4 and RTX 2080 Ti), including register count (`ptxas -v`) check for `fwd hdim=64` 2 CTAs/SM occupancy.
-  - `pytest tests/test_sm75_fixes.py` and existing `test_flash_attn.py` regression suite.
-  - Before/after throughput & latency benchmarks (especially `fwd hdim=64` and `hdim=128` across sequence lengths).
+- **Pretrained `Qwen/Qwen3-1.7B` FP16 (`S=4096`, RTX 2080 Ti):**
+  - `A_sdpa` (MATH fallback): `1,217.67 ms` (`3,363.8 pp tok/s`, `5,900.79 MiB`)
+  - `A_sdpa_eff` (`repeat_interleave`): `358.10 ms` (`11,438.0 pp tok/s`, `3,504.73 MiB`)
+  - `B_upstream` (`ssiu`, `9ef98fc`): **`340.06 ms` (`12,045.0 pp tok/s`, `3.5808x` vs `A_sdpa`, `1.0531x` vs `A_sdpa_eff`, `3,500.73 MiB`)**
+  - `C_patched` (`4558dc3`): **`337.47 ms` (`12,137.2 pp tok/s`, `3.6082x` vs `A_sdpa`, `1.0611x` vs `A_sdpa_eff`, `+0.77%` / `1.0077x` vs `B_upstream`)**; VRAM saved = **`-2.34 GiB` (`-2,400.1 MiB`)**.
+  - Across `S=2048..16384`: `C_patched` beats `B_upstream` by **`+0.58%` to `+0.88%`** (`S=8192`: `3,710.79 MiB = 3.62 GiB`, `A_sdpa` = `SKIPPED_VRAM_SPILL`).
+- **Pretrained `Qwen/Qwen3-1.7B` FP16 (Tesla T4, `residual_ge80c_or_throttled_after_rerun_count = 0`; 76 pre-cool throttled trials archived honestly incl. fake `10.89x` at `84°C / 300 MHz`):**
+  - `S=4096`: `A_sdpa = 3,840.05 ms`, `A_sdpa_eff = 1,116.84 ms`, `B_upstream = 1,059.40 ms`, `C_patched = 1,045.87 ms` (**`C/A = 3.6716x`**, **`C/A_eff = 1.0679x`**, **`C/B = 1.0129x`**, **`-2.34 GiB` / `-2,400.1 MiB`**).
+  - `S=8192`: `A_sdpa = 14,863.45 ms` (thermal-pure `76°C`) -> `C_patched = 2,310.82 ms` (**`C/A = 6.4321x`**, **`C/A_eff = 1.1153x`**, **`C/B = 1.0017x`**).
+  - `S=16384`: `A_sdpa = SKIPPED_VRAM_SPILL`, `A_sdpa_eff = 7,366.72 ms`, `B_upstream = 5,856.75 ms`, `C_patched = 5,887.34 ms` (**`C/A_eff = 1.2513x`**, `C/B = 0.9948x`).
+- **Quality & Guard Matrix (Both GPUs):**
+  - `3,123`-token multi-passage PPL (`3,122` scored, identical on T4 & 2080 Ti): `A_sdpa = 30.9371`, `A_sdpa_eff = 30.9371`, `B_upstream = 30.9389`, `C_patched = 30.9388`.
+  - `128/128` `C_vs_B` greedy token parity across all 5 prompts on both GPUs; guards **`5/7 -> 7/7` PASS** (vs `B_upstream` failing stream isolation, `0/6` CUDAGraph, `hd=256`, non-contig, `fp32`, `bf16`, `fp16 lse`).
+  - **Decode discovery (`T_q=1`):** `A_sdpa_eff` `repeat_interleave` lifts thermal-pure T4 decode **`+12%–23%`** (`18.56–19.06` short / `15.60` `S=4096` vs `15.57–16.95` / `12.64–13.50 tok/s`).
+- **54 kernel shapes (`C_patched / B_upstream`):**
+  - RTX 2080 Ti: `D=64` `1.01x–1.78x` (med `1.0339x`, `+43.87%` @ `B=1, S=512, D=64` noncausal), `D=96` `1.01x–1.57x` (med `1.0510x`), `D=128` `0.90x–1.22x` (med `1.0324x`).
+  - Tesla T4 (`B=1` causal): `D=64 S=512` `1.097x`, `D=96 S=512` `1.249x`, `D=96 S=4096` `1.043x`, `D=128 S=2048` `1.073x`, `D=128 S=4096` `1.062x` (`B=4`: `1.039x`).
+  - Tiny dispatch (`S=64, D=64`, 500 calls): **`1.97x`** on 2080 Ti (`64.56 -> 32.73 µs`), **`1.40x`** on T4 (`76.18 -> 54.42 µs`).
 
 ## Notes / Out of Scope
-
-- `flash_attention_interface.py` was left untouched; `maybe_contiguous` still only checks `stride(-1) != 1`, so transposed BHSD tensors now fail loudly with a `RuntimeError` from the C++ `is_contiguous()` guard instead of silently reading corrupted data.
-- `flash_fwd_kernel.h` masking loop still uses `gmem_tiled_copy_QK` for `V` (benign while QK and V layouts match).
-- Serving features (`kv_cache`, paged `block_table`, split-KV decode, sliding window, softcap, `head_dim=256`) are intentionally out of scope for this PR.
+- Upstream repository currently has **no `LICENSE` file** — clarify licensing before external patch submission.
+- Open upstream **PR #27** adds `head_dim=256` support and touches `flash_api.cpp` entry checks; rebase/drop the `head_dim=256` rejection if PR #27 merges first.
+- Serving features (`kv_cache`, paged `block_table`, split-KV decode, sliding window, softcap) remain out of scope.

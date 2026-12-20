@@ -1,0 +1,1273 @@
+{
+  "schema": "bd.p1b.arl_3x_scaling.v1",
+  "timestamp_utc": "2026-12-20T14:29:42Z",
+  "engine": "ollama-vulkan (libggml-vulkan.so, OLLAMA_VULKAN=1 OLLAMA_IGPU_ENABLE=1, OLLAMA_FLASH_ATTENTION=1, OLLAMA_KV_CACHE_TYPE=q8_0, OLLAMA_NUM_PARALLEL=1)",
+  "model": "Gemma-4-26B-A4B-Q3_K_L.gguf (26B MoE / 4B active, 13 GiB)",
+  "params": {
+    "num_ctx": 4096,
+    "num_predict": 160,
+    "think": false,
+    "seed": 42,
+    "temperature": 0.2
+  },
+  "nodes": [
+    "edge-node-1",
+    "edge-node-2",
+    "edge-node-3"
+  ],
+  "node_setup": [
+    {
+      "node": "edge-node-1",
+      "vulkan": true,
+      "num_parallel": 1,
+      "ollama_version": "ollama version is 0.40.18",
+      "startup_log": "{\"version\":\"0.40.18\"}\ntime=2026-12-20T14:29:42.613Z level=INFO source=types.go:32 msg=\"inference compute\" id=0 filter_id=0 library=Vulkan compute=0.0 name=Vulkan0 description=\"Intel(R) Graphics (ARL)\" libdirs=ollama,vulkan driver=0.0 pci_id=0000:00:02.0 type=iGPU total=\"22.6 GiB\" available=\"18.6 GiB\"\ntime=2026-12-20T14:29:42.614Z level=INFO source=routes.go:2596 msg=\"vram-based default context\" total_vram=\"22.6 GiB\" default_num_ctx=4096"
+    },
+    {
+      "node": "edge-node-2",
+      "vulkan": true,
+      "num_parallel": 1,
+      "ollama_version": "ollama version is 0.40.12",
+      "startup_log": "{\"version\":\"0.40.12\"}\ntime=2026-12-20T14:29:42.586Z level=INFO source=types.go:32 msg=\"inference compute\" id=0 filter_id=0 library=Vulkan compute=0.0 name=Vulkan0 description=\"Intel(R) Graphics (ARL)\" libdirs=ollama,vulkan driver=0.0 pci_id=0000:00:02.0 type=iGPU total=\"22.6 GiB\" available=\"20.3 GiB\"\ntime=2026-12-20T14:29:42.586Z level=INFO source=routes.go:2583 msg=\"vram-based default context\" total_vram=\"22.6 GiB\" default_num_ctx=4096"
+    },
+    {
+      "node": "edge-node-3",
+      "vulkan": true,
+      "num_parallel": 1,
+      "ollama_version": "ollama version is 0.40.18",
+      "startup_log": "{\"version\":\"0.40.18\"}\ntime=2026-12-20T14:29:42.638Z level=INFO source=types.go:32 msg=\"inference compute\" id=0 filter_id=0 library=Vulkan compute=0.0 name=Vulkan0 description=\"Intel(R) Graphics (ARL)\" libdirs=ollama,vulkan driver=0.0 pci_id=0000:00:02.0 type=iGPU total=\"22.6 GiB\" available=\"20.3 GiB\"\ntime=2026-12-20T14:29:42.639Z level=INFO source=routes.go:2596 msg=\"vram-based default context\" total_vram=\"22.6 GiB\" default_num_ctx=4096"
+    }
+  ],
+  "model_import": [
+    {
+      "node": "edge-node-1",
+      "tag": "gemma4-p1b",
+      "status": "CREATED_IN_13S"
+    },
+    {
+      "node": "edge-node-2",
+      "tag": "gemma4-p1b",
+      "status": "CREATED_IN_22S"
+    },
+    {
+      "node": "edge-node-3",
+      "tag": "gemma4-p1b",
+      "status": "CREATED_IN_36S"
+    }
+  ],
+  "ps_snapshots": [
+    {
+      "node": "edge-node-1",
+      "snapshot": "---PS---\nNAME                 ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL               \ngemma4-p1b:latest    d3c22aec044f    14 GB    100% GPU     4096       llamacpp    29 minutes from now    \n---API_PS---\n{\"models\":[{\"name\":\"gemma4-p1b:latest\",\"model\":\"gemma4-p1b:latest\",\"size\":14092347635,\"digest\":\"d3c22aec044f1c07f8acfb2a272d21245f6b34f10621e46c7240152f2b7751f7\",\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"gemma4\",\"families\":[\"gemma4\"],\"parameter_size\":\"25.2B\",\"quantization_level\":\"Q3_K_L\"},\"expires_at\":\"2026-12-20T15:00:36.346250526Z\",\"size_vram\":14092347635,\"context_length\":4096,\"runner\":\"llamacpp\"}]}\n---MEM---\n               total        used        free      shared  buff/cache   available\nMem:           30835       23541         287       17069       24564        7294\nSwap:          15900       15900           0\n---RSS---\n   2196 38420 2714948 ollama\n1431568 42636 2773136 ollama\n1432480 457632 16290720 llama-server\n---LOG_OFFLOAD---\nload_tensors: offloading output layer to GPU\nload_tensors: offloading 29 repeating layers to GPU\nload_tensors: offloaded 31/31 layers to GPU\nload_tensors:   CPU_Mapped model buffer size =   577.50 MiB\nload_tensors:      Vulkan0 model buffer size = 13168.97 MiB\nllama_kv_cache_iswa: creating non-SWA KV cache, size = 4096 cells\nllama_kv_cache: size =   42.50 MiB (  4096 cells,   5 layers,  1/1 seqs), K (q8_0):   21.25 MiB, V (q8_0):   21.25 MiB\nllama_kv_cache_iswa: creating     SWA KV cache, size = 1536 cells\nllama_kv_cache: size =  159.38 MiB (  1536 cells,  25 layers,  1/1 seqs), K (q8_0):   79.69 MiB, V (q8_0):   79.69 MiB\nsched_reserve:    Vulkan0 compute buffer size =   104.52 MiB\nsched_reserve: Vulkan_Host compute buffer size =    27.54 MiB\ncmn  common_init_: KV cache shifting is not supported for this context, disabling KV cache shifting"
+    },
+    {
+      "node": "edge-node-2",
+      "snapshot": "---PS---\nNAME                 ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL               \ngemma4-p1b:latest    d3c22aec044f    14 GB    100% GPU     4096       llamacpp    29 minutes from now    \n---API_PS---\n{\"models\":[{\"name\":\"gemma4-p1b:latest\",\"model\":\"gemma4-p1b:latest\",\"size\":14086727268,\"digest\":\"d3c22aec044f1c07f8acfb2a272d21245f6b34f10621e46c7240152f2b7751f7\",\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"gemma4\",\"families\":[\"gemma4\"],\"parameter_size\":\"25.2B\",\"quantization_level\":\"Q3_K_L\"},\"expires_at\":\"2026-12-20T15:00:41.732418629Z\",\"size_vram\":14086727268,\"context_length\":4096,\"runner\":\"llamacpp\"}]}\n---MEM---\n               total        used        free      shared  buff/cache   available\nMem:           30835       21708         307       14386       23664        9127\nSwap:          15900        4160       11740\n---RSS---\n   6832 24088 2787552 ollama\n2263048 43296 2706136 ollama\n2264004 233100 16269984 llama-server\n---LOG_OFFLOAD---\nload_tensors: offloading output layer to GPU\nload_tensors: offloading 29 repeating layers to GPU\nload_tensors: offloaded 31/31 layers to GPU\nload_tensors:      Vulkan0 model buffer size = 13168.97 MiB\nload_tensors:  Vulkan_Host model buffer size =   577.50 MiB\nllama_kv_cache_iswa: creating non-SWA KV cache, size = 4096 cells\nllama_kv_cache: size =   42.50 MiB (  4096 cells,   5 layers,  1/1 seqs), K (q8_0):   21.25 MiB, V (q8_0):   21.25 MiB\nllama_kv_cache_iswa: creating     SWA KV cache, size = 1536 cells\nllama_kv_cache: size =  159.38 MiB (  1536 cells,  25 layers,  1/1 seqs), K (q8_0):   79.69 MiB, V (q8_0):   79.69 MiB\nsched_reserve:    Vulkan0 compute buffer size =   105.80 MiB\nsched_reserve: Vulkan_Host compute buffer size =    28.82 MiB\ncmn  common_init_: KV cache shifting is not supported for this context, disabling KV cache shifting"
+    },
+    {
+      "node": "edge-node-3",
+      "snapshot": "---PS---\nNAME                 ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL               \ngemma4-p1b:latest    d3c22aec044f    14 GB    100% GPU     4096       llamacpp    29 minutes from now    \n---API_PS---\n{\"models\":[{\"name\":\"gemma4-p1b:latest\",\"model\":\"gemma4-p1b:latest\",\"size\":14092347635,\"digest\":\"d3c22aec044f1c07f8acfb2a272d21245f6b34f10621e46c7240152f2b7751f7\",\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"gemma4\",\"families\":[\"gemma4\"],\"parameter_size\":\"25.2B\",\"quantization_level\":\"Q3_K_L\"},\"expires_at\":\"2026-12-20T15:00:56.013624381Z\",\"size_vram\":14092347635,\"context_length\":4096,\"runner\":\"llamacpp\"}]}\n---MEM---\n               total        used        free      shared  buff/cache   available\nMem:           30835       19926         646       14823       25622       10909\nSwap:          15900        6353        9547\n---RSS---\n   6679 37420 2714180 ollama\n3586879 31300 2707336 ollama\n3587798 396992 16290848 llama-server\n---LOG_OFFLOAD---\nload_tensors: offloading output layer to GPU\nload_tensors: offloading 29 repeating layers to GPU\nload_tensors: offloaded 31/31 layers to GPU\nload_tensors:   CPU_Mapped model buffer size =   577.50 MiB\nload_tensors:      Vulkan0 model buffer size = 13168.97 MiB\nllama_kv_cache_iswa: creating non-SWA KV cache, size = 4096 cells\nllama_kv_cache: size =   42.50 MiB (  4096 cells,   5 layers,  1/1 seqs), K (q8_0):   21.25 MiB, V (q8_0):   21.25 MiB\nllama_kv_cache_iswa: creating     SWA KV cache, size = 1536 cells\nllama_kv_cache: size =  159.38 MiB (  1536 cells,  25 layers,  1/1 seqs), K (q8_0):   79.69 MiB, V (q8_0):   79.69 MiB\nsched_reserve:    Vulkan0 compute buffer size =   104.52 MiB\nsched_reserve: Vulkan_Host compute buffer size =    27.54 MiB\ncmn  common_init_: KV cache shifting is not supported for this context, disabling KV cache shifting"
+    }
+  ],
+  "idle_baseline": {
+    "sample_count": 5,
+    "avg_pkg_w": 48.6,
+    "peak_pkg_w": 50.62,
+    "avg_psys_w": 129.16,
+    "peak_psys_w": 132.98,
+    "apc_1500_min_pct": 76.0,
+    "apc_1500_max_pct": 77.0,
+    "per_node_pkg": {
+      "edge-node-1": {
+        "avg_w": 13.91,
+        "peak_w": 14.69
+      },
+      "edge-node-2": {
+        "avg_w": 15.61,
+        "peak_w": 16.85
+      },
+      "edge-node-3": {
+        "avg_w": 19.08,
+        "peak_w": 19.1
+      }
+    },
+    "per_node_psys": {
+      "edge-node-1": {
+        "avg_w": 38.0,
+        "peak_w": 39.44
+      },
+      "edge-node-2": {
+        "avg_w": 43.05,
+        "peak_w": 45.28
+      },
+      "edge-node-3": {
+        "avg_w": 48.11,
+        "peak_w": 48.26
+      }
+    }
+  },
+  "repetitions": [
+    {
+      "rep": 1,
+      "single_node_edge-node-1": {
+        "wall_s": 29.649,
+        "ttft_s": 0.504,
+        "load_s": 0.002,
+        "prompt_eval_s": 0.492,
+        "eval_s": 29.143,
+        "prompt_tokens": 69,
+        "completion_tokens": 160,
+        "pp_tok_s": 140.3,
+        "tg_tok_s": 5.49,
+        "stream_chunks": 160,
+        "windows": [
+          {
+            "window": 1,
+            "t_start_s": 0.5,
+            "t_end_s": 7.79,
+            "chunks": 40,
+            "tok_s": 5.49
+          },
+          {
+            "window": 2,
+            "t_start_s": 7.79,
+            "t_end_s": 15.08,
+            "chunks": 40,
+            "tok_s": 5.49
+          },
+          {
+            "window": 3,
+            "t_start_s": 15.08,
+            "t_end_s": 22.36,
+            "chunks": 40,
+            "tok_s": 5.49
+          },
+          {
+            "window": 4,
+            "t_start_s": 22.36,
+            "t_end_s": 29.65,
+            "chunks": 39,
+            "tok_s": 5.35
+          }
+        ],
+        "done_reason": "length",
+        "response_len": 714,
+        "thinking_len": 0,
+        "preview": "To explain how Vulken 1.4-compliant integrated GPUs (iGPUs) optimize the decoding phase of a Mixture-of-Experts (MoE) Large Language Model (LLM), we must look at the intersection o",
+        "node": "edge-node-1",
+        "measured_wall_s": 29.705,
+        "power": {
+          "sample_count": 30,
+          "avg_pkg_w": 15.97,
+          "peak_pkg_w": 21.28,
+          "avg_psys_w": 40.92,
+          "peak_psys_w": 49.78,
+          "apc_1500_min_pct": 76.0,
+          "apc_1500_max_pct": 76.0,
+          "per_node_pkg": {
+            "edge-node-1": {
+              "avg_w": 15.97,
+              "peak_w": 21.28
+            }
+          },
+          "per_node_psys": {
+            "edge-node-1": {
+              "avg_w": 40.92,
+              "peak_w": 49.78
+            }
+          }
+        },
+        "energy_pkg": {
+          "tok_s_per_w": 0.3438,
+          "joules_per_token_steady": 2.909,
+          "joules_per_token_wall": 2.965,
+          "wh_per_1000_tok_steady": 0.808,
+          "wh_per_1000_tok_wall": 0.824,
+          "energy_joules_wall": 474.4
+        },
+        "energy_psys": {
+          "tok_s_per_w": 0.1342,
+          "joules_per_token_steady": 7.454,
+          "joules_per_token_wall": 7.597,
+          "wh_per_1000_tok_steady": 2.07,
+          "wh_per_1000_tok_wall": 2.11,
+          "energy_joules_wall": 1215.5
+        }
+      },
+      "swarm_3node_concurrent": {
+        "clean_nodes": 3,
+        "total_nodes": 3,
+        "wall_s": 30.139,
+        "total_completion_tokens": 480,
+        "sum_node_tg_tok_s": 16.43,
+        "sync_aggregate_wall_tg_tok_s": 15.93,
+        "scaling_ratio_sum_x": 2.9927,
+        "scaling_efficiency_sum_pct": 99.76,
+        "scaling_ratio_wall_x": 2.9016,
+        "scaling_efficiency_wall_pct": 96.72,
+        "power": {
+          "sample_count": 31,
+          "avg_pkg_w": 54.17,
+          "peak_pkg_w": 64.64,
+          "avg_psys_w": 134.62,
+          "peak_psys_w": 152.19,
+          "apc_1500_min_pct": 74.0,
+          "apc_1500_max_pct": 74.0,
+          "per_node_pkg": {
+            "edge-node-1": {
+              "avg_w": 20.43,
+              "peak_w": 21.27
+            },
+            "edge-node-2": {
+              "avg_w": 16.92,
+              "peak_w": 21.88
+            },
+            "edge-node-3": {
+              "avg_w": 16.82,
+              "peak_w": 21.49
+            }
+          },
+          "per_node_psys": {
+            "edge-node-1": {
+              "avg_w": 48.4,
+              "peak_w": 49.81
+            },
+            "edge-node-2": {
+              "avg_w": 44.37,
+              "peak_w": 52.54
+            },
+            "edge-node-3": {
+              "avg_w": 41.85,
+              "peak_w": 49.84
+            }
+          }
+        },
+        "energy_pkg_sum_rate": {
+          "tok_s_per_w": 0.3033,
+          "joules_per_token_steady": 3.297,
+          "joules_per_token_wall": 3.401,
+          "wh_per_1000_tok_steady": 0.916,
+          "wh_per_1000_tok_wall": 0.945,
+          "energy_joules_wall": 1632.6
+        },
+        "energy_pkg_wall_rate": {
+          "tok_s_per_w": 0.2941,
+          "joules_per_token_steady": 3.401,
+          "joules_per_token_wall": 3.401,
+          "wh_per_1000_tok_steady": 0.945,
+          "wh_per_1000_tok_wall": 0.945,
+          "energy_joules_wall": 1632.6
+        },
+        "energy_psys_wall_rate": {
+          "tok_s_per_w": 0.1183,
+          "joules_per_token_steady": 8.451,
+          "joules_per_token_wall": 8.453,
+          "wh_per_1000_tok_steady": 2.347,
+          "wh_per_1000_tok_wall": 2.348,
+          "energy_joules_wall": 4057.3
+        },
+        "per_node": [
+          {
+            "wall_s": 30.072,
+            "ttft_s": 0.627,
+            "load_s": 0.001,
+            "prompt_eval_s": 0.492,
+            "eval_s": 29.441,
+            "prompt_tokens": 69,
+            "completion_tokens": 160,
+            "pp_tok_s": 140.26,
+            "tg_tok_s": 5.43,
+            "stream_chunks": 160,
+            "windows": [
+              {
+                "window": 1,
+                "t_start_s": 0.63,
+                "t_end_s": 7.99,
+                "chunks": 39,
+                "tok_s": 5.3
+              },
+              {
+                "window": 2,
+                "t_start_s": 7.99,
+                "t_end_s": 15.35,
+                "chunks": 40,
+                "tok_s": 5.43
+              },
+              {
+                "window": 3,
+                "t_start_s": 15.35,
+                "t_end_s": 22.71,
+                "chunks": 41,
+                "tok_s": 5.57
+              },
+              {
+                "window": 4,
+                "t_start_s": 22.71,
+                "t_end_s": 30.07,
+                "chunks": 40,
+                "tok_s": 5.43
+              }
+            ],
+            "done_reason": "length",
+            "response_len": 714,
+            "thinking_len": 0,
+            "preview": "To explain how Vulken 1.4-compliant integrated GPUs (iGPUs) optimize the decoding phase of a Mixture-of-Experts (MoE) Large Language Model (LLM), we must look at the intersection o",
+            "node": "edge-node-1"
+          },
+          {
+            "wall_s": 29.564,
+            "ttft_s": 0.508,
+            "load_s": 0.0,
+            "prompt_eval_s": 0.5,
+            "eval_s": 29.054,
+            "prompt_tokens": 69,
+            "completion_tokens": 160,
+            "pp_tok_s": 138.0,
+            "tg_tok_s": 5.51,
+            "stream_chunks": 160,
+            "windows": [
+              {
+                "window": 1,
+                "t_start_s": 0.51,
+                "t_end_s": 7.77,
+                "chunks": 40,
+                "tok_s": 5.51
+              },
+              {
+                "window": 2,
+                "t_start_s": 7.77,
+                "t_end_s": 15.03,
+                "chunks": 40,
+                "tok_s": 5.51
+              },
+              {
+                "window": 3,
+                "t_start_s": 15.03,
+                "t_end_s": 22.3,
+                "chunks": 40,
+                "tok_s": 5.51
+              },
+              {
+                "window": 4,
+                "t_start_s": 22.3,
+                "t_end_s": 29.56,
+                "chunks": 40,
+                "tok_s": 5.51
+              }
+            ],
+            "done_reason": "length",
+            "response_len": 725,
+            "thinking_len": 0,
+            "preview": "To explain how Vulken 1.4-compliant integrated GPUs (iGPUs) optimize the decoding phase of a Mixture-of-Experts (MoE) Large Language Model (LLM), we must look at the intersection o",
+            "node": "edge-node-2"
+          },
+          {
+            "wall_s": 29.716,
+            "ttft_s": 0.542,
+            "load_s": 0.002,
+            "prompt_eval_s": 0.527,
+            "eval_s": 29.158,
+            "prompt_tokens": 69,
+            "completion_tokens": 160,
+            "pp_tok_s": 130.9,
+            "tg_tok_s": 5.49,
+            "stream_chunks": 160,
+            "windows": [
+              {
+                "window": 1,
+                "t_start_s": 0.54,
+                "t_end_s": 7.83,
+                "chunks": 40,
+                "tok_s": 5.49
+              },
+              {
+                "window": 2,
+                "t_start_s": 7.83,
+                "t_end_s": 15.12,
+                "chunks": 40,
+                "tok_s": 5.49
+              },
+              {
+                "window": 3,
+                "t_start_s": 15.12,
+                "t_end_s": 22.41,
+                "chunks": 40,
+                "tok_s": 5.49
+              },
+              {
+                "window": 4,
+                "t_start_s": 22.41,
+                "t_end_s": 29.7,
+                "chunks": 40,
+                "tok_s": 5.49
+              }
+            ],
+            "done_reason": "length",
+            "response_len": 714,
+            "thinking_len": 0,
+            "preview": "To explain how Vulken 1.4-compliant integrated GPUs (iGPUs) optimize the decoding phase of a Mixture-of-Experts (MoE) Large Language Model (LLM), we must look at the intersection o",
+            "node": "edge-node-3"
+          }
+        ]
+      }
+    },
+    {
+      "rep": 2,
+      "single_node_edge-node-1": {
+        "wall_s": 29.585,
+        "ttft_s": 0.495,
+        "load_s": 0.001,
+        "prompt_eval_s": 0.487,
+        "eval_s": 29.088,
+        "prompt_tokens": 69,
+        "completion_tokens": 160,
+        "pp_tok_s": 141.76,
+        "tg_tok_s": 5.5,
+        "stream_chunks": 160,
+        "windows": [
+          {
+            "window": 1,
+            "t_start_s": 0.5,
+            "t_end_s": 7.77,
+            "chunks": 40,
+            "tok_s": 5.5
+          },
+          {
+            "window": 2,
+            "t_start_s": 7.77,
+            "t_end_s": 15.04,
+            "chunks": 40,
+            "tok_s": 5.5
+          },
+          {
+            "window": 3,
+            "t_start_s": 15.04,
+            "t_end_s": 22.31,
+            "chunks": 40,
+            "tok_s": 5.5
+          },
+          {
+            "window": 4,
+            "t_start_s": 22.31,
+            "t_end_s": 29.58,
+            "chunks": 40,
+            "tok_s": 5.5
+          }
+        ],
+        "done_reason": "length",
+        "response_len": 714,
+        "thinking_len": 0,
+        "preview": "To explain how Vulken 1.4-compliant integrated GPUs (iGPUs) optimize the decoding phase of a Mixture-of-Experts (MoE) Large Language Model (LLM), we must look at the intersection o",
+        "node": "edge-node-1",
+        "measured_wall_s": 29.648,
+        "power": {
+          "sample_count": 30,
+          "avg_pkg_w": 20.18,
+          "peak_pkg_w": 21.27,
+          "avg_psys_w": 47.94,
+          "peak_psys_w": 49.81,
+          "apc_1500_min_pct": 74.0,
+          "apc_1500_max_pct": 74.0,
+          "per_node_pkg": {
+            "edge-node-1": {
+              "avg_w": 20.18,
+              "peak_w": 21.27
+            }
+          },
+          "per_node_psys": {
+            "edge-node-1": {
+              "avg_w": 47.94,
+              "peak_w": 49.81
+            }
+          }
+        },
+        "energy_pkg": {
+          "tok_s_per_w": 0.2725,
+          "joules_per_token_steady": 3.669,
+          "joules_per_token_wall": 3.739,
+          "wh_per_1000_tok_steady": 1.019,
+          "wh_per_1000_tok_wall": 1.039,
+          "energy_joules_wall": 598.3
+        },
+        "energy_psys": {
+          "tok_s_per_w": 0.1147,
+          "joules_per_token_steady": 8.716,
+          "joules_per_token_wall": 8.883,
+          "wh_per_1000_tok_steady": 2.421,
+          "wh_per_1000_tok_wall": 2.468,
+          "energy_joules_wall": 1421.3
+        }
+      },
+      "swarm_3node_concurrent": {
+        "clean_nodes": 3,
+        "total_nodes": 3,
+        "wall_s": 29.835,
+        "total_completion_tokens": 480,
+        "sum_node_tg_tok_s": 16.51,
+        "sync_aggregate_wall_tg_tok_s": 16.09,
+        "scaling_ratio_sum_x": 3.0018,
+        "scaling_efficiency_sum_pct": 100.06,
+        "scaling_ratio_wall_x": 2.9255,
+        "scaling_efficiency_wall_pct": 97.52,
+        "power": {
+          "sample_count": 30,
+          "avg_pkg_w": 52.29,
+          "peak_pkg_w": 65.0,
+          "avg_psys_w": 131.26,
+          "peak_psys_w": 152.48,
+          "apc_1500_min_pct": 79.0,
+          "apc_1500_max_pct": 79.0,
+          "per_node_pkg": {
+            "edge-node-1": {
+              "avg_w": 20.32,
+              "peak_w": 21.6
+            },
+            "edge-node-2": {
+              "avg_w": 15.86,
+              "peak_w": 21.72
+            },
+            "edge-node-3": {
+              "avg_w": 16.11,
+              "peak_w": 21.68
+            }
+          },
+          "per_node_psys": {
+            "edge-node-1": {
+              "avg_w": 48.13,
+              "peak_w": 50.26
+            },
+            "edge-node-2": {
+              "avg_w": 42.63,
+              "peak_w": 52.3
+            },
+            "edge-node-3": {
+              "avg_w": 40.5,
+              "peak_w": 49.92
+            }
+          }
+        },
+        "energy_pkg_sum_rate": {
+          "tok_s_per_w": 0.3157,
+          "joules_per_token_steady": 3.167,
+          "joules_per_token_wall": 3.25,
+          "wh_per_1000_tok_steady": 0.88,
+          "wh_per_1000_tok_wall": 0.903,
+          "energy_joules_wall": 1560.1
+        },
+        "energy_pkg_wall_rate": {
+          "tok_s_per_w": 0.3077,
+          "joules_per_token_steady": 3.25,
+          "joules_per_token_wall": 3.25,
+          "wh_per_1000_tok_steady": 0.903,
+          "wh_per_1000_tok_wall": 0.903,
+          "energy_joules_wall": 1560.1
+        },
+        "energy_psys_wall_rate": {
+          "tok_s_per_w": 0.1226,
+          "joules_per_token_steady": 8.158,
+          "joules_per_token_wall": 8.159,
+          "wh_per_1000_tok_steady": 2.266,
+          "wh_per_1000_tok_wall": 2.266,
+          "energy_joules_wall": 3916.1
+        },
+        "per_node": [
+          {
+            "wall_s": 29.527,
+            "ttft_s": 0.493,
+            "load_s": 0.001,
+            "prompt_eval_s": 0.485,
+            "eval_s": 29.032,
+            "prompt_tokens": 69,
+            "completion_tokens": 160,
+            "pp_tok_s": 142.39,
+            "tg_tok_s": 5.51,
+            "stream_chunks": 160,
+            "windows": [
+              {
+                "window": 1,
+                "t_start_s": 0.49,
+                "t_end_s": 7.75,
+                "chunks": 40,
+                "tok_s": 5.51
+              },
+              {
+                "window": 2,
+                "t_start_s": 7.75,
+                "t_end_s": 15.01,
+                "chunks": 40,
+                "tok_s": 5.51
+              },
+              {
+                "window": 3,
+                "t_start_s": 15.01,
+                "t_end_s": 22.27,
+                "chunks": 40,
+                "tok_s": 5.51
+              },
+              {
+                "window": 4,
+                "t_start_s": 22.27,
+                "t_end_s": 29.52,
+                "chunks": 40,
+                "tok_s": 5.51
+              }
+            ],
+            "done_reason": "length",
+            "response_len": 714,
+            "thinking_len": 0,
+            "preview": "To explain how Vulken 1.4-compliant integrated GPUs (iGPUs) optimize the decoding phase of a Mixture-of-Experts (MoE) Large Language Model (LLM), we must look at the intersection o",
+            "node": "edge-node-1"
+          },
+          {
+            "wall_s": 29.759,
+            "ttft_s": 0.677,
+            "load_s": 0.001,
+            "prompt_eval_s": 0.502,
+            "eval_s": 29.08,
+            "prompt_tokens": 69,
+            "completion_tokens": 160,
+            "pp_tok_s": 137.42,
+            "tg_tok_s": 5.5,
+            "stream_chunks": 160,
+            "windows": [
+              {
+                "window": 1,
+                "t_start_s": 0.68,
+                "t_end_s": 7.95,
+                "chunks": 40,
+                "tok_s": 5.5
+              },
+              {
+                "window": 2,
+                "t_start_s": 7.95,
+                "t_end_s": 15.22,
+                "chunks": 40,
+                "tok_s": 5.5
+              },
+              {
+                "window": 3,
+                "t_start_s": 15.22,
+                "t_end_s": 22.49,
+                "chunks": 40,
+                "tok_s": 5.5
+              },
+              {
+                "window": 4,
+                "t_start_s": 22.49,
+                "t_end_s": 29.76,
+                "chunks": 40,
+                "tok_s": 5.5
+              }
+            ],
+            "done_reason": "length",
+            "response_len": 725,
+            "thinking_len": 0,
+            "preview": "To explain how Vulken 1.4-compliant integrated GPUs (iGPUs) optimize the decoding phase of a Mixture-of-Experts (MoE) Large Language Model (LLM), we must look at the intersection o",
+            "node": "edge-node-2"
+          },
+          {
+            "wall_s": 29.775,
+            "ttft_s": 0.704,
+            "load_s": 0.001,
+            "prompt_eval_s": 0.502,
+            "eval_s": 29.069,
+            "prompt_tokens": 69,
+            "completion_tokens": 160,
+            "pp_tok_s": 137.45,
+            "tg_tok_s": 5.5,
+            "stream_chunks": 160,
+            "windows": [
+              {
+                "window": 1,
+                "t_start_s": 0.7,
+                "t_end_s": 7.97,
+                "chunks": 40,
+                "tok_s": 5.5
+              },
+              {
+                "window": 2,
+                "t_start_s": 7.97,
+                "t_end_s": 15.24,
+                "chunks": 40,
+                "tok_s": 5.5
+              },
+              {
+                "window": 3,
+                "t_start_s": 15.24,
+                "t_end_s": 22.51,
+                "chunks": 40,
+                "tok_s": 5.5
+              },
+              {
+                "window": 4,
+                "t_start_s": 22.51,
+                "t_end_s": 29.77,
+                "chunks": 40,
+                "tok_s": 5.5
+              }
+            ],
+            "done_reason": "length",
+            "response_len": 714,
+            "thinking_len": 0,
+            "preview": "To explain how Vulken 1.4-compliant integrated GPUs (iGPUs) optimize the decoding phase of a Mixture-of-Experts (MoE) Large Language Model (LLM), we must look at the intersection o",
+            "node": "edge-node-3"
+          }
+        ]
+      }
+    },
+    {
+      "rep": 3,
+      "single_node_edge-node-1": {
+        "wall_s": 29.54,
+        "ttft_s": 0.493,
+        "load_s": 0.001,
+        "prompt_eval_s": 0.485,
+        "eval_s": 29.045,
+        "prompt_tokens": 69,
+        "completion_tokens": 160,
+        "pp_tok_s": 142.3,
+        "tg_tok_s": 5.51,
+        "stream_chunks": 160,
+        "windows": [
+          {
+            "window": 1,
+            "t_start_s": 0.49,
+            "t_end_s": 7.75,
+            "chunks": 40,
+            "tok_s": 5.51
+          },
+          {
+            "window": 2,
+            "t_start_s": 7.75,
+            "t_end_s": 15.02,
+            "chunks": 40,
+            "tok_s": 5.51
+          },
+          {
+            "window": 3,
+            "t_start_s": 15.02,
+            "t_end_s": 22.28,
+            "chunks": 40,
+            "tok_s": 5.51
+          },
+          {
+            "window": 4,
+            "t_start_s": 22.28,
+            "t_end_s": 29.54,
+            "chunks": 40,
+            "tok_s": 5.51
+          }
+        ],
+        "done_reason": "length",
+        "response_len": 714,
+        "thinking_len": 0,
+        "preview": "To explain how Vulken 1.4-compliant integrated GPUs (iGPUs) optimize the decoding phase of a Mixture-of-Experts (MoE) Large Language Model (LLM), we must look at the intersection o",
+        "node": "edge-node-1",
+        "measured_wall_s": 29.598,
+        "power": {
+          "sample_count": 30,
+          "avg_pkg_w": 19.76,
+          "peak_pkg_w": 21.4,
+          "avg_psys_w": 47.3,
+          "peak_psys_w": 50.03,
+          "apc_1500_min_pct": 79.0,
+          "apc_1500_max_pct": 79.0,
+          "per_node_pkg": {
+            "edge-node-1": {
+              "avg_w": 19.76,
+              "peak_w": 21.4
+            }
+          },
+          "per_node_psys": {
+            "edge-node-1": {
+              "avg_w": 47.3,
+              "peak_w": 50.03
+            }
+          }
+        },
+        "energy_pkg": {
+          "tok_s_per_w": 0.2788,
+          "joules_per_token_steady": 3.586,
+          "joules_per_token_wall": 3.655,
+          "wh_per_1000_tok_steady": 0.996,
+          "wh_per_1000_tok_wall": 1.015,
+          "energy_joules_wall": 584.9
+        },
+        "energy_psys": {
+          "tok_s_per_w": 0.1165,
+          "joules_per_token_steady": 8.584,
+          "joules_per_token_wall": 8.75,
+          "wh_per_1000_tok_steady": 2.385,
+          "wh_per_1000_tok_wall": 2.431,
+          "energy_joules_wall": 1400.0
+        }
+      },
+      "swarm_3node_concurrent": {
+        "clean_nodes": 3,
+        "total_nodes": 3,
+        "wall_s": 29.71,
+        "total_completion_tokens": 480,
+        "sum_node_tg_tok_s": 16.51,
+        "sync_aggregate_wall_tg_tok_s": 16.16,
+        "scaling_ratio_sum_x": 2.9964,
+        "scaling_efficiency_sum_pct": 99.88,
+        "scaling_ratio_wall_x": 2.9328,
+        "scaling_efficiency_wall_pct": 97.76,
+        "power": {
+          "sample_count": 30,
+          "avg_pkg_w": 52.81,
+          "peak_pkg_w": 64.93,
+          "avg_psys_w": 132.1,
+          "peak_psys_w": 152.44,
+          "apc_1500_min_pct": 75.0,
+          "apc_1500_max_pct": 78.0,
+          "per_node_pkg": {
+            "edge-node-1": {
+              "avg_w": 20.14,
+              "peak_w": 21.75
+            },
+            "edge-node-2": {
+              "avg_w": 16.26,
+              "peak_w": 21.84
+            },
+            "edge-node-3": {
+              "avg_w": 16.41,
+              "peak_w": 21.68
+            }
+          },
+          "per_node_psys": {
+            "edge-node-1": {
+              "avg_w": 47.95,
+              "peak_w": 50.56
+            },
+            "edge-node-2": {
+              "avg_w": 43.2,
+              "peak_w": 52.42
+            },
+            "edge-node-3": {
+              "avg_w": 40.95,
+              "peak_w": 49.91
+            }
+          }
+        },
+        "energy_pkg_sum_rate": {
+          "tok_s_per_w": 0.3126,
+          "joules_per_token_steady": 3.199,
+          "joules_per_token_wall": 3.269,
+          "wh_per_1000_tok_steady": 0.889,
+          "wh_per_1000_tok_wall": 0.908,
+          "energy_joules_wall": 1569.0
+        },
+        "energy_pkg_wall_rate": {
+          "tok_s_per_w": 0.306,
+          "joules_per_token_steady": 3.268,
+          "joules_per_token_wall": 3.269,
+          "wh_per_1000_tok_steady": 0.908,
+          "wh_per_1000_tok_wall": 0.908,
+          "energy_joules_wall": 1569.0
+        },
+        "energy_psys_wall_rate": {
+          "tok_s_per_w": 0.1223,
+          "joules_per_token_steady": 8.175,
+          "joules_per_token_wall": 8.176,
+          "wh_per_1000_tok_steady": 2.271,
+          "wh_per_1000_tok_wall": 2.271,
+          "energy_joules_wall": 3924.7
+        },
+        "per_node": [
+          {
+            "wall_s": 29.599,
+            "ttft_s": 0.494,
+            "load_s": 0.001,
+            "prompt_eval_s": 0.485,
+            "eval_s": 29.103,
+            "prompt_tokens": 69,
+            "completion_tokens": 160,
+            "pp_tok_s": 142.16,
+            "tg_tok_s": 5.5,
+            "stream_chunks": 160,
+            "windows": [
+              {
+                "window": 1,
+                "t_start_s": 0.49,
+                "t_end_s": 7.77,
+                "chunks": 40,
+                "tok_s": 5.5
+              },
+              {
+                "window": 2,
+                "t_start_s": 7.77,
+                "t_end_s": 15.05,
+                "chunks": 40,
+                "tok_s": 5.5
+              },
+              {
+                "window": 3,
+                "t_start_s": 15.05,
+                "t_end_s": 22.32,
+                "chunks": 40,
+                "tok_s": 5.5
+              },
+              {
+                "window": 4,
+                "t_start_s": 22.32,
+                "t_end_s": 29.6,
+                "chunks": 40,
+                "tok_s": 5.5
+              }
+            ],
+            "done_reason": "length",
+            "response_len": 714,
+            "thinking_len": 0,
+            "preview": "To explain how Vulken 1.4-compliant integrated GPUs (iGPUs) optimize the decoding phase of a Mixture-of-Experts (MoE) Large Language Model (LLM), we must look at the intersection o",
+            "node": "edge-node-1"
+          },
+          {
+            "wall_s": 29.646,
+            "ttft_s": 0.546,
+            "load_s": 0.001,
+            "prompt_eval_s": 0.538,
+            "eval_s": 29.098,
+            "prompt_tokens": 69,
+            "completion_tokens": 160,
+            "pp_tok_s": 128.36,
+            "tg_tok_s": 5.5,
+            "stream_chunks": 160,
+            "windows": [
+              {
+                "window": 1,
+                "t_start_s": 0.55,
+                "t_end_s": 7.82,
+                "chunks": 40,
+                "tok_s": 5.5
+              },
+              {
+                "window": 2,
+                "t_start_s": 7.82,
+                "t_end_s": 15.1,
+                "chunks": 40,
+                "tok_s": 5.5
+              },
+              {
+                "window": 3,
+                "t_start_s": 15.1,
+                "t_end_s": 22.37,
+                "chunks": 40,
+                "tok_s": 5.5
+              },
+              {
+                "window": 4,
+                "t_start_s": 22.37,
+                "t_end_s": 29.64,
+                "chunks": 40,
+                "tok_s": 5.5
+              }
+            ],
+            "done_reason": "length",
+            "response_len": 725,
+            "thinking_len": 0,
+            "preview": "To explain how Vulken 1.4-compliant integrated GPUs (iGPUs) optimize the decoding phase of a Mixture-of-Experts (MoE) Large Language Model (LLM), we must look at the intersection o",
+            "node": "edge-node-2"
+          },
+          {
+            "wall_s": 29.598,
+            "ttft_s": 0.548,
+            "load_s": 0.001,
+            "prompt_eval_s": 0.54,
+            "eval_s": 29.048,
+            "prompt_tokens": 69,
+            "completion_tokens": 160,
+            "pp_tok_s": 127.88,
+            "tg_tok_s": 5.51,
+            "stream_chunks": 160,
+            "windows": [
+              {
+                "window": 1,
+                "t_start_s": 0.55,
+                "t_end_s": 7.81,
+                "chunks": 40,
+                "tok_s": 5.51
+              },
+              {
+                "window": 2,
+                "t_start_s": 7.81,
+                "t_end_s": 15.07,
+                "chunks": 40,
+                "tok_s": 5.51
+              },
+              {
+                "window": 3,
+                "t_start_s": 15.07,
+                "t_end_s": 22.33,
+                "chunks": 40,
+                "tok_s": 5.51
+              },
+              {
+                "window": 4,
+                "t_start_s": 22.33,
+                "t_end_s": 29.6,
+                "chunks": 40,
+                "tok_s": 5.51
+              }
+            ],
+            "done_reason": "length",
+            "response_len": 714,
+            "thinking_len": 0,
+            "preview": "To explain how Vulken 1.4-compliant integrated GPUs (iGPUs) optimize the decoding phase of a Mixture-of-Experts (MoE) Large Language Model (LLM), we must look at the intersection o",
+            "node": "edge-node-3"
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "single_node_edge-node-1": {
+      "pp_tok_s": {
+        "median": 141.76,
+        "min": 140.3,
+        "max": 142.3,
+        "values": [
+          140.3,
+          141.76,
+          142.3
+        ]
+      },
+      "tg_tok_s": {
+        "median": 5.5,
+        "min": 5.49,
+        "max": 5.51,
+        "values": [
+          5.49,
+          5.5,
+          5.51
+        ]
+      },
+      "wall_s": {
+        "median": 29.648,
+        "min": 29.598,
+        "max": 29.705,
+        "values": [
+          29.705,
+          29.648,
+          29.598
+        ]
+      },
+      "avg_pkg_w": {
+        "median": 19.76,
+        "min": 15.97,
+        "max": 20.18,
+        "values": [
+          15.97,
+          20.18,
+          19.76
+        ]
+      },
+      "avg_psys_w": {
+        "median": 47.3,
+        "min": 40.92,
+        "max": 47.94,
+        "values": [
+          40.92,
+          47.94,
+          47.3
+        ]
+      },
+      "joules_per_tok_pkg_wall": {
+        "median": 3.655,
+        "min": 2.965,
+        "max": 3.739,
+        "values": [
+          2.965,
+          3.739,
+          3.655
+        ]
+      },
+      "wh_per_1000_tok_pkg_wall": {
+        "median": 1.015,
+        "min": 0.824,
+        "max": 1.039,
+        "values": [
+          0.824,
+          1.039,
+          1.015
+        ]
+      },
+      "tok_s_per_w_pkg": {
+        "median": 0.2788,
+        "min": 0.2725,
+        "max": 0.3438,
+        "values": [
+          0.3438,
+          0.2725,
+          0.2788
+        ]
+      },
+      "joules_per_tok_psys_wall": {
+        "median": 8.75,
+        "min": 7.597,
+        "max": 8.883,
+        "values": [
+          7.597,
+          8.883,
+          8.75
+        ]
+      },
+      "wh_per_1000_tok_psys_wall": {
+        "median": 2.431,
+        "min": 2.11,
+        "max": 2.468,
+        "values": [
+          2.11,
+          2.468,
+          2.431
+        ]
+      }
+    },
+    "swarm_3node_concurrent": {
+      "sum_node_tg_tok_s": {
+        "median": 16.51,
+        "min": 16.43,
+        "max": 16.51,
+        "values": [
+          16.43,
+          16.51,
+          16.51
+        ]
+      },
+      "sync_aggregate_wall_tg_tok_s": {
+        "median": 16.09,
+        "min": 15.93,
+        "max": 16.16,
+        "values": [
+          15.93,
+          16.09,
+          16.16
+        ]
+      },
+      "wall_s": {
+        "median": 29.835,
+        "min": 29.71,
+        "max": 30.139,
+        "values": [
+          30.139,
+          29.835,
+          29.71
+        ]
+      },
+      "scaling_ratio_sum_x": {
+        "median": 2.9964,
+        "min": 2.9927,
+        "max": 3.0018,
+        "values": [
+          2.9927,
+          3.0018,
+          2.9964
+        ]
+      },
+      "scaling_efficiency_sum_pct": {
+        "median": 99.88,
+        "min": 99.76,
+        "max": 100.06,
+        "values": [
+          99.76,
+          100.06,
+          99.88
+        ]
+      },
+      "scaling_ratio_wall_x": {
+        "median": 2.9255,
+        "min": 2.9016,
+        "max": 2.9328,
+        "values": [
+          2.9016,
+          2.9255,
+          2.9328
+        ]
+      },
+      "scaling_efficiency_wall_pct": {
+        "median": 97.52,
+        "min": 96.72,
+        "max": 97.76,
+        "values": [
+          96.72,
+          97.52,
+          97.76
+        ]
+      },
+      "avg_pkg_w": {
+        "median": 52.81,
+        "min": 52.29,
+        "max": 54.17,
+        "values": [
+          54.17,
+          52.29,
+          52.81
+        ]
+      },
+      "avg_psys_w": {
+        "median": 132.1,
+        "min": 131.26,
+        "max": 134.62,
+        "values": [
+          134.62,
+          131.26,
+          132.1
+        ]
+      },
+      "joules_per_tok_pkg_wall": {
+        "median": 3.269,
+        "min": 3.25,
+        "max": 3.401,
+        "values": [
+          3.401,
+          3.25,
+          3.269
+        ]
+      },
+      "wh_per_1000_tok_pkg_wall": {
+        "median": 0.908,
+        "min": 0.903,
+        "max": 0.945,
+        "values": [
+          0.945,
+          0.903,
+          0.908
+        ]
+      },
+      "tok_s_per_w_pkg_wall": {
+        "median": 0.306,
+        "min": 0.2941,
+        "max": 0.3077,
+        "values": [
+          0.2941,
+          0.3077,
+          0.306
+        ]
+      },
+      "joules_per_tok_psys_wall": {
+        "median": 8.176,
+        "min": 8.159,
+        "max": 8.453,
+        "values": [
+          8.453,
+          8.159,
+          8.176
+        ]
+      },
+      "wh_per_1000_tok_psys_wall": {
+        "median": 2.271,
+        "min": 2.266,
+        "max": 2.348,
+        "values": [
+          2.348,
+          2.266,
+          2.271
+        ]
+      }
+    },
+    "caveats": [
+      "edge-node-2 runs ollama 0.40.12 whereas edge-node-1 and edge-node-3 run ollama 0.40.18.",
+      "Power readings come from :9108/json (~1 Hz RAPL polling): power_watts=intel-rapl:0 (package-0), psys_watts=intel-rapl:1 (platform)."
+    ]
+  }
+}

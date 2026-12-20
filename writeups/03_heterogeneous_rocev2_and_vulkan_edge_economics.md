@@ -1,6 +1,6 @@
-# Heterogeneous RoCEv2 KV Transport, PCIe 3.0 Offload & Edge Vulkan `tok/s/W` Economics
+# Heterogeneous RoCEv2 KV Transport, PCIe 3.0 Offload & Edge Vulkan Energy Economics
 
-Kernel TFLOPS only solve half the serving problem. This writeup measures the other half — moving KV caches between nodes (`M2`), streaming MoE experts across PCIe 3.0 x16 (`FreeToken`), and comparing actual **measured wall tokens-per-watt** on Intel Arrow Lake Arc Vulkan 1.4 edge silicon against Turing GPUs.
+Kernel TFLOPS only solve half the serving problem. This writeup measures the other half — moving KV caches between nodes (`M2` + `P1-B` sync-window & `ΔPPL` audit), streaming MoE experts across PCIe 3.0 x16 (`FreeToken`), and comparing **CPU-only vs Intel Arrow Lake Arc Vulkan 1.4** using **RAPL package (`pkg`) and platform (`psys`) power** (gross and net of idle) alongside Turing rated TDP.
 
 ---
 
@@ -10,7 +10,7 @@ Kernel TFLOPS only solve half the serving problem. This writeup measures the oth
 
 - **Binary wire format (`MAGKV01\0`):** 192-byte cacheline-aligned header, 64-byte aligned K/V/metadata slabs, zero-copy `KvSnapshotView`, and streaming SHA-256 end-to-end verification.
 - **Native RC-QP `RDMA_WRITE_WITH_IMM`:** Credit-based flow control with persistent PD/MR reuse via `dlopen("libibverbs.so.1")` (plus optional `MAG_ROCE_LINK_IBVERBS=1` direct linking) and **zero silent fallback** between `rdma` and `tcp`.
-- **Measured synthetic snapshot wire sizes (`qwen4-32b`, `seq_len=4096`):**
+- **Synthetic snapshot wire sizes (`qwen4-32b`, `seq_len=4096`):**
 
   | Encoding | Codec Mode | Wire Payload | Shrink vs FP16 |
   | --- | --- | ---: | ---: |
@@ -18,18 +18,52 @@ Kernel TFLOPS only solve half the serving problem. This writeup measures the oth
   | `k8v4` | `AffineK8V4` | `448.00 MiB` | **`2.29x`** |
   | `k4v4` | `RotatedK4V4` | `268.00 MiB` | **`3.82x`** |
 
-- **Live Dual-Host 25GbE `RoCEv2` Receipt Results (ConnectX-4 Lx P2P, `MTU=4096`, `RLIMIT_MEMLOCK=unlimited`, `5` iterations each):**
-  - Initial RDMA client invocations intentionally failed closed when `MR 16,777,216 B > RLIMIT_MEMLOCK 8,388,608 B`, proving **zero silent TCP fallback**.
-  - After unlocking `ulimit -l unlimited` and validating the `dlopen("libibverbs.so.1")` `IBV_QP_*` ABI mask alignment against `rdma-core` `<infiniband/verbs.h>`, all 3 RDMA encodings transferred end-to-end with **`100%` SHA-256 bit-exact integrity**:
+### 1.1 Synchronized Common-Window Dual-Pair Fabric Ceiling (`p1b_rdma_sync_window.json`)
 
-  | Transport & Codec | Wire Payload | Median Latency | Median / Peak BW | Speedup vs TCP FP16 | SHA-256 Match | Receipt |
-  | --- | ---: | ---: | ---: | ---: | :---: | --- |
-  | `tcp` `fp16` (`DenseFp16`) | `1024.00 MiB` | `14,315.30 ms` | `0.60 / 0.60 Gbps` | `1.00x` | `true` | `m2_roce_kv_tcp_fp16.json` |
-  | `rdma` `fp16` (`DenseFp16`) | `1024.00 MiB` | **`1,389.74 ms`** | **`6.18 / 6.22 Gbps`** | **`10.30x`** | `true` | `m2_roce_kv_fp16.json` |
-  | `rdma` `k8v4` (`AffineK8V4`) | `448.00 MiB` | **`606.15 ms`** | **`6.20 / 6.22 Gbps`** | **`23.62x`** | `true` | `m2_roce_kv_k8v4.json` |
-  | `rdma` `k4v4` (`RotatedK4V4`) | `268.00 MiB` | **`362.87 ms`** | **`6.20 / 6.29 Gbps`** | **`39.45x`** | `true` | `m2_roce_kv_k4v4.json` |
+Superseding the unaligned-window `ws3e_dual_pair_roce_uncontended.json` run (where Round 3 sender aggregate was `24.319 + 22.179 = 46.498 Gbps`; earlier prose mixed Round 2 receiver `24.333` with Round 3 sender `22.179`), both pairs were started against a shared NTP-synced future epoch `t_go` (**start skew `0.00–0.54 ms`**) and sampled every `0.5s` via ConnectX-4 Lx hardware counters (`port_xmit_data * 4` / `port_rcv_data * 4`, calibrated `hw_tx_bytes / payload_bytes = 1.0142`, zero error-counter deltas) over interior common windows `CW ≈ 9.25s`:
 
-  *(Note: `mag-roce-kv-bench` intentionally uses a single RC-QP synchronous-slot staging loop; on the same physical 25GbE ConnectX-4 Lx fabric, uncontended dual-pair multi-slot async `RDMA_WRITE_WITH_IMM` reaches **`24.333 Gbps` on Pair 1 (`97.3%` line rate) + `22.179 Gbps` on Pair 2 = `46.498 Gbps` simultaneous dual-pair aggregate (`93.0%` of 50 Gbps line rate, `CRC32C` verified)** — see `benchmarks/receipts/ws3e_dual_pair_roce_uncontended.json`.)*
+- **Clean dual-pair `ib_write_bw` (`P1: .72 -> .220`, `P2: .228 -> .125`):**
+  - Round 0 peak: `24.856 + 24.849 =` **`49.705 Gbps` RX / `49.704 Gbps` TX (`99.41%` of 50G)**
+  - 3-round median: **`49.667 Gbps` RX / `49.666 Gbps` TX (`99.33%` of 50G)** at `4.4%–5.3%` single-core CPU.
+- **Original orientation (`P2: .125 -> .228`):** `40.327–43.516 Gbps` (`41.062 Gbps` median; Pair 2 dropped to `15.5–18.7 Gbps` during concurrent host compile load — note: exact causation is not isolated because `bd_roce_kv_xfer` vs `ib_write_bw` differed in the same direction).
+- **CRC32C-verified `bd_roce_kv_xfer` (36/36 = 144 GiB bit-exact):** clean orientation CW HW median **`17.93 Gbps`** (`15.58 Gbps` app duty-cycled goodput; Pair 1 `24.46 Gbps`, Pair 2 `9.18–10.48 Gbps`).
+
+### 1.2 Apples-to-Apples Server-Wire RDMA vs TCP (`p1b_tcp_vs_rdma_equiv.json`)
+
+**Important measurement-artifact correction:** In `mag-roce-kv-bench`, `TcpFallbackTransport::send_snapshot` stops its client timer *after* the server finishes **two** single-threaded pure-Rust SHA-256 passes on a Broadwell host lacking SHA-NI (`no_sha_ni`: `152.5 / 154.7 / 158.8 MiB/s`, consuming **`85.0%–89.1%`** of elapsed TCP wall time), whereas `RdmaRoceV2Transport` stops *before* server double-SHA-256. Leading with the apples-to-apples **server wire receive** comparison removes that asymmetry:
+
+| Encoding | Payload (MiB) | TCP Client (ms / Gbps) | **TCP Server Wire Recv (ms / Gbps)** | RDMA `slots=8` Client (ms / Gbps) | Client Ratio (artifact) | **Server Wire Ratio (RDMA/TCP)** | TCP Double-SHA Share (`MiB/s`) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `fp16` (`iters=3`) | `1024.0` | `15,800.6 / 0.544` | **`2,370.8 / 3.623`** | `1,577.3 / 5.446` | `10.02x` | **`1.50x`** | `85.0%` (`152.5 MiB/s`) |
+| `k8v4` (`iters=5`) | `448.0` | `6,508.6 / 0.577` | **`716.9 / 5.242`** | `598.4 / 6.280` | `10.88x` | **`1.20x`** | `89.0%` (`154.7 MiB/s`) |
+| `k4v4` (`iters=5`) | `268.0` | `3,788.5 / 0.593` | **`414.2 / 5.428`** | `383.7 / 5.859` | `9.87x` | **`1.08x`** | `89.1%` (`158.8 MiB/s`) |
+
+- Cross-encoding `tcp fp16` vs `rdma k4v4` server-wire ratio = **`6.17x`** (vs `41.18x` client-reported in P1-B; `39.45x` in earlier `m2_roce_kv_*.json` run).
+- Raw 25GbE `iperf3` TCP (`MTU 9000`, `0` retransmits) = **`15.97 Gbps` (1-stream) / `24.36 Gbps` (4-stream)** vs **`24.85 Gbps` RoCEv2 `ib_write_bw`**.
+- Historical `m2_roce_kv_*.json` client medians (`fp16: 1,389.74 ms`, `k8v4: 606.15 ms`, `k4v4: 362.87 ms` vs `tcp fp16: 14,315.30 ms`) remain archived in `benchmarks/receipts/` solely for audit continuity and SHA-256 verification proof (`RLIMIT_MEMLOCK` fail-closed confirmed zero silent TCP fallback).
+
+### 1.3 Real `Qwen/Qwen3-1.7B` KV-Codec Quality (`ΔPPL`) & Layer 0–1 Rescue
+
+Measured on RTX 2080 Ti (`p1b_kv_codec_ppl_2080ti.json`, `p1b_bonus_2080ti.json`; primary unseen split `S_ctx=2048, S_eval=512`, **`n=511` evaluated tokens** — expect `±0.5–0.8 pt` sampling noise floor on small ΔPPL differences):
+
+| Codec | Qwen3-32B 4K Size | PPL | `ΔPPL` (%) | KL Mean (nats) | Top-1 Agree | 128-Tok Greedy Match |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `fp16` (baseline) | `1024 MiB` | `9.3411` | `+0.00%` | `0.00000` | `100.00%` | `128/128` |
+| **`k8v4` (`AffineK8V4`)** | **`448 MiB`** | **`9.3348`** | **`-0.07%`** (near-lossless) | **`0.00065`** | **`97.65%`** | **`128/128`** |
+| `k4v4_L01_fp16` (`~+7%` bytes) | `~287 MiB` | — | **`+1.35%`** (**`11x` improvement**) | **`0.02480`** | **`93.35%`** | — |
+| `k4v4_v_g32` (ablation) | `292 MiB` | `10.5093` | `+12.51%` | `0.19448` | `83.56%` | `35/128` |
+| `k4_rot_only` (ablation) | — | `10.5021` | `+12.43%` (`83%` of `k4v4`) | `0.18955` | `84.15%` | `37/128` |
+| `k4v4` (`RotatedK4V4` surrogate) | `268 MiB` | `10.7398` | **`+14.97%`** | `0.21804` | `83.76%` | `43/128` |
+
+- Note on precision/attribution: `k4_rot_only` accounts for **`83%`** of `k4v4`'s ΔPPL (NOT `100%`), and `k4v4` uses a quadrature-converged Gaussian Lloyd-Max centroid surrogate (since upstream `RotatedLloydMax` lacks a checked-in centroid table). On the contaminated secondary split (`ctx3584_eval512`), `k4_rot_only` (`+17.44%`) exceeded `k4v4` (`+16.43%`).
+- Keeping just **Layers 0–1 Keys in FP16** (`k4v4_L01_fp16`, ~`+7%` bytes) cuts ΔPPL **`11x`** (`+14.97% -> +1.35%`) because Layer 0 raw keys exhibit heavy kurtosis (`191.02` vs `37.76` Layer 14).
+- **Production default recommendation:** **`k8v4` (`AffineK8V4`, `448 MiB`, `2.29x` shrink, near-lossless `-0.07%` ΔPPL, `128/128` greedy match)**.
+
+### 1.4 KV-Transfer vs Prefill Recomputation Crossover (`p1b_kv_transfer_vs_recompute.json`)
+
+- **Linear extrapolation caveat:** Measured `Qwen3-1.7B` prefill starts at **`S=512`**. Reported same-scale RoCEv2 `24.86 Gbps` wire crossovers below `S=512` (`S* = 14 / 9 / 8` tokens on RTX 2080 Ti; `2–3` tokens on T4) are **linear extrapolations below measured `S=512`**, not direct measurements.
+- **Measured `S=32768` RTX 2080 Ti:** `k8v4` wire `529.7 ms` vs `4,947.2 ms` FA-Turing prefill (**`9.34x`**). Note T4 `S=8192` hit `85°C` thermal throttle (`5,796.4 ms`); unthrottled fit gives `~19.8x`, not `43.6x`.
+- **Non-monotonic cross-scale `S* = 4,725`:** Comparing `1.7B` prefill against `32B` `fp16` KV footprint is **not** a single monotonic crossover (transfer wins at `S=512`, loses across `S=1024–4096`, wins again at `S >= 8192`).
 
 ---
 
@@ -47,36 +81,55 @@ Measured directly on **GeForce RTX 2080 Ti Workstation** (`benchmarks/receipts/f
 | `16` | `128` | `1.00` | `128` | `768.0 MiB` | `60.962 ms` | **`13.2 GB/s`** | `2438.47 ms` |
 | `32` | `256` | `1.00` | `256` | `1536.0 MiB` | `122.019 ms` | **`13.2 GB/s`** | `4880.77 ms` |
 
-**Two practical systems lessons:**
-1. PCIe 3.0 x16 caps cold-expert streaming at a rock-steady **`13.2 GB/s`** — meaning even a 25% miss rate at `bs=1` adds `38.6 ms/tok` (~`25.9 tok/s` ceiling from H2D copy alone, before compute). Expert-cache hit rate dominates decode latency far more than kernel FLOPs.
+1. PCIe 3.0 x16 caps cold-expert streaming at a rock-steady **`13.2 GB/s`** — meaning even a 25% miss rate at `bs=1` adds `38.6 ms/tok` (~`25.9 tok/s` ceiling from H2D copy alone, before compute).
 2. Attempting `cache_slots = 4096` (`24.0 GiB`) fails with `torch.OutOfMemoryError` on the 11 GiB RTX 2080 Ti (`8.00 GiB` allocation request, `0` bytes free).
 
 ---
 
-## 3. Edge Power Economics: Arrow Lake Intel Arc Vulkan 1.4 (`15.99 W` Measured Wall, `99.9%` 3-Node Linear Scaling)
+## 3. Edge Economics: Arrow Lake CPU-Only vs Intel Arc Vulkan 1.4 (`p1b_arl_*.json`)
 
-Measured directly across **`benchmarks/receipts/m3_arc_vulkan_swarm.json`** (`magnitude-inference 0.3.43`) and **`benchmarks/receipts/m3_arc_vulkan_swarm_clean.json`** (`ollama-vulkan` / `libggml-vulkan.so` with `OLLAMA_VULKAN=1 OLLAMA_IGPU_ENABLE=1`, `22.6 GiB` UMA) running the identical **`Gemma-4-26B-A4B-Q3_K_L`** (`26B MoE / 4B active`, `13 GiB` GGUF, `160` completion tokens per node) on three Intel Arrow Lake Edge Nodes (`Intel(R) Graphics (ARL)`, Mesa Vulkan 1.4):
+Measured on three Intel Core Ultra 5 235T Arrow Lake nodes (`30.1 GiB` usable RAM, Mesa `26.2.4` / Vulkan `1.4.354`) running **`Gemma-4-26B-A4B-Q3_K_L`** (`13 GiB` GGUF, `160` completion tokens/node) and **`qwen3-coder-30b-a3b:16k`** (`qwen35moe` 34.7B `Q4_K_M`, `20 GiB`). All Arrow Lake power metrics below are **Intel RAPL counters (`pkg` and platform `psys`), NOT external wall-meter readings**.
 
-### 3.1 Clean 3-Node Scaling (`libggml-vulkan.so`) vs. `magnitude-inference 0.3.43` Root-Cause Diagnosis
+### 3.1 3-Node Scaling (`ollama-vulkan`, `3x` Reps) & Legacy `magnitude 0.3.43` Baseline
 
-| Engine & Run | Active Nodes | Idle Power | Avg Load Power | Peak Power | Prefill (`pp`) | Decode (`tg`) | Efficiency (`tok/s/W`) | Outcome |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `magnitude 0.3.43` 1-node | `edge-node-1` | `10.55 W` | `16.15 W` | `22.94 W` | `0.56 tok/s` | `3.28 tok/s` | `0.203 tok/s/W` | Clean (`160` tok), cold prefill `112.6s` |
-| `magnitude 0.3.43` 3-node | `edge-node-1..3` | `32.05 W` | `89.34 W` | `113.94 W` | `0.58–3.12` | `1.05 agg` (`6.86 sum`)* | `0.012 agg`* | Failed (`1/3`): `i915` `Fence expiration time out` -> `VK_ERROR_DEVICE_LOST` |
-| **`ollama-vulkan` 1-node** | `edge-node-1` | `10.66 W` | **`15.99 W`** | `21.13 W` | **`126.92 tok/s`** (`226.6x`) | **`5.51 tok/s`** (`1.68x`) | **`0.3446 tok/s/W`** (`2.90 J/tok`) | **Clean `160/160` tok (`29.58s`)** |
-| **`ollama-vulkan` 3-node swarm** | `edge-node-1..3` | `32.20 W` | **`53.95 W`** | `65.14 W` | **`131.6–141.2 tok/s`** | **`16.51 sum` (`15.96 wall`)** | **`0.3060 tok/s/W`** (`3.27 J/tok`) | **`3/3` CLEAN (`480` tok in `30.08s`, `2.996x` = `99.9%` scaling eff!)** |
+| Engine & Run | Active Nodes | Idle `pkg` / `psys` | Avg Load `pkg` / `psys` | Prefill (`pp`) | Decode (`tg`) | `pkg` Eff (`tok/s/W`) | Outcome |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `magnitude 0.3.43` 1-node | `edge-node-1` | `10.55 W` / n/a | `16.15 W` *(pk `22.94`)* / n/a | `0.56 tok/s` *(cold)* | `3.28 tok/s` | `0.203` | Clean (`160` tok, `112.6s` cold pp) |
+| `magnitude 0.3.43` 3-node | `edge-node-1..3` | `32.05 W` / n/a | `89.34 W` *(pk `113.94`)* / n/a | `0.58–3.12` | `1.05 agg` (`6.86 sum`)* | `0.012 agg`* | Failed (`1/3`): `i915` timeouts -> `VK_ERROR_DEVICE_LOST` |
+| `ollama-vulkan` 1-node (`m3_clean`) | `edge-node-1` | `10.66 W` / n/a | `15.99 W` *(Rep 1 RAPL ramp)* | `126.92 tok/s` *(warm)* | `5.51 tok/s` | `0.3446` | Clean `160/160` tok (`29.58s`) |
+| **`ollama-vulkan` 1-node (`3x` reps)** | `edge-node-1` | `10.62 / 31.90 W` | **`19.76 / 47.30 W`** *(steady med)* | `141.76 tok/s` *(warm)* | **`5.50 tok/s`** | `0.278` *(steady)* | **`3/3` clean** (`15.97–20.18 W pkg`) |
+| **`ollama-vulkan` 3-node (`3x` reps)** | `edge-node-1..3` | `32.15 / 97.18 W` | **`52.81 / 132.10 W`** *(med)* | `131.6–142.3 tok/s` | **`16.51 sum` (`16.09 sync-wall` med)** | **`0.3059`** | **`3/3` CLEAN (`480` tok in `29.84s`; `2.996x` sum / `2.926x` = `97.5%` wall eff)** |
 
-**Root Cause of `magnitude-inference 0.3.43` 3-Node Failure (Kernel-Verified):**
-`magnitude-inference 0.3.43` requested `19.86 GB` for `Gemma-4-26B-A4B-Q3_K_L` against an `18.50 GB` UMA budget (`whole_bank_short = 1.37 GB`), causing `i915` shmem GPU memory purging and triggering kernel `Fence expiration time out i915-0000:00:02.0` -> `vkGetQueryPoolResults: timestamp queries remained VK_NOT_READY` (`VK_ERROR_DEVICE_LOST`) on `edge-node-2` and `edge-node-3`. By contrast, `libggml-vulkan.so` (`OLLAMA_VULKAN=1 OLLAMA_IGPU_ENABLE=1`, `OLLAMA_FLASH_ATTENTION=1`, `q8_0` KV) fits cleanly inside the `22.6 GiB` (`18.8–20.3 GiB` available) Arrow Lake Vulkan UMA heap, delivering **`226.6x` faster prefill**, **`1.68x` faster decode**, **`1.70x` higher single-node `tok/s/W` (`0.3446`)**, and **`99.9%` 3-node linear scaling efficiency (`16.51 tok/s @ 53.95 W = 0.3060 tok/s/W`)** with bit-identical coherent output across all 3 nodes.
+*\*Footnote for `magnitude 0.3.43` 3-node failure row:* `6.86 sum = 2.422 + 4.442` (summing `edge-node-1`'s completed stream with `edge-node-2`'s aborted 25-token corrupted stop), and `1.05 agg = 185 total tokens / 176.553 s` (`0.012 agg = 1.05 / 89.34 W`).
 
-### 3.2 Comparing Edge Measured Wall Power vs. Turing Rated TDP
-We do **not** report fabricated `tok/s/W` numbers where full-system wall-power receipts are absent. Instead, `charts/tok_per_watt_crown.png` keeps the two bases cleanly separated:
-- **End-to-end MoE LLM decode (measured wall power):** Arrow Lake Edge Node 1 (`ollama-vulkan`) = `5.51 tok/s @ 15.99 W =` **`0.3446 tok/s/W`** (`2.90 J/tok`, `5.33 W` incremental above `10.66 W` idle); 3-node concurrent swarm = `16.51 tok/s @ 53.95 W =` **`0.3060 tok/s/W`** (`3.27 J/tok`).
-- **End-to-end dense LLM prefill (`Qwen/Qwen3-1.7B`, measured GPU telemetry in `e2e_turing_llm_{2080ti,t4}.json`):** `FlashAttention-Turing` accelerates whole-model `S=4096` prefill by **`3.60x`** on RTX 2080 Ti (`12,135 pp tok/s`, `-2.40 GiB` VRAM) and **`3.40x`** on Tesla T4 (`3,475 pp tok/s`, `-2.40 GiB` VRAM), with exact greedy decode token match (`first_16_ids_exact_match = true`).
-- **Attention kernel compute efficiency (measured kernel TFLOPS ÷ rated TDP):**
-  - **Tesla T4 (`70 W` TDP):** `fa_turing_fork` `D=64 S=4096 non-causal` = `18.45 TFLOPS` (**`0.264 TFLOPS/W`**); `D=128 S=4096 non-causal` = `18.32 TFLOPS` (**`0.262 TFLOPS/W`**); `qsa_sm75_tc` `tq1024_sel16_dense_causal` = `20.16 TFLOPS` (**`0.288 TFLOPS/W`**).
-  - **GeForce RTX 2080 Ti (`250 W` TDP):** `fa_turing_fork` `D=128 S=4096 non-causal` = `54.36 TFLOPS` (**`0.217 TFLOPS/W`**); `qsa_sm75_tc` `tq1024_sel32_gqa8_noncausal` = `48.78 TFLOPS` (**`0.195 TFLOPS/W`**).
+- **Output consistency note:** `m3_arc_vulkan_swarm_clean.json` produced **coherent outputs across all 3 nodes (`714–725` chars)** — NOT bit-identical strings (`edge-node-2` returned `725` chars vs `714` on nodes 1 & 3).
+- **Version & RAPL-ramp caveats:** `edge-node-2` ran Ollama `0.40.12` while nodes 1 & 3 ran `0.40.18` (`5.43–5.51 tok/s`, `<1.5%` spread). Rep 1 single-node `15.97–15.99 W pkg` caught a RAPL ramp from idle; steady-state Reps 2–3 read `19.76–20.18 W pkg / 47.30–47.94 W psys`.
 
-The takeaway is crisp: RTX 2080 Ti wins absolute latency and throughput (`2.4x–3.5x` faster per kernel than T4), **Tesla T4 beats RTX 2080 Ti in kernel `TFLOPS/W` (`0.262–0.288` vs `0.195–0.217`)**, and **Arrow Lake Arc Vulkan 1.4 owns ultra-low-power 24x7 MoE serving (`15.99 W` per node / `53.95 W` for a 3-node `16.51 tok/s` swarm — less than a single T4's `70 W` TDP!)**.
+### 3.2 CPU-Only vs Vulkan 1.4 on `edge-node-1` — Gross vs Net-of-Idle Energy Reversal!
 
-Chart: `charts/tok_per_watt_crown.png` and `charts/rocev2_kv_transfer_latency.png`.
+Idle baseline on `edge-node-1`: **`10.62 W pkg / 31.90 W psys`** (cold pre-load RAPL readings).
+
+| Backend / Model | `tg_tok_s` (burst / sust.) | Cold `pp` | Steady `pkg` / `psys` | **Gross J/tok** (`pkg` / `psys`) | **Net-of-Idle J/tok** (`pkg` / `psys`) |
+| --- | --- | ---: | --- | --- | --- |
+| **CPU-only** — `Gemma-4-26B` | **`14.27` / `13.51`** | **`43.86`** | `40.39–43.78 / 75.48–82.45 W` | **`2.83–3.24` / `5.29–6.10`** | `2.09–2.45` / `3.05–3.74` |
+| **Vulkan 1.4** — `Gemma-4-26B` | `5.49` / `5.41` | `31.59` | **`21.02–22.12 / 51.16 W`** | `3.83–4.09` / `9.32–9.46` | **`1.89–2.13` / `3.51–3.56`** |
+| **Vulkan 1.4** — `qwen35moe` 34.7B (20 GiB) | `4.78–5.29` | — | `21.47–21.67 / 50.98–51.18 W` | `4.06–4.53` / `9.64–10.71` | — |
+| **CPU-only** — `qwen35moe` 34.7B (20 GiB) | **OOM kill (`n=1`)** | — | — | — | — |
+
+**Key energy finding:** Gross J/tok favors CPU-only (`1.26x pkg / 1.55x psys`) because higher speed amortizes the idle floor over fewer seconds. **Net of the `10.62 W pkg / 31.90 W psys` idle baseline, Vulkan 1.4 uses LESS incremental energy per sustained token than CPU-only (`2.13 vs 2.45 J/tok pkg`, `3.56 vs 3.74 J/tok psys`)** while leaving 14 CPU cores free!
+- **`n=1` caveats:** CPU-only OOM (`5,160.48 + 15,015.23 = 20,175.71 MiB` = **`5.04 + 14.66 = 19.70 GiB` binary**, `20.32 GB` anon-rss) occurred at `n=1` with 100% swap + resident runners; continuous batching (`conc=4` = `8.97 tok/s` vs `conc=1` `5.42`, `conc=2` `5.31`) is `n=1` with no CPU `conc=4` arm.
+
+### 3.3 Controlled `magnitude 0.3.43` UMA Repro (`edge-node-3`, `p1b_mag_uma_experiments.json`)
+
+The earlier hypothesis blaming `whole_bank_short = 1.37 GB` is **disproved** by controlled A/B/C testing (`n=1`/arm, collinear `form` & alloc size caveat):
+- **`host.maxBytes = 16 GiB`** (`form=Some(Resident)`): `1` new `i915` fence timeout -> HTTP 500 `device_lost` (`VK_NOT_READY`).
+- **`host.maxBytes = 14 GiB`** (`form=None`, larger shortfall, `13.56 GB` alloc): **`0` `i915` timeouts**, HTTP 200 coherent (`3.64 tok/s`).
+- **`devices["vulkan:..."].maxBytes = 14 GiB`**: **silently stripped to `{}`** (`14.93 GB` alloc) -> `4` `i915` timeouts + HTTP 200 silent `<pad>` Unicode corruption.
+
+*(Note: `14 GiB` binary = `15.03 GB` decimal, so the failing `14.93 "GB"` report sits near the clamp boundary depending on binary vs decimal formatting.)*
+
+### 3.4 Comparing Arrow Lake RAPL Power vs Turing Rated TDP
+- **Pretrained LLM prefill (`Qwen3-1.7B`, `p0a_2080ti_3way.json` / `p0a_t4_3way.json`):** `FlashAttention-Turing` (`C_patched`) saves **`-2.34 GiB` (`-2,400.1 MiB`)** at `S=4096` on both GPUs (`3.61x` 2080 Ti vs `A_sdpa`, `+0.77%` vs upstream `ssiu`; thermal-pure T4: `3.67x` vs `A_sdpa`, `+1.29%` vs upstream `ssiu`; T4 `S=8192`: `6.43x` thermal-pure replacing throttled `10.89x`).
+- **Kernel `TFLOPS / Rated TDP-Watt` (kept separate from RAPL):** Tesla T4 (`70 W` TDP) achieves `0.262–0.288 TFLOPS/W` vs RTX 2080 Ti (`250 W` TDP) `0.195–0.217 TFLOPS/W`.
+
+Charts: `charts/rocev2_kv_vs_recompute_crossover.png`, `charts/rocev2_kv_transfer_latency.png`, and `charts/tok_per_watt_crown.png`.

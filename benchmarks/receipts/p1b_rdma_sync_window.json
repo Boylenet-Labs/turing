@@ -1,0 +1,4942 @@
+{
+  "schema": "bd.p1b.rdma_sync_common_window.v2",
+  "started_utc": "2026-12-20T14:36:55Z",
+  "host_loadavg_pre": {
+    "192.0.2.72": "0.32 0.27 0.20",
+    "192.0.2.220": "0.05 0.07 0.08",
+    "192.0.2.125": "3.84 5.82 3.63",
+    "192.0.2.228": "1.74 1.44 0.91"
+  },
+  "methodology": {
+    "duration_target_s": 12,
+    "rounds_per_config": 3,
+    "counter_sample_step_s": 0.5,
+    "hw_counter_unit": "port_xmit_data/port_rcv_data in 4-byte words (multiplied by 4)",
+    "common_window_rule": "[max(start_p1, start_p2) + 2.0s, min(end_p1, end_p2) - 2.0s]",
+    "round_mixing": "FORBIDDEN",
+    "safety_gate": "apc_1500 < 85%",
+    "note_125_background_load": "192.0.2.125 observed with active external cicc/python compilation jobs (~268% CPU) causing outbound DMA throttling (~15.5-19.2 Gbps) on .125->.228; reversing Pair 2 to .228->.125 restores 24.50 Gbps!"
+  },
+  "pre_power": {
+    "ts_utc": "2026-12-20T14:36:56Z",
+    "epoch": 1797777416.017,
+    "cluster_total_watts": 2134.8,
+    "apc_1500_pct": 74.0,
+    "cyberpower_1500_pct": 34.0,
+    "node_watts": {
+      "ai-srv01": 31.66,
+      "t4-node-b": 31.22,
+      "ai-infer01": 32.18,
+      "ai-ollama01": 14.26
+    }
+  },
+  "ib_write_bw_sustained": {
+    "orig_72_220__125_228": {
+      "summary": {
+        "valid_rounds": 3,
+        "total_rounds": 3,
+        "cw_agg_tx_hw_gbps_median": 41.0618,
+        "cw_agg_tx_hw_gbps_min": 40.3274,
+        "cw_agg_tx_hw_gbps_max": 43.5153,
+        "cw_agg_rx_hw_gbps_median": 41.0617,
+        "cw_agg_rx_hw_gbps_min": 40.3265,
+        "cw_agg_rx_hw_gbps_max": 43.516,
+        "cw_pair1_tx_hw_gbps_median": 24.8562,
+        "cw_pair2_tx_hw_gbps_median": 16.2055,
+        "nominal_line_rate_gbps": 50.0,
+        "line_efficiency_pct_median": 82.12
+      },
+      "rounds": [
+        {
+          "round": 0,
+          "ok": true,
+          "start_skew_ms": 0.01,
+          "power_pre": {
+            "ts_utc": "2026-12-20T14:36:56Z",
+            "epoch": 1797777416.02,
+            "cluster_total_watts": 2134.8,
+            "apc_1500_pct": 74.0,
+            "cyberpower_1500_pct": 34.0,
+            "node_watts": {
+              "ai-srv01": 31.66,
+              "t4-node-b": 31.22,
+              "ai-infer01": 32.18,
+              "ai-ollama01": 14.26
+            }
+          },
+          "power_during": [
+            {
+              "ts_utc": "2026-12-20T14:36:57Z",
+              "epoch": 1797777417.026,
+              "cluster_total_watts": 2134.8,
+              "apc_1500_pct": 74.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.66,
+                "t4-node-b": 31.22,
+                "ai-infer01": 32.18,
+                "ai-ollama01": 14.26
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:37:00Z",
+              "epoch": 1797777420.028,
+              "cluster_total_watts": 2123.9,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.76,
+                "t4-node-b": 31.26,
+                "ai-infer01": 32.08,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:37:03Z",
+              "epoch": 1797777423.03,
+              "cluster_total_watts": 2123.9,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.76,
+                "t4-node-b": 31.26,
+                "ai-infer01": 32.08,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:37:06Z",
+              "epoch": 1797777426.034,
+              "cluster_total_watts": 2123.9,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.76,
+                "t4-node-b": 31.26,
+                "ai-infer01": 32.08,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:37:09Z",
+              "epoch": 1797777429.036,
+              "cluster_total_watts": 2123.9,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.76,
+                "t4-node-b": 31.26,
+                "ai-infer01": 32.08,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:37:12Z",
+              "epoch": 1797777432.039,
+              "cluster_total_watts": 2134.4,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 35.0,
+              "node_watts": {
+                "ai-srv01": 31.64,
+                "t4-node-b": 31.3,
+                "ai-infer01": 42.6,
+                "ai-ollama01": 14.26
+              }
+            }
+          ],
+          "power_post": {
+            "ts_utc": "2026-12-20T14:37:14Z",
+            "epoch": 1797777434.34,
+            "cluster_total_watts": 2134.4,
+            "apc_1500_pct": 75.0,
+            "cyberpower_1500_pct": 35.0,
+            "node_watts": {
+              "ai-srv01": 31.64,
+              "t4-node-b": 31.3,
+              "ai-infer01": 42.6,
+              "ai-ollama01": 14.26
+            }
+          },
+          "common_window": {
+            "valid": true,
+            "pair1_active_window_s": [
+              1797777421.0001,
+              1797777434.2642
+            ],
+            "pair2_active_window_s": [
+              1797777421.0001,
+              1797777434.3016
+            ],
+            "pad_each_edge_s": 2.0,
+            "common_window_epoch": [
+              1797777423.0001,
+              1797777432.2642
+            ],
+            "common_window_duration_s": 9.2641,
+            "pair1_tx_hw_gbps": 24.8563,
+            "pair1_rx_hw_gbps": 24.8563,
+            "pair2_tx_hw_gbps": 16.2055,
+            "pair2_rx_hw_gbps": 16.2054,
+            "aggregate_tx_hw_gbps": 41.0618,
+            "aggregate_rx_hw_gbps": 41.0617
+          },
+          "pair1": {
+            "name": "pair1_72_to_220",
+            "client_rc": 0,
+            "server_rc": 0,
+            "ib_write_bw_avg_gbps": 24.51,
+            "ib_write_bw_cpu_pct": 4.49,
+            "hw_tx_deltas": {
+              "port_xmit_data": 9355081680,
+              "port_rcv_data": 4908726,
+              "port_xmit_packets": 9008128,
+              "port_rcv_packets": 316692,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "np_cnp_sent": 0,
+              "rp_cnp_handled": 0,
+              "np_ecn_marked_roce_packets": 0,
+              "out_of_buffer": 0
+            },
+            "hw_rx_deltas": {
+              "port_xmit_data": 4908726,
+              "port_rcv_data": 9355081680,
+              "port_xmit_packets": 316692,
+              "port_rcv_packets": 9008128,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            }
+          },
+          "pair2": {
+            "name": "pair2_125_to_228",
+            "client_rc": 0,
+            "server_rc": 0,
+            "ib_write_bw_avg_gbps": 15.2,
+            "ib_write_bw_cpu_pct": 20.01,
+            "hw_tx_deltas": {
+              "port_xmit_data": 6173535060,
+              "port_rcv_data": 3045424,
+              "port_xmit_packets": 5944576,
+              "port_rcv_packets": 196479,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            },
+            "hw_rx_deltas": {
+              "port_xmit_data": 3045425,
+              "port_rcv_data": 6173535060,
+              "port_xmit_packets": 196479,
+              "port_rcv_packets": 5944576,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            }
+          },
+          "per_second_common_grid": [
+            {
+              "sec": 0,
+              "p1_tx_gbps": 0.0,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 0.0,
+              "p1_rx_gbps": 0.0,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 0.0
+            },
+            {
+              "sec": 1,
+              "p1_tx_gbps": 23.8255,
+              "p2_tx_gbps": 17.3542,
+              "agg_tx_gbps": 41.1797,
+              "p1_rx_gbps": 23.8337,
+              "p2_rx_gbps": 17.3556,
+              "agg_rx_gbps": 41.1893
+            },
+            {
+              "sec": 2,
+              "p1_tx_gbps": 24.8575,
+              "p2_tx_gbps": 16.9214,
+              "agg_tx_gbps": 41.7789,
+              "p1_rx_gbps": 24.8688,
+              "p2_rx_gbps": 16.9232,
+              "agg_rx_gbps": 41.792
+            },
+            {
+              "sec": 3,
+              "p1_tx_gbps": 24.8558,
+              "p2_tx_gbps": 16.4242,
+              "agg_tx_gbps": 41.28,
+              "p1_rx_gbps": 24.8465,
+              "p2_rx_gbps": 16.4224,
+              "agg_rx_gbps": 41.2689
+            },
+            {
+              "sec": 4,
+              "p1_tx_gbps": 24.8563,
+              "p2_tx_gbps": 14.7984,
+              "agg_tx_gbps": 39.6547,
+              "p1_rx_gbps": 24.8553,
+              "p2_rx_gbps": 14.8012,
+              "agg_rx_gbps": 39.6565
+            },
+            {
+              "sec": 5,
+              "p1_tx_gbps": 24.8557,
+              "p2_tx_gbps": 15.4778,
+              "agg_tx_gbps": 40.3335,
+              "p1_rx_gbps": 24.8595,
+              "p2_rx_gbps": 15.4596,
+              "agg_rx_gbps": 40.3191
+            },
+            {
+              "sec": 6,
+              "p1_tx_gbps": 24.8561,
+              "p2_tx_gbps": 15.6308,
+              "agg_tx_gbps": 40.4869,
+              "p1_rx_gbps": 24.8529,
+              "p2_rx_gbps": 15.645,
+              "agg_rx_gbps": 40.4979
+            },
+            {
+              "sec": 7,
+              "p1_tx_gbps": 24.8562,
+              "p2_tx_gbps": 15.1056,
+              "agg_tx_gbps": 39.9618,
+              "p1_rx_gbps": 24.8562,
+              "p2_rx_gbps": 15.1045,
+              "agg_rx_gbps": 39.9607
+            },
+            {
+              "sec": 8,
+              "p1_tx_gbps": 24.8564,
+              "p2_tx_gbps": 16.415,
+              "agg_tx_gbps": 41.2714,
+              "p1_rx_gbps": 24.8536,
+              "p2_rx_gbps": 16.4152,
+              "agg_rx_gbps": 41.2688
+            },
+            {
+              "sec": 9,
+              "p1_tx_gbps": 24.8557,
+              "p2_tx_gbps": 15.233,
+              "agg_tx_gbps": 40.0887,
+              "p1_rx_gbps": 24.8572,
+              "p2_rx_gbps": 15.2322,
+              "agg_rx_gbps": 40.0894
+            },
+            {
+              "sec": 10,
+              "p1_tx_gbps": 24.8571,
+              "p2_tx_gbps": 18.8773,
+              "agg_tx_gbps": 43.7344,
+              "p1_rx_gbps": 24.8561,
+              "p2_rx_gbps": 18.8837,
+              "agg_rx_gbps": 43.7398
+            },
+            {
+              "sec": 11,
+              "p1_tx_gbps": 24.8553,
+              "p2_tx_gbps": 17.9341,
+              "agg_tx_gbps": 42.7894,
+              "p1_rx_gbps": 24.8573,
+              "p2_rx_gbps": 17.9169,
+              "agg_rx_gbps": 42.7742
+            },
+            {
+              "sec": 12,
+              "p1_tx_gbps": 24.856,
+              "p2_tx_gbps": 15.0317,
+              "agg_tx_gbps": 39.8877,
+              "p1_rx_gbps": 24.8561,
+              "p2_rx_gbps": 15.0454,
+              "agg_rx_gbps": 39.9015
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "ok": true,
+          "start_skew_ms": 0.18,
+          "power_pre": {
+            "ts_utc": "2026-12-20T14:37:15Z",
+            "epoch": 1797777435.53,
+            "cluster_total_watts": 2134.4,
+            "apc_1500_pct": 75.0,
+            "cyberpower_1500_pct": 35.0,
+            "node_watts": {
+              "ai-srv01": 31.64,
+              "t4-node-b": 31.3,
+              "ai-infer01": 42.6,
+              "ai-ollama01": 14.26
+            }
+          },
+          "power_during": [
+            {
+              "ts_utc": "2026-12-20T14:37:16Z",
+              "epoch": 1797777436.54,
+              "cluster_total_watts": 2134.4,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 35.0,
+              "node_watts": {
+                "ai-srv01": 31.64,
+                "t4-node-b": 31.3,
+                "ai-infer01": 42.6,
+                "ai-ollama01": 14.26
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:37:19Z",
+              "epoch": 1797777439.542,
+              "cluster_total_watts": 2134.4,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 35.0,
+              "node_watts": {
+                "ai-srv01": 31.64,
+                "t4-node-b": 31.3,
+                "ai-infer01": 42.6,
+                "ai-ollama01": 14.26
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:37:22Z",
+              "epoch": 1797777442.546,
+              "cluster_total_watts": 2134.4,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 35.0,
+              "node_watts": {
+                "ai-srv01": 31.64,
+                "t4-node-b": 31.3,
+                "ai-infer01": 42.6,
+                "ai-ollama01": 14.26
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:37:25Z",
+              "epoch": 1797777445.549,
+              "cluster_total_watts": 2165.4,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 35.0,
+              "node_watts": {
+                "ai-srv01": 31.76,
+                "t4-node-b": 31.34,
+                "ai-infer01": 52.9,
+                "ai-ollama01": 14.27
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:37:28Z",
+              "epoch": 1797777448.551,
+              "cluster_total_watts": 2165.4,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 35.0,
+              "node_watts": {
+                "ai-srv01": 31.76,
+                "t4-node-b": 31.34,
+                "ai-infer01": 52.9,
+                "ai-ollama01": 14.27
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:37:31Z",
+              "epoch": 1797777451.555,
+              "cluster_total_watts": 2165.4,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 35.0,
+              "node_watts": {
+                "ai-srv01": 31.76,
+                "t4-node-b": 31.34,
+                "ai-infer01": 52.9,
+                "ai-ollama01": 14.27
+              }
+            }
+          ],
+          "power_post": {
+            "ts_utc": "2026-12-20T14:37:33Z",
+            "epoch": 1797777453.347,
+            "cluster_total_watts": 2165.4,
+            "apc_1500_pct": 75.0,
+            "cyberpower_1500_pct": 35.0,
+            "node_watts": {
+              "ai-srv01": 31.76,
+              "t4-node-b": 31.34,
+              "ai-infer01": 52.9,
+              "ai-ollama01": 14.27
+            }
+          },
+          "common_window": {
+            "valid": true,
+            "pair1_active_window_s": [
+              1797777440.0001,
+              1797777453.2511
+            ],
+            "pair2_active_window_s": [
+              1797777440.0003,
+              1797777453.3192
+            ],
+            "pad_each_edge_s": 2.0,
+            "common_window_epoch": [
+              1797777442.0003,
+              1797777451.2511
+            ],
+            "common_window_duration_s": 9.2509,
+            "pair1_tx_hw_gbps": 24.8561,
+            "pair1_rx_hw_gbps": 24.8558,
+            "pair2_tx_hw_gbps": 15.4713,
+            "pair2_rx_hw_gbps": 15.4707,
+            "aggregate_tx_hw_gbps": 40.3274,
+            "aggregate_rx_hw_gbps": 40.3265
+          },
+          "pair1": {
+            "name": "pair1_72_to_220",
+            "client_rc": 0,
+            "server_rc": 0,
+            "ib_write_bw_avg_gbps": 24.51,
+            "ib_write_bw_cpu_pct": 4.37,
+            "hw_tx_deltas": {
+              "port_xmit_data": 9355081680,
+              "port_rcv_data": 4908726,
+              "port_xmit_packets": 9008128,
+              "port_rcv_packets": 316692,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "np_cnp_sent": 0,
+              "rp_cnp_handled": 0,
+              "np_ecn_marked_roce_packets": 0,
+              "out_of_buffer": 0
+            },
+            "hw_rx_deltas": {
+              "port_xmit_data": 4908726,
+              "port_rcv_data": 9355081680,
+              "port_xmit_packets": 316692,
+              "port_rcv_packets": 9008128,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            }
+          },
+          "pair2": {
+            "name": "pair2_125_to_228",
+            "client_rc": 0,
+            "server_rc": 0,
+            "ib_write_bw_avg_gbps": 14.97,
+            "ib_write_bw_cpu_pct": 14.99,
+            "hw_tx_deltas": {
+              "port_xmit_data": 5923094940,
+              "port_rcv_data": 2921642,
+              "port_xmit_packets": 5703424,
+              "port_rcv_packets": 188493,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            },
+            "hw_rx_deltas": {
+              "port_xmit_data": 2921641,
+              "port_rcv_data": 5923094940,
+              "port_xmit_packets": 188493,
+              "port_rcv_packets": 5703424,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            }
+          },
+          "per_second_common_grid": [
+            {
+              "sec": 0,
+              "p1_tx_gbps": 0.0,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 0.0,
+              "p1_rx_gbps": 0.0,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 0.0
+            },
+            {
+              "sec": 1,
+              "p1_tx_gbps": 24.1477,
+              "p2_tx_gbps": 12.5032,
+              "agg_tx_gbps": 36.6509,
+              "p1_rx_gbps": 24.1601,
+              "p2_rx_gbps": 12.5078,
+              "agg_rx_gbps": 36.6679
+            },
+            {
+              "sec": 2,
+              "p1_tx_gbps": 24.8561,
+              "p2_tx_gbps": 15.8318,
+              "agg_tx_gbps": 40.6879,
+              "p1_rx_gbps": 24.8535,
+              "p2_rx_gbps": 15.8318,
+              "agg_rx_gbps": 40.6853
+            },
+            {
+              "sec": 3,
+              "p1_tx_gbps": 24.8554,
+              "p2_tx_gbps": 14.9191,
+              "agg_tx_gbps": 39.7745,
+              "p1_rx_gbps": 24.861,
+              "p2_rx_gbps": 14.9042,
+              "agg_rx_gbps": 39.7652
+            },
+            {
+              "sec": 4,
+              "p1_tx_gbps": 24.8564,
+              "p2_tx_gbps": 12.3303,
+              "agg_tx_gbps": 37.1867,
+              "p1_rx_gbps": 24.8524,
+              "p2_rx_gbps": 12.3401,
+              "agg_rx_gbps": 37.1925
+            },
+            {
+              "sec": 5,
+              "p1_tx_gbps": 24.8565,
+              "p2_tx_gbps": 14.6348,
+              "agg_tx_gbps": 39.4913,
+              "p1_rx_gbps": 24.8624,
+              "p2_rx_gbps": 14.638,
+              "agg_rx_gbps": 39.5004
+            },
+            {
+              "sec": 6,
+              "p1_tx_gbps": 24.8561,
+              "p2_tx_gbps": 17.1163,
+              "agg_tx_gbps": 41.9724,
+              "p1_rx_gbps": 24.853,
+              "p2_rx_gbps": 17.1166,
+              "agg_rx_gbps": 41.9696
+            },
+            {
+              "sec": 7,
+              "p1_tx_gbps": 24.8564,
+              "p2_tx_gbps": 15.9515,
+              "agg_tx_gbps": 40.8079,
+              "p1_rx_gbps": 24.8503,
+              "p2_rx_gbps": 15.9481,
+              "agg_rx_gbps": 40.7984
+            },
+            {
+              "sec": 8,
+              "p1_tx_gbps": 24.8569,
+              "p2_tx_gbps": 14.3894,
+              "agg_tx_gbps": 39.2463,
+              "p1_rx_gbps": 24.8587,
+              "p2_rx_gbps": 14.3947,
+              "agg_rx_gbps": 39.2534
+            },
+            {
+              "sec": 9,
+              "p1_tx_gbps": 24.8557,
+              "p2_tx_gbps": 16.1473,
+              "agg_tx_gbps": 41.003,
+              "p1_rx_gbps": 24.8535,
+              "p2_rx_gbps": 16.1434,
+              "agg_rx_gbps": 40.9969
+            },
+            {
+              "sec": 10,
+              "p1_tx_gbps": 24.8555,
+              "p2_tx_gbps": 17.0669,
+              "agg_tx_gbps": 41.9224,
+              "p1_rx_gbps": 24.8563,
+              "p2_rx_gbps": 17.065,
+              "agg_rx_gbps": 41.9213
+            },
+            {
+              "sec": 11,
+              "p1_tx_gbps": 24.8564,
+              "p2_tx_gbps": 18.2699,
+              "agg_tx_gbps": 43.1263,
+              "p1_rx_gbps": 24.8575,
+              "p2_rx_gbps": 18.2694,
+              "agg_rx_gbps": 43.1269
+            },
+            {
+              "sec": 12,
+              "p1_tx_gbps": 24.8571,
+              "p2_tx_gbps": 17.726,
+              "agg_tx_gbps": 42.5831,
+              "p1_rx_gbps": 24.8586,
+              "p2_rx_gbps": 17.727,
+              "agg_rx_gbps": 42.5856
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "ok": true,
+          "start_skew_ms": 0.54,
+          "power_pre": {
+            "ts_utc": "2026-12-20T14:37:34Z",
+            "epoch": 1797777454.524,
+            "cluster_total_watts": 2143.3,
+            "apc_1500_pct": 75.0,
+            "cyberpower_1500_pct": 34.0,
+            "node_watts": {
+              "ai-srv01": 31.74,
+              "t4-node-b": 31.28,
+              "ai-infer01": 32.84,
+              "ai-ollama01": 14.26
+            }
+          },
+          "power_during": [
+            {
+              "ts_utc": "2026-12-20T14:37:35Z",
+              "epoch": 1797777455.53,
+              "cluster_total_watts": 2143.3,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.74,
+                "t4-node-b": 31.28,
+                "ai-infer01": 32.84,
+                "ai-ollama01": 14.26
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:37:38Z",
+              "epoch": 1797777458.532,
+              "cluster_total_watts": 2143.3,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.74,
+                "t4-node-b": 31.28,
+                "ai-infer01": 32.84,
+                "ai-ollama01": 14.26
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:37:41Z",
+              "epoch": 1797777461.535,
+              "cluster_total_watts": 2143.3,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.74,
+                "t4-node-b": 31.28,
+                "ai-infer01": 32.84,
+                "ai-ollama01": 14.26
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:37:44Z",
+              "epoch": 1797777464.537,
+              "cluster_total_watts": 2143.3,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.74,
+                "t4-node-b": 31.28,
+                "ai-infer01": 32.84,
+                "ai-ollama01": 14.26
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:37:47Z",
+              "epoch": 1797777467.539,
+              "cluster_total_watts": 2143.3,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.74,
+                "t4-node-b": 31.28,
+                "ai-infer01": 32.84,
+                "ai-ollama01": 14.26
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:37:50Z",
+              "epoch": 1797777470.542,
+              "cluster_total_watts": 2179.3,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 37.0,
+              "node_watts": {
+                "ai-srv01": 31.64,
+                "t4-node-b": 31.25,
+                "ai-infer01": 32.47,
+                "ai-ollama01": 14.26
+              }
+            }
+          ],
+          "power_post": {
+            "ts_utc": "2026-12-20T14:37:52Z",
+            "epoch": 1797777472.309,
+            "cluster_total_watts": 2179.3,
+            "apc_1500_pct": 75.0,
+            "cyberpower_1500_pct": 37.0,
+            "node_watts": {
+              "ai-srv01": 31.64,
+              "t4-node-b": 31.25,
+              "ai-infer01": 32.47,
+              "ai-ollama01": 14.26
+            }
+          },
+          "common_window": {
+            "valid": true,
+            "pair1_active_window_s": [
+              1797777459.0001,
+              1797777472.251
+            ],
+            "pair2_active_window_s": [
+              1797777459.0006,
+              1797777472.2866
+            ],
+            "pad_each_edge_s": 2.0,
+            "common_window_epoch": [
+              1797777461.0006,
+              1797777470.251
+            ],
+            "common_window_duration_s": 9.2504,
+            "pair1_tx_hw_gbps": 24.8562,
+            "pair1_rx_hw_gbps": 24.8565,
+            "pair2_tx_hw_gbps": 18.6591,
+            "pair2_rx_hw_gbps": 18.6595,
+            "aggregate_tx_hw_gbps": 43.5153,
+            "aggregate_rx_hw_gbps": 43.516
+          },
+          "pair1": {
+            "name": "pair1_72_to_220",
+            "client_rc": 0,
+            "server_rc": 0,
+            "ib_write_bw_avg_gbps": 24.51,
+            "ib_write_bw_cpu_pct": 4.41,
+            "hw_tx_deltas": {
+              "port_xmit_data": 9355081680,
+              "port_rcv_data": 4908726,
+              "port_xmit_packets": 9008128,
+              "port_rcv_packets": 316692,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "np_cnp_sent": 0,
+              "rp_cnp_handled": 0,
+              "np_ecn_marked_roce_packets": 0,
+              "out_of_buffer": 0
+            },
+            "hw_rx_deltas": {
+              "port_xmit_data": 4908726,
+              "port_rcv_data": 9355081680,
+              "port_xmit_packets": 316692,
+              "port_rcv_packets": 9008128,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            }
+          },
+          "pair2": {
+            "name": "pair2_125_to_228",
+            "client_rc": 0,
+            "server_rc": 0,
+            "ib_write_bw_avg_gbps": 18.84,
+            "ib_write_bw_cpu_pct": 8.02,
+            "hw_tx_deltas": {
+              "port_xmit_data": 6937084980,
+              "port_rcv_data": 3443774,
+              "port_xmit_packets": 6679808,
+              "port_rcv_packets": 222179,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            },
+            "hw_rx_deltas": {
+              "port_xmit_data": 3443775,
+              "port_rcv_data": 6937084980,
+              "port_xmit_packets": 222179,
+              "port_rcv_packets": 6679808,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            }
+          },
+          "per_second_common_grid": [
+            {
+              "sec": 0,
+              "p1_tx_gbps": 0.0,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 0.0,
+              "p1_rx_gbps": 0.0,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 0.0
+            },
+            {
+              "sec": 1,
+              "p1_tx_gbps": 24.153,
+              "p2_tx_gbps": 16.6218,
+              "agg_tx_gbps": 40.7748,
+              "p1_rx_gbps": 24.1614,
+              "p2_rx_gbps": 16.6195,
+              "agg_rx_gbps": 40.7809
+            },
+            {
+              "sec": 2,
+              "p1_tx_gbps": 24.8556,
+              "p2_tx_gbps": 18.5512,
+              "agg_tx_gbps": 43.4068,
+              "p1_rx_gbps": 24.8616,
+              "p2_rx_gbps": 18.556,
+              "agg_rx_gbps": 43.4176
+            },
+            {
+              "sec": 3,
+              "p1_tx_gbps": 24.8566,
+              "p2_tx_gbps": 16.9104,
+              "agg_tx_gbps": 41.767,
+              "p1_rx_gbps": 24.8539,
+              "p2_rx_gbps": 16.9142,
+              "agg_rx_gbps": 41.7681
+            },
+            {
+              "sec": 4,
+              "p1_tx_gbps": 24.8553,
+              "p2_tx_gbps": 18.2564,
+              "agg_tx_gbps": 43.1117,
+              "p1_rx_gbps": 24.8565,
+              "p2_rx_gbps": 18.2541,
+              "agg_rx_gbps": 43.1106
+            },
+            {
+              "sec": 5,
+              "p1_tx_gbps": 24.857,
+              "p2_tx_gbps": 19.8325,
+              "agg_tx_gbps": 44.6895,
+              "p1_rx_gbps": 24.8565,
+              "p2_rx_gbps": 19.8226,
+              "agg_rx_gbps": 44.6791
+            },
+            {
+              "sec": 6,
+              "p1_tx_gbps": 24.8563,
+              "p2_tx_gbps": 18.1428,
+              "agg_tx_gbps": 42.9991,
+              "p1_rx_gbps": 24.8539,
+              "p2_rx_gbps": 18.1522,
+              "agg_rx_gbps": 43.0061
+            },
+            {
+              "sec": 7,
+              "p1_tx_gbps": 24.8555,
+              "p2_tx_gbps": 19.1734,
+              "agg_tx_gbps": 44.0289,
+              "p1_rx_gbps": 24.8593,
+              "p2_rx_gbps": 19.1734,
+              "agg_rx_gbps": 44.0327
+            },
+            {
+              "sec": 8,
+              "p1_tx_gbps": 24.8567,
+              "p2_tx_gbps": 20.5328,
+              "agg_tx_gbps": 45.3895,
+              "p1_rx_gbps": 24.8512,
+              "p2_rx_gbps": 20.5324,
+              "agg_rx_gbps": 45.3836
+            },
+            {
+              "sec": 9,
+              "p1_tx_gbps": 24.8557,
+              "p2_tx_gbps": 18.6676,
+              "agg_tx_gbps": 43.5233,
+              "p1_rx_gbps": 24.8574,
+              "p2_rx_gbps": 18.6679,
+              "agg_rx_gbps": 43.5253
+            },
+            {
+              "sec": 10,
+              "p1_tx_gbps": 24.8562,
+              "p2_tx_gbps": 17.8771,
+              "agg_tx_gbps": 42.7333,
+              "p1_rx_gbps": 24.8599,
+              "p2_rx_gbps": 17.877,
+              "agg_rx_gbps": 42.7369
+            },
+            {
+              "sec": 11,
+              "p1_tx_gbps": 24.8571,
+              "p2_tx_gbps": 17.8487,
+              "agg_tx_gbps": 42.7058,
+              "p1_rx_gbps": 24.8521,
+              "p2_rx_gbps": 17.8348,
+              "agg_rx_gbps": 42.6869
+            },
+            {
+              "sec": 12,
+              "p1_tx_gbps": 24.8566,
+              "p2_tx_gbps": 17.4392,
+              "agg_tx_gbps": 42.2958,
+              "p1_rx_gbps": 24.8547,
+              "p2_rx_gbps": 17.4506,
+              "agg_rx_gbps": 42.3053
+            }
+          ]
+        }
+      ]
+    },
+    "clean_72_220__228_125": {
+      "summary": {
+        "valid_rounds": 3,
+        "total_rounds": 3,
+        "cw_agg_tx_hw_gbps_median": 49.6662,
+        "cw_agg_tx_hw_gbps_min": 49.6603,
+        "cw_agg_tx_hw_gbps_max": 49.7037,
+        "cw_agg_rx_hw_gbps_median": 49.6665,
+        "cw_agg_rx_hw_gbps_min": 49.6632,
+        "cw_agg_rx_hw_gbps_max": 49.7048,
+        "cw_pair1_tx_hw_gbps_median": 24.8562,
+        "cw_pair2_tx_hw_gbps_median": 24.81,
+        "nominal_line_rate_gbps": 50.0,
+        "line_efficiency_pct_median": 99.33
+      },
+      "rounds": [
+        {
+          "round": 0,
+          "ok": true,
+          "start_skew_ms": 0.0,
+          "power_pre": {
+            "ts_utc": "2026-12-20T14:37:53Z",
+            "epoch": 1797777473.522,
+            "cluster_total_watts": 2179.3,
+            "apc_1500_pct": 75.0,
+            "cyberpower_1500_pct": 37.0,
+            "node_watts": {
+              "ai-srv01": 31.64,
+              "t4-node-b": 31.25,
+              "ai-infer01": 32.47,
+              "ai-ollama01": 14.26
+            }
+          },
+          "power_during": [
+            {
+              "ts_utc": "2026-12-20T14:37:54Z",
+              "epoch": 1797777474.53,
+              "cluster_total_watts": 2179.3,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 37.0,
+              "node_watts": {
+                "ai-srv01": 31.64,
+                "t4-node-b": 31.25,
+                "ai-infer01": 32.47,
+                "ai-ollama01": 14.26
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:37:57Z",
+              "epoch": 1797777477.533,
+              "cluster_total_watts": 2179.3,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 37.0,
+              "node_watts": {
+                "ai-srv01": 31.64,
+                "t4-node-b": 31.25,
+                "ai-infer01": 32.47,
+                "ai-ollama01": 14.26
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:38:00Z",
+              "epoch": 1797777480.537,
+              "cluster_total_watts": 2169.9,
+              "apc_1500_pct": 76.0,
+              "cyberpower_1500_pct": 33.0,
+              "node_watts": {
+                "ai-srv01": 31.76,
+                "t4-node-b": 31.28,
+                "ai-infer01": 32.28,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:38:03Z",
+              "epoch": 1797777483.54,
+              "cluster_total_watts": 2169.9,
+              "apc_1500_pct": 76.0,
+              "cyberpower_1500_pct": 33.0,
+              "node_watts": {
+                "ai-srv01": 31.76,
+                "t4-node-b": 31.28,
+                "ai-infer01": 32.28,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:38:06Z",
+              "epoch": 1797777486.543,
+              "cluster_total_watts": 2169.9,
+              "apc_1500_pct": 76.0,
+              "cyberpower_1500_pct": 33.0,
+              "node_watts": {
+                "ai-srv01": 31.76,
+                "t4-node-b": 31.28,
+                "ai-infer01": 32.28,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:38:09Z",
+              "epoch": 1797777489.545,
+              "cluster_total_watts": 2169.9,
+              "apc_1500_pct": 76.0,
+              "cyberpower_1500_pct": 33.0,
+              "node_watts": {
+                "ai-srv01": 31.76,
+                "t4-node-b": 31.28,
+                "ai-infer01": 32.28,
+                "ai-ollama01": 14.35
+              }
+            }
+          ],
+          "power_post": {
+            "ts_utc": "2026-12-20T14:38:11Z",
+            "epoch": 1797777491.3,
+            "cluster_total_watts": 2169.9,
+            "apc_1500_pct": 76.0,
+            "cyberpower_1500_pct": 33.0,
+            "node_watts": {
+              "ai-srv01": 31.76,
+              "t4-node-b": 31.28,
+              "ai-infer01": 32.28,
+              "ai-ollama01": 14.35
+            }
+          },
+          "common_window": {
+            "valid": true,
+            "pair1_active_window_s": [
+              1797777478.0001,
+              1797777491.2508
+            ],
+            "pair2_active_window_s": [
+              1797777478.0001,
+              1797777491.2815
+            ],
+            "pad_each_edge_s": 2.0,
+            "common_window_epoch": [
+              1797777480.0001,
+              1797777489.2508
+            ],
+            "common_window_duration_s": 9.2507,
+            "pair1_tx_hw_gbps": 24.8562,
+            "pair1_rx_hw_gbps": 24.8559,
+            "pair2_tx_hw_gbps": 24.8475,
+            "pair2_rx_hw_gbps": 24.8489,
+            "aggregate_tx_hw_gbps": 49.7037,
+            "aggregate_rx_hw_gbps": 49.7048
+          },
+          "pair1": {
+            "name": "pair1_72_to_220",
+            "client_rc": 0,
+            "server_rc": 0,
+            "ib_write_bw_avg_gbps": 24.51,
+            "ib_write_bw_cpu_pct": 4.66,
+            "hw_tx_deltas": {
+              "port_xmit_data": 9355081680,
+              "port_rcv_data": 4908726,
+              "port_xmit_packets": 9008128,
+              "port_rcv_packets": 316692,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "np_cnp_sent": 0,
+              "rp_cnp_handled": 0,
+              "np_ecn_marked_roce_packets": 0,
+              "out_of_buffer": 0
+            },
+            "hw_rx_deltas": {
+              "port_xmit_data": 4908726,
+              "port_rcv_data": 9355081680,
+              "port_xmit_packets": 316692,
+              "port_rcv_packets": 9008128,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            }
+          },
+          "pair2": {
+            "name": "pair2_228_to_125",
+            "client_rc": 0,
+            "server_rc": 0,
+            "ib_write_bw_avg_gbps": 24.5,
+            "ib_write_bw_cpu_pct": 5.15,
+            "hw_tx_deltas": {
+              "port_xmit_data": 9352157220,
+              "port_rcv_data": 4913717,
+              "port_xmit_packets": 9005312,
+              "port_rcv_packets": 317014,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            },
+            "hw_rx_deltas": {
+              "port_xmit_data": 4913717,
+              "port_rcv_data": 9352157220,
+              "port_xmit_packets": 317014,
+              "port_rcv_packets": 9005312,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            }
+          },
+          "per_second_common_grid": [
+            {
+              "sec": 0,
+              "p1_tx_gbps": 0.0,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 0.0,
+              "p1_rx_gbps": 0.0,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 0.0
+            },
+            {
+              "sec": 1,
+              "p1_tx_gbps": 24.1566,
+              "p2_tx_gbps": 23.4836,
+              "agg_tx_gbps": 47.6402,
+              "p1_rx_gbps": 24.1694,
+              "p2_rx_gbps": 23.4952,
+              "agg_rx_gbps": 47.6646
+            },
+            {
+              "sec": 2,
+              "p1_tx_gbps": 24.8564,
+              "p2_tx_gbps": 24.8493,
+              "agg_tx_gbps": 49.7057,
+              "p1_rx_gbps": 24.8546,
+              "p2_rx_gbps": 24.8436,
+              "agg_rx_gbps": 49.6982
+            },
+            {
+              "sec": 3,
+              "p1_tx_gbps": 24.8564,
+              "p2_tx_gbps": 24.848,
+              "agg_tx_gbps": 49.7044,
+              "p1_rx_gbps": 24.8549,
+              "p2_rx_gbps": 24.8529,
+              "agg_rx_gbps": 49.7078
+            },
+            {
+              "sec": 4,
+              "p1_tx_gbps": 24.8562,
+              "p2_tx_gbps": 24.8573,
+              "agg_tx_gbps": 49.7135,
+              "p1_rx_gbps": 24.8537,
+              "p2_rx_gbps": 24.8552,
+              "agg_rx_gbps": 49.7089
+            },
+            {
+              "sec": 5,
+              "p1_tx_gbps": 24.8555,
+              "p2_tx_gbps": 24.8466,
+              "agg_tx_gbps": 49.7021,
+              "p1_rx_gbps": 24.8679,
+              "p2_rx_gbps": 24.8469,
+              "agg_rx_gbps": 49.7148
+            },
+            {
+              "sec": 6,
+              "p1_tx_gbps": 24.8574,
+              "p2_tx_gbps": 24.8446,
+              "agg_tx_gbps": 49.702,
+              "p1_rx_gbps": 24.8465,
+              "p2_rx_gbps": 24.8573,
+              "agg_rx_gbps": 49.7038
+            },
+            {
+              "sec": 7,
+              "p1_tx_gbps": 24.8555,
+              "p2_tx_gbps": 24.8514,
+              "agg_tx_gbps": 49.7069,
+              "p1_rx_gbps": 24.8585,
+              "p2_rx_gbps": 24.8469,
+              "agg_rx_gbps": 49.7054
+            },
+            {
+              "sec": 8,
+              "p1_tx_gbps": 24.8559,
+              "p2_tx_gbps": 24.8352,
+              "agg_tx_gbps": 49.6911,
+              "p1_rx_gbps": 24.8546,
+              "p2_rx_gbps": 24.8445,
+              "agg_rx_gbps": 49.6991
+            },
+            {
+              "sec": 9,
+              "p1_tx_gbps": 24.8568,
+              "p2_tx_gbps": 24.8478,
+              "agg_tx_gbps": 49.7046,
+              "p1_rx_gbps": 24.8531,
+              "p2_rx_gbps": 24.8515,
+              "agg_rx_gbps": 49.7046
+            },
+            {
+              "sec": 10,
+              "p1_tx_gbps": 24.8557,
+              "p2_tx_gbps": 24.8481,
+              "agg_tx_gbps": 49.7038,
+              "p1_rx_gbps": 24.8607,
+              "p2_rx_gbps": 24.8393,
+              "agg_rx_gbps": 49.7
+            },
+            {
+              "sec": 11,
+              "p1_tx_gbps": 24.8564,
+              "p2_tx_gbps": 24.8513,
+              "agg_tx_gbps": 49.7077,
+              "p1_rx_gbps": 24.8522,
+              "p2_rx_gbps": 24.8593,
+              "agg_rx_gbps": 49.7115
+            },
+            {
+              "sec": 12,
+              "p1_tx_gbps": 24.8564,
+              "p2_tx_gbps": 24.839,
+              "agg_tx_gbps": 49.6954,
+              "p1_rx_gbps": 24.8561,
+              "p2_rx_gbps": 24.8357,
+              "agg_rx_gbps": 49.6918
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "ok": true,
+          "start_skew_ms": 0.01,
+          "power_pre": {
+            "ts_utc": "2026-12-20T14:38:12Z",
+            "epoch": 1797777492.524,
+            "cluster_total_watts": 2165.6,
+            "apc_1500_pct": 76.0,
+            "cyberpower_1500_pct": 33.0,
+            "node_watts": {
+              "ai-srv01": 31.76,
+              "t4-node-b": 31.3,
+              "ai-infer01": 31.98,
+              "ai-ollama01": 14.35
+            }
+          },
+          "power_during": [
+            {
+              "ts_utc": "2026-12-20T14:38:13Z",
+              "epoch": 1797777493.533,
+              "cluster_total_watts": 2165.6,
+              "apc_1500_pct": 76.0,
+              "cyberpower_1500_pct": 33.0,
+              "node_watts": {
+                "ai-srv01": 31.76,
+                "t4-node-b": 31.3,
+                "ai-infer01": 31.98,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:38:16Z",
+              "epoch": 1797777496.536,
+              "cluster_total_watts": 2165.6,
+              "apc_1500_pct": 76.0,
+              "cyberpower_1500_pct": 33.0,
+              "node_watts": {
+                "ai-srv01": 31.76,
+                "t4-node-b": 31.3,
+                "ai-infer01": 31.98,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:38:19Z",
+              "epoch": 1797777499.538,
+              "cluster_total_watts": 2165.6,
+              "apc_1500_pct": 76.0,
+              "cyberpower_1500_pct": 33.0,
+              "node_watts": {
+                "ai-srv01": 31.76,
+                "t4-node-b": 31.3,
+                "ai-infer01": 31.98,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:38:22Z",
+              "epoch": 1797777502.54,
+              "cluster_total_watts": 2156.1,
+              "apc_1500_pct": 76.0,
+              "cyberpower_1500_pct": 33.0,
+              "node_watts": {
+                "ai-srv01": 31.74,
+                "t4-node-b": 31.28,
+                "ai-infer01": 31.89,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:38:25Z",
+              "epoch": 1797777505.542,
+              "cluster_total_watts": 2156.1,
+              "apc_1500_pct": 76.0,
+              "cyberpower_1500_pct": 33.0,
+              "node_watts": {
+                "ai-srv01": 31.74,
+                "t4-node-b": 31.28,
+                "ai-infer01": 31.89,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:38:28Z",
+              "epoch": 1797777508.544,
+              "cluster_total_watts": 2156.1,
+              "apc_1500_pct": 76.0,
+              "cyberpower_1500_pct": 33.0,
+              "node_watts": {
+                "ai-srv01": 31.74,
+                "t4-node-b": 31.28,
+                "ai-infer01": 31.89,
+                "ai-ollama01": 14.35
+              }
+            }
+          ],
+          "power_post": {
+            "ts_utc": "2026-12-20T14:38:30Z",
+            "epoch": 1797777510.296,
+            "cluster_total_watts": 2156.1,
+            "apc_1500_pct": 76.0,
+            "cyberpower_1500_pct": 33.0,
+            "node_watts": {
+              "ai-srv01": 31.74,
+              "t4-node-b": 31.28,
+              "ai-infer01": 31.89,
+              "ai-ollama01": 14.35
+            }
+          },
+          "common_window": {
+            "valid": true,
+            "pair1_active_window_s": [
+              1797777497.0001,
+              1797777510.2593
+            ],
+            "pair2_active_window_s": [
+              1797777497.0001,
+              1797777510.2724
+            ],
+            "pad_each_edge_s": 2.0,
+            "common_window_epoch": [
+              1797777499.0001,
+              1797777508.2593
+            ],
+            "common_window_duration_s": 9.2592,
+            "pair1_tx_hw_gbps": 24.856,
+            "pair1_rx_hw_gbps": 24.8563,
+            "pair2_tx_hw_gbps": 24.8043,
+            "pair2_rx_hw_gbps": 24.8069,
+            "aggregate_tx_hw_gbps": 49.6603,
+            "aggregate_rx_hw_gbps": 49.6632
+          },
+          "pair1": {
+            "name": "pair1_72_to_220",
+            "client_rc": 0,
+            "server_rc": 0,
+            "ib_write_bw_avg_gbps": 24.51,
+            "ib_write_bw_cpu_pct": 4.43,
+            "hw_tx_deltas": {
+              "port_xmit_data": 9355081680,
+              "port_rcv_data": 4908710,
+              "port_xmit_packets": 9008128,
+              "port_rcv_packets": 316691,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "np_cnp_sent": 0,
+              "rp_cnp_handled": 0,
+              "np_ecn_marked_roce_packets": 0,
+              "out_of_buffer": 0
+            },
+            "hw_rx_deltas": {
+              "port_xmit_data": 4908710,
+              "port_rcv_data": 9355081680,
+              "port_xmit_packets": 316691,
+              "port_rcv_packets": 9008128,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            }
+          },
+          "pair2": {
+            "name": "pair2_228_to_125",
+            "client_rc": 0,
+            "server_rc": 0,
+            "ib_write_bw_avg_gbps": 24.47,
+            "ib_write_bw_cpu_pct": 4.52,
+            "hw_tx_deltas": {
+              "port_xmit_data": 9334344600,
+              "port_rcv_data": 4894683,
+              "port_xmit_packets": 8988160,
+              "port_rcv_packets": 315786,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            },
+            "hw_rx_deltas": {
+              "port_xmit_data": 4894683,
+              "port_rcv_data": 9334344600,
+              "port_xmit_packets": 315786,
+              "port_rcv_packets": 8988160,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            }
+          },
+          "per_second_common_grid": [
+            {
+              "sec": 0,
+              "p1_tx_gbps": 0.0,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 0.0,
+              "p1_rx_gbps": 0.0,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 0.0
+            },
+            {
+              "sec": 1,
+              "p1_tx_gbps": 23.9405,
+              "p2_tx_gbps": 23.7257,
+              "agg_tx_gbps": 47.6662,
+              "p1_rx_gbps": 23.9483,
+              "p2_rx_gbps": 23.7382,
+              "agg_rx_gbps": 47.6865
+            },
+            {
+              "sec": 2,
+              "p1_tx_gbps": 24.8559,
+              "p2_tx_gbps": 24.8288,
+              "agg_tx_gbps": 49.6847,
+              "p1_rx_gbps": 24.8645,
+              "p2_rx_gbps": 24.8327,
+              "agg_rx_gbps": 49.6972
+            },
+            {
+              "sec": 3,
+              "p1_tx_gbps": 24.8567,
+              "p2_tx_gbps": 24.7704,
+              "agg_tx_gbps": 49.6271,
+              "p1_rx_gbps": 24.849,
+              "p2_rx_gbps": 24.7658,
+              "agg_rx_gbps": 49.6148
+            },
+            {
+              "sec": 4,
+              "p1_tx_gbps": 24.8568,
+              "p2_tx_gbps": 24.7916,
+              "agg_tx_gbps": 49.6484,
+              "p1_rx_gbps": 24.8555,
+              "p2_rx_gbps": 24.7923,
+              "agg_rx_gbps": 49.6478
+            },
+            {
+              "sec": 5,
+              "p1_tx_gbps": 24.8547,
+              "p2_tx_gbps": 24.8121,
+              "agg_tx_gbps": 49.6668,
+              "p1_rx_gbps": 24.8555,
+              "p2_rx_gbps": 24.8105,
+              "agg_rx_gbps": 49.666
+            },
+            {
+              "sec": 6,
+              "p1_tx_gbps": 24.8563,
+              "p2_tx_gbps": 24.8246,
+              "agg_tx_gbps": 49.6809,
+              "p1_rx_gbps": 24.8649,
+              "p2_rx_gbps": 24.829,
+              "agg_rx_gbps": 49.6939
+            },
+            {
+              "sec": 7,
+              "p1_tx_gbps": 24.8561,
+              "p2_tx_gbps": 24.7688,
+              "agg_tx_gbps": 49.6249,
+              "p1_rx_gbps": 24.8481,
+              "p2_rx_gbps": 24.7634,
+              "agg_rx_gbps": 49.6115
+            },
+            {
+              "sec": 8,
+              "p1_tx_gbps": 24.8563,
+              "p2_tx_gbps": 24.8435,
+              "agg_tx_gbps": 49.6998,
+              "p1_rx_gbps": 24.8576,
+              "p2_rx_gbps": 24.8764,
+              "agg_rx_gbps": 49.734
+            },
+            {
+              "sec": 9,
+              "p1_tx_gbps": 24.8555,
+              "p2_tx_gbps": 24.8315,
+              "agg_tx_gbps": 49.687,
+              "p1_rx_gbps": 24.8544,
+              "p2_rx_gbps": 24.8227,
+              "agg_rx_gbps": 49.6771
+            },
+            {
+              "sec": 10,
+              "p1_tx_gbps": 24.8562,
+              "p2_tx_gbps": 24.7599,
+              "agg_tx_gbps": 49.6161,
+              "p1_rx_gbps": 24.8566,
+              "p2_rx_gbps": 24.7607,
+              "agg_rx_gbps": 49.6173
+            },
+            {
+              "sec": 11,
+              "p1_tx_gbps": 24.8563,
+              "p2_tx_gbps": 24.7153,
+              "agg_tx_gbps": 49.5716,
+              "p1_rx_gbps": 24.8549,
+              "p2_rx_gbps": 24.71,
+              "agg_rx_gbps": 49.5649
+            },
+            {
+              "sec": 12,
+              "p1_tx_gbps": 24.8569,
+              "p2_tx_gbps": 24.8173,
+              "agg_tx_gbps": 49.6742,
+              "p1_rx_gbps": 24.858,
+              "p2_rx_gbps": 24.833,
+              "agg_rx_gbps": 49.691
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "ok": true,
+          "start_skew_ms": 0.06,
+          "power_pre": {
+            "ts_utc": "2026-12-20T14:38:31Z",
+            "epoch": 1797777511.558,
+            "cluster_total_watts": 2156.1,
+            "apc_1500_pct": 76.0,
+            "cyberpower_1500_pct": 33.0,
+            "node_watts": {
+              "ai-srv01": 31.74,
+              "t4-node-b": 31.28,
+              "ai-infer01": 31.89,
+              "ai-ollama01": 14.35
+            }
+          },
+          "power_during": [
+            {
+              "ts_utc": "2026-12-20T14:38:32Z",
+              "epoch": 1797777512.566,
+              "cluster_total_watts": 2156.1,
+              "apc_1500_pct": 76.0,
+              "cyberpower_1500_pct": 33.0,
+              "node_watts": {
+                "ai-srv01": 31.74,
+                "t4-node-b": 31.28,
+                "ai-infer01": 31.89,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:38:35Z",
+              "epoch": 1797777515.568,
+              "cluster_total_watts": 2156.1,
+              "apc_1500_pct": 76.0,
+              "cyberpower_1500_pct": 33.0,
+              "node_watts": {
+                "ai-srv01": 31.74,
+                "t4-node-b": 31.28,
+                "ai-infer01": 31.89,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:38:38Z",
+              "epoch": 1797777518.571,
+              "cluster_total_watts": 2147.1,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.76,
+                "t4-node-b": 31.24,
+                "ai-infer01": 49.4,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:38:41Z",
+              "epoch": 1797777521.574,
+              "cluster_total_watts": 2147.1,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.76,
+                "t4-node-b": 31.24,
+                "ai-infer01": 49.4,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:38:44Z",
+              "epoch": 1797777524.577,
+              "cluster_total_watts": 2147.1,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.76,
+                "t4-node-b": 31.24,
+                "ai-infer01": 49.4,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:38:47Z",
+              "epoch": 1797777527.58,
+              "cluster_total_watts": 2146.2,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.74,
+                "t4-node-b": 31.26,
+                "ai-infer01": 34.1,
+                "ai-ollama01": 14.35
+              }
+            }
+          ],
+          "power_post": {
+            "ts_utc": "2026-12-20T14:38:49Z",
+            "epoch": 1797777529.331,
+            "cluster_total_watts": 2146.2,
+            "apc_1500_pct": 75.0,
+            "cyberpower_1500_pct": 34.0,
+            "node_watts": {
+              "ai-srv01": 31.74,
+              "t4-node-b": 31.26,
+              "ai-infer01": 34.1,
+              "ai-ollama01": 14.35
+            }
+          },
+          "common_window": {
+            "valid": true,
+            "pair1_active_window_s": [
+              1797777516.0001,
+              1797777529.2508
+            ],
+            "pair2_active_window_s": [
+              1797777516.0001,
+              1797777529.3135
+            ],
+            "pad_each_edge_s": 2.0,
+            "common_window_epoch": [
+              1797777518.0001,
+              1797777527.2508
+            ],
+            "common_window_duration_s": 9.2507,
+            "pair1_tx_hw_gbps": 24.8562,
+            "pair1_rx_hw_gbps": 24.8564,
+            "pair2_tx_hw_gbps": 24.81,
+            "pair2_rx_hw_gbps": 24.8101,
+            "aggregate_tx_hw_gbps": 49.6662,
+            "aggregate_rx_hw_gbps": 49.6665
+          },
+          "pair1": {
+            "name": "pair1_72_to_220",
+            "client_rc": 0,
+            "server_rc": 0,
+            "ib_write_bw_avg_gbps": 24.51,
+            "ib_write_bw_cpu_pct": 5.3,
+            "hw_tx_deltas": {
+              "port_xmit_data": 9355081680,
+              "port_rcv_data": 4908726,
+              "port_xmit_packets": 9008128,
+              "port_rcv_packets": 316692,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "np_cnp_sent": 0,
+              "rp_cnp_handled": 0,
+              "np_ecn_marked_roce_packets": 0,
+              "out_of_buffer": 0
+            },
+            "hw_rx_deltas": {
+              "port_xmit_data": 4908726,
+              "port_rcv_data": 9355081680,
+              "port_xmit_packets": 316692,
+              "port_rcv_packets": 9008128,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            }
+          },
+          "pair2": {
+            "name": "pair2_228_to_125",
+            "client_rc": 0,
+            "server_rc": 0,
+            "ib_write_bw_avg_gbps": 24.47,
+            "ib_write_bw_cpu_pct": 4.67,
+            "hw_tx_deltas": {
+              "port_xmit_data": 9340725240,
+              "port_rcv_data": 4899069,
+              "port_xmit_packets": 8994304,
+              "port_rcv_packets": 316069,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            },
+            "hw_rx_deltas": {
+              "port_xmit_data": 4899070,
+              "port_rcv_data": 9340725240,
+              "port_xmit_packets": 316069,
+              "port_rcv_packets": 8994304,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            }
+          },
+          "per_second_common_grid": [
+            {
+              "sec": 0,
+              "p1_tx_gbps": 0.0,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 0.0,
+              "p1_rx_gbps": 0.0,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 0.0
+            },
+            {
+              "sec": 1,
+              "p1_tx_gbps": 24.1599,
+              "p2_tx_gbps": 22.67,
+              "agg_tx_gbps": 46.8299,
+              "p1_rx_gbps": 24.167,
+              "p2_rx_gbps": 22.6813,
+              "agg_rx_gbps": 46.8483
+            },
+            {
+              "sec": 2,
+              "p1_tx_gbps": 24.8573,
+              "p2_tx_gbps": 24.7622,
+              "agg_tx_gbps": 49.6195,
+              "p1_rx_gbps": 24.8579,
+              "p2_rx_gbps": 24.8008,
+              "agg_rx_gbps": 49.6587
+            },
+            {
+              "sec": 3,
+              "p1_tx_gbps": 24.8552,
+              "p2_tx_gbps": 24.7763,
+              "agg_tx_gbps": 49.6315,
+              "p1_rx_gbps": 24.8552,
+              "p2_rx_gbps": 24.773,
+              "agg_rx_gbps": 49.6282
+            },
+            {
+              "sec": 4,
+              "p1_tx_gbps": 24.8567,
+              "p2_tx_gbps": 24.8385,
+              "agg_tx_gbps": 49.6952,
+              "p1_rx_gbps": 24.8607,
+              "p2_rx_gbps": 24.8388,
+              "agg_rx_gbps": 49.6995
+            },
+            {
+              "sec": 5,
+              "p1_tx_gbps": 24.856,
+              "p2_tx_gbps": 24.8427,
+              "agg_tx_gbps": 49.6987,
+              "p1_rx_gbps": 24.856,
+              "p2_rx_gbps": 24.8055,
+              "agg_rx_gbps": 49.6615
+            },
+            {
+              "sec": 6,
+              "p1_tx_gbps": 24.8562,
+              "p2_tx_gbps": 24.8253,
+              "agg_tx_gbps": 49.6815,
+              "p1_rx_gbps": 24.8532,
+              "p2_rx_gbps": 24.8635,
+              "agg_rx_gbps": 49.7167
+            },
+            {
+              "sec": 7,
+              "p1_tx_gbps": 24.8556,
+              "p2_tx_gbps": 24.7892,
+              "agg_tx_gbps": 49.6448,
+              "p1_rx_gbps": 24.8571,
+              "p2_rx_gbps": 24.7939,
+              "agg_rx_gbps": 49.651
+            },
+            {
+              "sec": 8,
+              "p1_tx_gbps": 24.8566,
+              "p2_tx_gbps": 24.8049,
+              "agg_tx_gbps": 49.6615,
+              "p1_rx_gbps": 24.8542,
+              "p2_rx_gbps": 24.7835,
+              "agg_rx_gbps": 49.6377
+            },
+            {
+              "sec": 9,
+              "p1_tx_gbps": 24.8563,
+              "p2_tx_gbps": 24.8244,
+              "agg_tx_gbps": 49.6807,
+              "p1_rx_gbps": 24.859,
+              "p2_rx_gbps": 24.821,
+              "agg_rx_gbps": 49.68
+            },
+            {
+              "sec": 10,
+              "p1_tx_gbps": 24.8561,
+              "p2_tx_gbps": 24.8198,
+              "agg_tx_gbps": 49.6759,
+              "p1_rx_gbps": 24.8537,
+              "p2_rx_gbps": 24.8053,
+              "agg_rx_gbps": 49.659
+            },
+            {
+              "sec": 11,
+              "p1_tx_gbps": 24.8557,
+              "p2_tx_gbps": 24.8419,
+              "agg_tx_gbps": 49.6976,
+              "p1_rx_gbps": 24.8601,
+              "p2_rx_gbps": 24.8416,
+              "agg_rx_gbps": 49.7017
+            },
+            {
+              "sec": 12,
+              "p1_tx_gbps": 24.857,
+              "p2_tx_gbps": 24.8368,
+              "agg_tx_gbps": 49.6938,
+              "p1_rx_gbps": 24.8523,
+              "p2_rx_gbps": 24.8323,
+              "agg_rx_gbps": 49.6846
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "bd_roce_kv_xfer_crc32c_sustained": {
+    "orig_72_220__125_228": {
+      "payload_bytes": 4294967296,
+      "summary": {
+        "valid_rounds": 3,
+        "total_rounds": 3,
+        "cw_agg_tx_hw_gbps_median": 14.3772,
+        "cw_agg_tx_hw_gbps_min": 14.3365,
+        "cw_agg_tx_hw_gbps_max": 14.5411,
+        "cw_agg_rx_hw_gbps_median": 14.3769,
+        "cw_agg_rx_hw_gbps_min": 14.3363,
+        "cw_agg_rx_hw_gbps_max": 14.5404,
+        "cw_pair1_tx_hw_gbps_median": 10.4726,
+        "cw_pair2_tx_hw_gbps_median": 3.9169,
+        "nominal_line_rate_gbps": 50.0,
+        "line_efficiency_pct_median": 28.75,
+        "agg_app_goodput_gbps_median": 14.4197,
+        "agg_app_goodput_gbps_max": 15.0139
+      },
+      "rounds": [
+        {
+          "round": 0,
+          "ok": true,
+          "start_skew_ms": 0.06,
+          "power_pre": {
+            "ts_utc": "2026-12-20T14:39:26Z",
+            "epoch": 1797777566.104,
+            "cluster_total_watts": 2146.3,
+            "apc_1500_pct": 74.0,
+            "cyberpower_1500_pct": 34.0,
+            "node_watts": {
+              "ai-srv01": 31.66,
+              "t4-node-b": 31.32,
+              "ai-infer01": 32.08,
+              "ai-ollama01": 14.34
+            }
+          },
+          "power_during": [
+            {
+              "ts_utc": "2026-12-20T14:39:27Z",
+              "epoch": 1797777567.111,
+              "cluster_total_watts": 2146.3,
+              "apc_1500_pct": 74.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.66,
+                "t4-node-b": 31.32,
+                "ai-infer01": 32.08,
+                "ai-ollama01": 14.34
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:39:30Z",
+              "epoch": 1797777570.113,
+              "cluster_total_watts": 2146.3,
+              "apc_1500_pct": 74.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.66,
+                "t4-node-b": 31.32,
+                "ai-infer01": 32.08,
+                "ai-ollama01": 14.34
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:39:33Z",
+              "epoch": 1797777573.116,
+              "cluster_total_watts": 2146.3,
+              "apc_1500_pct": 74.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.66,
+                "t4-node-b": 31.32,
+                "ai-infer01": 32.08,
+                "ai-ollama01": 14.34
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:39:36Z",
+              "epoch": 1797777576.119,
+              "cluster_total_watts": 2145.1,
+              "apc_1500_pct": 73.0,
+              "cyberpower_1500_pct": 35.0,
+              "node_watts": {
+                "ai-srv01": 31.64,
+                "t4-node-b": 31.26,
+                "ai-infer01": 31.89,
+                "ai-ollama01": 14.36
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:39:39Z",
+              "epoch": 1797777579.122,
+              "cluster_total_watts": 2145.1,
+              "apc_1500_pct": 73.0,
+              "cyberpower_1500_pct": 35.0,
+              "node_watts": {
+                "ai-srv01": 31.64,
+                "t4-node-b": 31.26,
+                "ai-infer01": 31.89,
+                "ai-ollama01": 14.36
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:39:42Z",
+              "epoch": 1797777582.125,
+              "cluster_total_watts": 2145.1,
+              "apc_1500_pct": 73.0,
+              "cyberpower_1500_pct": 35.0,
+              "node_watts": {
+                "ai-srv01": 31.64,
+                "t4-node-b": 31.26,
+                "ai-infer01": 31.89,
+                "ai-ollama01": 14.36
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:39:45Z",
+              "epoch": 1797777585.127,
+              "cluster_total_watts": 2145.1,
+              "apc_1500_pct": 73.0,
+              "cyberpower_1500_pct": 35.0,
+              "node_watts": {
+                "ai-srv01": 31.64,
+                "t4-node-b": 31.26,
+                "ai-infer01": 31.89,
+                "ai-ollama01": 14.36
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:39:48Z",
+              "epoch": 1797777588.129,
+              "cluster_total_watts": 2153.2,
+              "apc_1500_pct": 73.0,
+              "cyberpower_1500_pct": 36.0,
+              "node_watts": {
+                "ai-srv01": 31.66,
+                "t4-node-b": 31.24,
+                "ai-infer01": 57.64,
+                "ai-ollama01": 14.36
+              }
+            }
+          ],
+          "power_post": {
+            "ts_utc": "2026-12-20T14:39:49Z",
+            "epoch": 1797777589.616,
+            "cluster_total_watts": 2153.2,
+            "apc_1500_pct": 73.0,
+            "cyberpower_1500_pct": 36.0,
+            "node_watts": {
+              "ai-srv01": 31.66,
+              "t4-node-b": 31.24,
+              "ai-infer01": 57.64,
+              "ai-ollama01": 14.36
+            }
+          },
+          "common_window": {
+            "valid": true,
+            "pair1_active_window_s": [
+              1797777571.0001,
+              1797777583.8243
+            ],
+            "pair2_active_window_s": [
+              1797777571.0001,
+              1797777589.5606
+            ],
+            "pad_each_edge_s": 2.0,
+            "common_window_epoch": [
+              1797777573.0001,
+              1797777581.8243
+            ],
+            "common_window_duration_s": 8.8241,
+            "pair1_tx_hw_gbps": 10.592,
+            "pair1_rx_hw_gbps": 10.5913,
+            "pair2_tx_hw_gbps": 3.9491,
+            "pair2_rx_hw_gbps": 3.9491,
+            "aggregate_tx_hw_gbps": 14.5411,
+            "aggregate_rx_hw_gbps": 14.5404
+          },
+          "pair1": {
+            "pair": "pair1_72_to_220",
+            "transfers_attempted": 4,
+            "transfers_ok": 4,
+            "recv_ok_count": 4,
+            "crc32c_matches": 4,
+            "all_crc32c_match": true,
+            "total_payload_bytes": 17179869184,
+            "total_hw_tx_bytes": 17423810372,
+            "hw_to_payload_ratio": 1.0142,
+            "active_span_s": 12.8242,
+            "app_end_to_end_goodput_gbps": 10.7172,
+            "median_transfer_wire_gbps": 24.4595,
+            "median_transfer_rdma_gbps": 24.477,
+            "hw_tx_deltas": {
+              "port_xmit_data": 4355952593,
+              "port_rcv_data": 2280143,
+              "port_xmit_packets": 4202493,
+              "port_rcv_packets": 147106,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "np_cnp_sent": 0,
+              "rp_cnp_handled": 0,
+              "np_ecn_marked_roce_packets": 0,
+              "out_of_buffer": 0
+            },
+            "hw_rx_deltas": {
+              "port_xmit_data": 2280143,
+              "port_rcv_data": 4355952593,
+              "port_xmit_packets": 147106,
+              "port_rcv_packets": 4202493,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            },
+            "iters": [
+              {
+                "seq": 0,
+                "rc": 0,
+                "t0": 1797777571.0001,
+                "t1": 1797777573.8386,
+                "wall_s": 2.8385,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 24.46,
+                "rdma_only_gbps": 24.477,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 1.361,
+                "crc32c": "8868d5ad",
+                "err": ""
+              },
+              {
+                "seq": 1,
+                "rc": 0,
+                "t0": 1797777573.8386,
+                "t1": 1797777577.1734,
+                "wall_s": 3.3348,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 24.461,
+                "rdma_only_gbps": 24.478,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 1.279,
+                "crc32c": "8868d5ad",
+                "err": ""
+              },
+              {
+                "seq": 2,
+                "rc": 0,
+                "t0": 1797777577.1735,
+                "t1": 1797777580.483,
+                "wall_s": 3.3095,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 24.459,
+                "rdma_only_gbps": 24.477,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 1.317,
+                "crc32c": "8868d5ad",
+                "err": ""
+              },
+              {
+                "seq": 3,
+                "rc": 0,
+                "t0": 1797777580.4831,
+                "t1": 1797777583.8242,
+                "wall_s": 3.3411,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 24.457,
+                "rdma_only_gbps": 24.477,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 1.268,
+                "crc32c": "8868d5ad",
+                "err": ""
+              }
+            ]
+          },
+          "pair2": {
+            "pair": "pair2_125_to_228",
+            "transfers_attempted": 2,
+            "transfers_ok": 2,
+            "recv_ok_count": 2,
+            "crc32c_matches": 2,
+            "all_crc32c_match": true,
+            "total_payload_bytes": 8589934592,
+            "total_hw_tx_bytes": 8711905032,
+            "hw_to_payload_ratio": 1.0142,
+            "active_span_s": 18.5605,
+            "app_end_to_end_goodput_gbps": 3.7025,
+            "median_transfer_wire_gbps": 13.3505,
+            "median_transfer_rdma_gbps": 13.3685,
+            "hw_tx_deltas": {
+              "port_xmit_data": 2177976258,
+              "port_rcv_data": 1062293,
+              "port_xmit_packets": 2101244,
+              "port_rcv_packets": 68535,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            },
+            "hw_rx_deltas": {
+              "port_xmit_data": 1062292,
+              "port_rcv_data": 2177976258,
+              "port_xmit_packets": 68535,
+              "port_rcv_packets": 2101244,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            },
+            "iters": [
+              {
+                "seq": 0,
+                "rc": 0,
+                "t0": 1797777571.0002,
+                "t1": 1797777577.6215,
+                "wall_s": 6.6214,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 14.735,
+                "rdma_only_gbps": 14.754,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 19.599,
+                "crc32c": "9b5c9d4c",
+                "err": ""
+              },
+              {
+                "seq": 1,
+                "rc": 0,
+                "t0": 1797777577.622,
+                "t1": 1797777589.5604,
+                "wall_s": 11.9385,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 11.966,
+                "rdma_only_gbps": 11.983,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 30.026,
+                "crc32c": "9b5c9d4c",
+                "err": ""
+              }
+            ]
+          },
+          "aggregate_app_goodput_gbps": 14.4197,
+          "per_second_common_grid": [
+            {
+              "sec": 0,
+              "p1_tx_gbps": 0.0,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 0.0,
+              "p1_rx_gbps": 0.0,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 0.0
+            },
+            {
+              "sec": 1,
+              "p1_tx_gbps": 14.2022,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 14.2022,
+              "p1_rx_gbps": 14.215,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 14.215
+            },
+            {
+              "sec": 2,
+              "p1_tx_gbps": 20.6436,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 20.6436,
+              "p1_rx_gbps": 20.6305,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 20.6305
+            },
+            {
+              "sec": 3,
+              "p1_tx_gbps": 0.0018,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 0.0018,
+              "p1_rx_gbps": 0.0021,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 0.0021
+            },
+            {
+              "sec": 4,
+              "p1_tx_gbps": 20.7153,
+              "p2_tx_gbps": 13.9639,
+              "agg_tx_gbps": 34.6792,
+              "p1_rx_gbps": 20.7234,
+              "p2_rx_gbps": 13.9624,
+              "agg_rx_gbps": 34.6858
+            },
+            {
+              "sec": 5,
+              "p1_tx_gbps": 14.132,
+              "p2_tx_gbps": 15.6906,
+              "agg_tx_gbps": 29.8226,
+              "p1_rx_gbps": 14.1235,
+              "p2_rx_gbps": 15.691,
+              "agg_rx_gbps": 29.8145
+            },
+            {
+              "sec": 6,
+              "p1_tx_gbps": 0.0003,
+              "p2_tx_gbps": 5.1931,
+              "agg_tx_gbps": 5.1934,
+              "p1_rx_gbps": 0.0006,
+              "p2_rx_gbps": 5.1943,
+              "agg_rx_gbps": 5.1949
+            },
+            {
+              "sec": 7,
+              "p1_tx_gbps": 12.3093,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 12.3093,
+              "p1_rx_gbps": 12.3184,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 12.3184
+            },
+            {
+              "sec": 8,
+              "p1_tx_gbps": 22.5348,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 22.5348,
+              "p1_rx_gbps": 22.5255,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 22.5255
+            },
+            {
+              "sec": 9,
+              "p1_tx_gbps": 0.0036,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 0.0036,
+              "p1_rx_gbps": 0.0037,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 0.0037
+            },
+            {
+              "sec": 10,
+              "p1_tx_gbps": 4.8241,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 4.8241,
+              "p1_rx_gbps": 4.8352,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 4.8352
+            },
+            {
+              "sec": 11,
+              "p1_tx_gbps": 24.8513,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 24.8513,
+              "p1_rx_gbps": 24.8547,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 24.8547
+            },
+            {
+              "sec": 12,
+              "p1_tx_gbps": 5.1721,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 5.1721,
+              "p1_rx_gbps": 5.1577,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 5.1577
+            },
+            {
+              "sec": 13,
+              "p1_tx_gbps": 0.0,
+              "p2_tx_gbps": 1.496,
+              "agg_tx_gbps": 1.496,
+              "p1_rx_gbps": 0.0,
+              "p2_rx_gbps": 1.4851,
+              "agg_rx_gbps": 1.4851
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "ok": true,
+          "start_skew_ms": 0.4,
+          "power_pre": {
+            "ts_utc": "2026-12-20T14:39:50Z",
+            "epoch": 1797777590.263,
+            "cluster_total_watts": 2153.2,
+            "apc_1500_pct": 73.0,
+            "cyberpower_1500_pct": 36.0,
+            "node_watts": {
+              "ai-srv01": 31.66,
+              "t4-node-b": 31.24,
+              "ai-infer01": 57.64,
+              "ai-ollama01": 14.36
+            }
+          },
+          "power_during": [
+            {
+              "ts_utc": "2026-12-20T14:39:51Z",
+              "epoch": 1797777591.269,
+              "cluster_total_watts": 2153.2,
+              "apc_1500_pct": 73.0,
+              "cyberpower_1500_pct": 36.0,
+              "node_watts": {
+                "ai-srv01": 31.66,
+                "t4-node-b": 31.24,
+                "ai-infer01": 57.64,
+                "ai-ollama01": 14.36
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:39:54Z",
+              "epoch": 1797777594.272,
+              "cluster_total_watts": 2153.2,
+              "apc_1500_pct": 73.0,
+              "cyberpower_1500_pct": 36.0,
+              "node_watts": {
+                "ai-srv01": 31.66,
+                "t4-node-b": 31.24,
+                "ai-infer01": 57.64,
+                "ai-ollama01": 14.36
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:39:57Z",
+              "epoch": 1797777597.274,
+              "cluster_total_watts": 2153.2,
+              "apc_1500_pct": 73.0,
+              "cyberpower_1500_pct": 36.0,
+              "node_watts": {
+                "ai-srv01": 31.66,
+                "t4-node-b": 31.24,
+                "ai-infer01": 57.64,
+                "ai-ollama01": 14.36
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:40:00Z",
+              "epoch": 1797777600.278,
+              "cluster_total_watts": 2127.0,
+              "apc_1500_pct": 73.0,
+              "cyberpower_1500_pct": 32.0,
+              "node_watts": {
+                "ai-srv01": 31.64,
+                "t4-node-b": 31.28,
+                "ai-infer01": 33.03,
+                "ai-ollama01": 14.36
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:40:03Z",
+              "epoch": 1797777603.28,
+              "cluster_total_watts": 2127.0,
+              "apc_1500_pct": 73.0,
+              "cyberpower_1500_pct": 32.0,
+              "node_watts": {
+                "ai-srv01": 31.64,
+                "t4-node-b": 31.28,
+                "ai-infer01": 33.03,
+                "ai-ollama01": 14.36
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:40:06Z",
+              "epoch": 1797777606.283,
+              "cluster_total_watts": 2127.0,
+              "apc_1500_pct": 73.0,
+              "cyberpower_1500_pct": 32.0,
+              "node_watts": {
+                "ai-srv01": 31.64,
+                "t4-node-b": 31.28,
+                "ai-infer01": 33.03,
+                "ai-ollama01": 14.36
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:40:09Z",
+              "epoch": 1797777609.285,
+              "cluster_total_watts": 2127.0,
+              "apc_1500_pct": 73.0,
+              "cyberpower_1500_pct": 32.0,
+              "node_watts": {
+                "ai-srv01": 31.64,
+                "t4-node-b": 31.28,
+                "ai-infer01": 33.03,
+                "ai-ollama01": 14.36
+              }
+            }
+          ],
+          "power_post": {
+            "ts_utc": "2026-12-20T14:40:10Z",
+            "epoch": 1797777610.8,
+            "cluster_total_watts": 2127.0,
+            "apc_1500_pct": 73.0,
+            "cyberpower_1500_pct": 32.0,
+            "node_watts": {
+              "ai-srv01": 31.64,
+              "t4-node-b": 31.28,
+              "ai-infer01": 33.03,
+              "ai-ollama01": 14.36
+            }
+          },
+          "common_window": {
+            "valid": true,
+            "pair1_active_window_s": [
+              1797777595.0001,
+              1797777607.8973
+            ],
+            "pair2_active_window_s": [
+              1797777595.0005,
+              1797777610.7713
+            ],
+            "pad_each_edge_s": 2.0,
+            "common_window_epoch": [
+              1797777597.0005,
+              1797777605.8973
+            ],
+            "common_window_duration_s": 8.8967,
+            "pair1_tx_hw_gbps": 10.4196,
+            "pair1_rx_hw_gbps": 10.4194,
+            "pair2_tx_hw_gbps": 3.9169,
+            "pair2_rx_hw_gbps": 3.9169,
+            "aggregate_tx_hw_gbps": 14.3365,
+            "aggregate_rx_hw_gbps": 14.3363
+          },
+          "pair1": {
+            "pair": "pair1_72_to_220",
+            "transfers_attempted": 4,
+            "transfers_ok": 4,
+            "recv_ok_count": 4,
+            "crc32c_matches": 4,
+            "all_crc32c_match": true,
+            "total_payload_bytes": 17179869184,
+            "total_hw_tx_bytes": 17423810252,
+            "hw_to_payload_ratio": 1.0142,
+            "active_span_s": 12.8971,
+            "app_end_to_end_goodput_gbps": 10.6565,
+            "median_transfer_wire_gbps": 24.4585,
+            "median_transfer_rdma_gbps": 24.4765,
+            "hw_tx_deltas": {
+              "port_xmit_data": 4355952563,
+              "port_rcv_data": 2280748,
+              "port_xmit_packets": 4202491,
+              "port_rcv_packets": 147145,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "np_cnp_sent": 0,
+              "rp_cnp_handled": 0,
+              "np_ecn_marked_roce_packets": 0,
+              "out_of_buffer": 0
+            },
+            "hw_rx_deltas": {
+              "port_xmit_data": 2280748,
+              "port_rcv_data": 4355952563,
+              "port_xmit_packets": 147145,
+              "port_rcv_packets": 4202491,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            },
+            "iters": [
+              {
+                "seq": 0,
+                "rc": 0,
+                "t0": 1797777595.0001,
+                "t1": 1797777597.8385,
+                "wall_s": 2.8383,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 24.46,
+                "rdma_only_gbps": 24.477,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 1.361,
+                "crc32c": "8868d5ad",
+                "err": ""
+              },
+              {
+                "seq": 1,
+                "rc": 0,
+                "t0": 1797777597.8385,
+                "t1": 1797777601.209,
+                "wall_s": 3.3705,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 24.453,
+                "rdma_only_gbps": 24.472,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 1.352,
+                "crc32c": "8868d5ad",
+                "err": ""
+              },
+              {
+                "seq": 2,
+                "rc": 0,
+                "t0": 1797777601.2091,
+                "t1": 1797777604.5473,
+                "wall_s": 3.3382,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 24.46,
+                "rdma_only_gbps": 24.477,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 1.27,
+                "crc32c": "8868d5ad",
+                "err": ""
+              },
+              {
+                "seq": 3,
+                "rc": 0,
+                "t0": 1797777604.5473,
+                "t1": 1797777607.8972,
+                "wall_s": 3.3499,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 24.457,
+                "rdma_only_gbps": 24.476,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 1.236,
+                "crc32c": "8868d5ad",
+                "err": ""
+              }
+            ]
+          },
+          "pair2": {
+            "pair": "pair2_125_to_228",
+            "transfers_attempted": 2,
+            "transfers_ok": 2,
+            "recv_ok_count": 2,
+            "crc32c_matches": 2,
+            "all_crc32c_match": true,
+            "total_payload_bytes": 8589934592,
+            "total_hw_tx_bytes": 8711903108,
+            "hw_to_payload_ratio": 1.0142,
+            "active_span_s": 15.7707,
+            "app_end_to_end_goodput_gbps": 4.3574,
+            "median_transfer_wire_gbps": 14.1795,
+            "median_transfer_rdma_gbps": 14.1965,
+            "hw_tx_deltas": {
+              "port_xmit_data": 2177975777,
+              "port_rcv_data": 1015141,
+              "port_xmit_packets": 2101213,
+              "port_rcv_packets": 65493,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            },
+            "hw_rx_deltas": {
+              "port_xmit_data": 1015142,
+              "port_rcv_data": 2177975778,
+              "port_xmit_packets": 65493,
+              "port_rcv_packets": 2101213,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            },
+            "iters": [
+              {
+                "seq": 0,
+                "rc": 0,
+                "t0": 1797777595.0006,
+                "t1": 1797777602.1965,
+                "wall_s": 7.196,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 13.756,
+                "rdma_only_gbps": 13.769,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 22.419,
+                "crc32c": "9b5c9d4c",
+                "err": ""
+              },
+              {
+                "seq": 1,
+                "rc": 0,
+                "t0": 1797777602.1966,
+                "t1": 1797777610.7712,
+                "wall_s": 8.5746,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 14.603,
+                "rdma_only_gbps": 14.624,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 18.695,
+                "crc32c": "9b5c9d4c",
+                "err": ""
+              }
+            ]
+          },
+          "aggregate_app_goodput_gbps": 15.0139,
+          "per_second_common_grid": [
+            {
+              "sec": 0,
+              "p1_tx_gbps": 0.0,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 0.0,
+              "p1_rx_gbps": 0.0,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 0.0
+            },
+            {
+              "sec": 1,
+              "p1_tx_gbps": 14.2092,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 14.2092,
+              "p1_rx_gbps": 14.2164,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 14.2164
+            },
+            {
+              "sec": 2,
+              "p1_tx_gbps": 20.637,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 20.637,
+              "p1_rx_gbps": 20.6291,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 20.6291
+            },
+            {
+              "sec": 3,
+              "p1_tx_gbps": 0.0014,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 0.0014,
+              "p1_rx_gbps": 0.0022,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 0.0022
+            },
+            {
+              "sec": 4,
+              "p1_tx_gbps": 20.7145,
+              "p2_tx_gbps": 5.5857,
+              "agg_tx_gbps": 26.3002,
+              "p1_rx_gbps": 20.7213,
+              "p2_rx_gbps": 5.581,
+              "agg_rx_gbps": 26.3023
+            },
+            {
+              "sec": 5,
+              "p1_tx_gbps": 14.1328,
+              "p2_tx_gbps": 13.83,
+              "agg_tx_gbps": 27.9628,
+              "p1_rx_gbps": 14.126,
+              "p2_rx_gbps": 13.8306,
+              "agg_rx_gbps": 27.9566
+            },
+            {
+              "sec": 6,
+              "p1_tx_gbps": 0.0003,
+              "p2_tx_gbps": 13.7029,
+              "agg_tx_gbps": 13.7032,
+              "p1_rx_gbps": 0.0003,
+              "p2_rx_gbps": 13.7037,
+              "agg_rx_gbps": 13.704
+            },
+            {
+              "sec": 7,
+              "p1_tx_gbps": 11.2992,
+              "p2_tx_gbps": 1.7291,
+              "agg_tx_gbps": 13.0283,
+              "p1_rx_gbps": 11.3047,
+              "p2_rx_gbps": 1.7324,
+              "agg_rx_gbps": 13.0371
+            },
+            {
+              "sec": 8,
+              "p1_tx_gbps": 23.5467,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 23.5467,
+              "p1_rx_gbps": 23.5409,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 23.5409
+            },
+            {
+              "sec": 9,
+              "p1_tx_gbps": 0.0017,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 0.0017,
+              "p1_rx_gbps": 0.002,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 0.002
+            },
+            {
+              "sec": 10,
+              "p1_tx_gbps": 2.9964,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 2.9964,
+              "p1_rx_gbps": 3.0029,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 3.0029
+            },
+            {
+              "sec": 11,
+              "p1_tx_gbps": 24.8514,
+              "p2_tx_gbps": 5.1256,
+              "agg_tx_gbps": 29.977,
+              "p1_rx_gbps": 24.8533,
+              "p2_rx_gbps": 5.1204,
+              "agg_rx_gbps": 29.9737
+            },
+            {
+              "sec": 12,
+              "p1_tx_gbps": 6.9998,
+              "p2_tx_gbps": 14.9519,
+              "agg_tx_gbps": 21.9517,
+              "p1_rx_gbps": 6.9915,
+              "p2_rx_gbps": 14.9497,
+              "agg_rx_gbps": 21.9412
+            },
+            {
+              "sec": 13,
+              "p1_tx_gbps": 0.0,
+              "p2_tx_gbps": 14.6462,
+              "agg_tx_gbps": 14.6462,
+              "p1_rx_gbps": 0.0,
+              "p2_rx_gbps": 14.6453,
+              "agg_rx_gbps": 14.6453
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "ok": true,
+          "start_skew_ms": 0.02,
+          "power_pre": {
+            "ts_utc": "2026-12-20T14:40:13Z",
+            "epoch": 1797777613.042,
+            "cluster_total_watts": 2127.0,
+            "apc_1500_pct": 73.0,
+            "cyberpower_1500_pct": 32.0,
+            "node_watts": {
+              "ai-srv01": 31.64,
+              "t4-node-b": 31.28,
+              "ai-infer01": 33.03,
+              "ai-ollama01": 14.36
+            }
+          },
+          "power_during": [
+            {
+              "ts_utc": "2026-12-20T14:40:14Z",
+              "epoch": 1797777614.05,
+              "cluster_total_watts": 2230.7,
+              "apc_1500_pct": 80.0,
+              "cyberpower_1500_pct": 35.0,
+              "node_watts": {
+                "ai-srv01": 31.66,
+                "t4-node-b": 31.3,
+                "ai-infer01": 32.56,
+                "ai-ollama01": 14.34
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:40:17Z",
+              "epoch": 1797777617.052,
+              "cluster_total_watts": 2230.7,
+              "apc_1500_pct": 80.0,
+              "cyberpower_1500_pct": 35.0,
+              "node_watts": {
+                "ai-srv01": 31.66,
+                "t4-node-b": 31.3,
+                "ai-infer01": 32.56,
+                "ai-ollama01": 14.34
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:40:20Z",
+              "epoch": 1797777620.054,
+              "cluster_total_watts": 2230.7,
+              "apc_1500_pct": 80.0,
+              "cyberpower_1500_pct": 35.0,
+              "node_watts": {
+                "ai-srv01": 31.66,
+                "t4-node-b": 31.3,
+                "ai-infer01": 32.56,
+                "ai-ollama01": 14.34
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:40:23Z",
+              "epoch": 1797777623.057,
+              "cluster_total_watts": 2153.2,
+              "apc_1500_pct": 80.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.74,
+                "t4-node-b": 31.26,
+                "ai-infer01": 32.28,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:40:26Z",
+              "epoch": 1797777626.059,
+              "cluster_total_watts": 2153.2,
+              "apc_1500_pct": 80.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.74,
+                "t4-node-b": 31.26,
+                "ai-infer01": 32.28,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:40:29Z",
+              "epoch": 1797777629.062,
+              "cluster_total_watts": 2153.2,
+              "apc_1500_pct": 80.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.74,
+                "t4-node-b": 31.26,
+                "ai-infer01": 32.28,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:40:32Z",
+              "epoch": 1797777632.065,
+              "cluster_total_watts": 2153.2,
+              "apc_1500_pct": 80.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.74,
+                "t4-node-b": 31.26,
+                "ai-infer01": 32.28,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:40:35Z",
+              "epoch": 1797777635.068,
+              "cluster_total_watts": 2153.2,
+              "apc_1500_pct": 80.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.74,
+                "t4-node-b": 31.26,
+                "ai-infer01": 32.28,
+                "ai-ollama01": 14.35
+              }
+            }
+          ],
+          "power_post": {
+            "ts_utc": "2026-12-20T14:40:36Z",
+            "epoch": 1797777636.964,
+            "cluster_total_watts": 2206.3,
+            "apc_1500_pct": 82.0,
+            "cyberpower_1500_pct": 34.0,
+            "node_watts": {
+              "ai-srv01": 31.66,
+              "t4-node-b": 31.34,
+              "ai-infer01": 36.4,
+              "ai-ollama01": 14.35
+            }
+          },
+          "common_window": {
+            "valid": true,
+            "pair1_active_window_s": [
+              1797777618.0001,
+              1797777630.9249
+            ],
+            "pair2_active_window_s": [
+              1797777618.0001,
+              1797777636.9289
+            ],
+            "pad_each_edge_s": 2.0,
+            "common_window_epoch": [
+              1797777620.0001,
+              1797777628.9249
+            ],
+            "common_window_duration_s": 8.9248,
+            "pair1_tx_hw_gbps": 10.4726,
+            "pair1_rx_hw_gbps": 10.4723,
+            "pair2_tx_hw_gbps": 3.9046,
+            "pair2_rx_hw_gbps": 3.9046,
+            "aggregate_tx_hw_gbps": 14.3772,
+            "aggregate_rx_hw_gbps": 14.3769
+          },
+          "pair1": {
+            "pair": "pair1_72_to_220",
+            "transfers_attempted": 4,
+            "transfers_ok": 4,
+            "recv_ok_count": 4,
+            "crc32c_matches": 4,
+            "all_crc32c_match": true,
+            "total_payload_bytes": 17179869184,
+            "total_hw_tx_bytes": 17423810312,
+            "hw_to_payload_ratio": 1.0142,
+            "active_span_s": 12.9248,
+            "app_end_to_end_goodput_gbps": 10.6337,
+            "median_transfer_wire_gbps": 24.458,
+            "median_transfer_rdma_gbps": 24.4755,
+            "hw_tx_deltas": {
+              "port_xmit_data": 4355952578,
+              "port_rcv_data": 2276144,
+              "port_xmit_packets": 4202492,
+              "port_rcv_packets": 146848,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "np_cnp_sent": 0,
+              "rp_cnp_handled": 0,
+              "np_ecn_marked_roce_packets": 0,
+              "out_of_buffer": 0
+            },
+            "hw_rx_deltas": {
+              "port_xmit_data": 2276144,
+              "port_rcv_data": 4355952578,
+              "port_xmit_packets": 146848,
+              "port_rcv_packets": 4202492,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            },
+            "iters": [
+              {
+                "seq": 0,
+                "rc": 0,
+                "t0": 1797777618.0001,
+                "t1": 1797777620.8523,
+                "wall_s": 2.8522,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 24.461,
+                "rdma_only_gbps": 24.478,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 1.237,
+                "crc32c": "8868d5ad",
+                "err": ""
+              },
+              {
+                "seq": 1,
+                "rc": 0,
+                "t0": 1797777620.8524,
+                "t1": 1797777624.1829,
+                "wall_s": 3.3305,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 24.458,
+                "rdma_only_gbps": 24.476,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 1.352,
+                "crc32c": "8868d5ad",
+                "err": ""
+              },
+              {
+                "seq": 2,
+                "rc": 0,
+                "t0": 1797777624.183,
+                "t1": 1797777627.5374,
+                "wall_s": 3.3544,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 24.445,
+                "rdma_only_gbps": 24.462,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 1.254,
+                "crc32c": "8868d5ad",
+                "err": ""
+              },
+              {
+                "seq": 3,
+                "rc": 0,
+                "t0": 1797777627.5374,
+                "t1": 1797777630.9249,
+                "wall_s": 3.3874,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 24.458,
+                "rdma_only_gbps": 24.475,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 1.274,
+                "crc32c": "8868d5ad",
+                "err": ""
+              }
+            ]
+          },
+          "pair2": {
+            "pair": "pair2_125_to_228",
+            "transfers_attempted": 2,
+            "transfers_ok": 2,
+            "recv_ok_count": 2,
+            "crc32c_matches": 2,
+            "all_crc32c_match": true,
+            "total_payload_bytes": 8589934592,
+            "total_hw_tx_bytes": 8711903544,
+            "hw_to_payload_ratio": 1.0142,
+            "active_span_s": 18.9288,
+            "app_end_to_end_goodput_gbps": 3.6304,
+            "median_transfer_wire_gbps": 11.87,
+            "median_transfer_rdma_gbps": 11.8945,
+            "hw_tx_deltas": {
+              "port_xmit_data": 2177975886,
+              "port_rcv_data": 1058263,
+              "port_xmit_packets": 2101220,
+              "port_rcv_packets": 68275,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            },
+            "hw_rx_deltas": {
+              "port_xmit_data": 1058262,
+              "port_rcv_data": 2177975886,
+              "port_xmit_packets": 68275,
+              "port_rcv_packets": 2101220,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            },
+            "iters": [
+              {
+                "seq": 0,
+                "rc": 0,
+                "t0": 1797777618.0002,
+                "t1": 1797777626.5526,
+                "wall_s": 8.5524,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 9.632,
+                "rdma_only_gbps": 9.659,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 26.316,
+                "crc32c": "9b5c9d4c",
+                "err": ""
+              },
+              {
+                "seq": 1,
+                "rc": 0,
+                "t0": 1797777626.5527,
+                "t1": 1797777636.9287,
+                "wall_s": 10.376,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 14.108,
+                "rdma_only_gbps": 14.13,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 27.154,
+                "crc32c": "9b5c9d4c",
+                "err": ""
+              }
+            ]
+          },
+          "aggregate_app_goodput_gbps": 14.2641,
+          "per_second_common_grid": [
+            {
+              "sec": 0,
+              "p1_tx_gbps": 0.0,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 0.0,
+              "p1_rx_gbps": 0.0,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 0.0
+            },
+            {
+              "sec": 1,
+              "p1_tx_gbps": 13.8789,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 13.8789,
+              "p1_rx_gbps": 13.8924,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 13.8924
+            },
+            {
+              "sec": 2,
+              "p1_tx_gbps": 20.9673,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 20.9673,
+              "p1_rx_gbps": 20.9519,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 20.9519
+            },
+            {
+              "sec": 3,
+              "p1_tx_gbps": 0.0015,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 0.0015,
+              "p1_rx_gbps": 0.0033,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 0.0033
+            },
+            {
+              "sec": 4,
+              "p1_tx_gbps": 20.255,
+              "p2_tx_gbps": 1.1259,
+              "agg_tx_gbps": 21.3809,
+              "p1_rx_gbps": 20.2658,
+              "p2_rx_gbps": 1.1294,
+              "agg_rx_gbps": 21.3952
+            },
+            {
+              "sec": 5,
+              "p1_tx_gbps": 14.5921,
+              "p2_tx_gbps": 10.0568,
+              "agg_tx_gbps": 24.6489,
+              "p1_rx_gbps": 14.5813,
+              "p2_rx_gbps": 10.0586,
+              "agg_rx_gbps": 24.6399
+            },
+            {
+              "sec": 6,
+              "p1_tx_gbps": 0.0005,
+              "p2_tx_gbps": 10.6667,
+              "agg_tx_gbps": 10.6672,
+              "p1_rx_gbps": 0.0006,
+              "p2_rx_gbps": 10.6531,
+              "agg_rx_gbps": 10.6537
+            },
+            {
+              "sec": 7,
+              "p1_tx_gbps": 12.16,
+              "p2_tx_gbps": 9.2367,
+              "agg_tx_gbps": 21.3967,
+              "p1_rx_gbps": 12.1725,
+              "p2_rx_gbps": 9.2451,
+              "agg_rx_gbps": 21.4176
+            },
+            {
+              "sec": 8,
+              "p1_tx_gbps": 22.6859,
+              "p2_tx_gbps": 3.7615,
+              "agg_tx_gbps": 26.4474,
+              "p1_rx_gbps": 22.6731,
+              "p2_rx_gbps": 3.7614,
+              "agg_rx_gbps": 26.4345
+            },
+            {
+              "sec": 9,
+              "p1_tx_gbps": 0.0017,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 0.0017,
+              "p1_rx_gbps": 0.0019,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 0.0019
+            },
+            {
+              "sec": 10,
+              "p1_tx_gbps": 3.3001,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 3.3001,
+              "p1_rx_gbps": 3.3136,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 3.3136
+            },
+            {
+              "sec": 11,
+              "p1_tx_gbps": 24.852,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 24.852,
+              "p1_rx_gbps": 24.8514,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 24.8514
+            },
+            {
+              "sec": 12,
+              "p1_tx_gbps": 6.6955,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 6.6955,
+              "p1_rx_gbps": 6.6826,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 6.6826
+            },
+            {
+              "sec": 13,
+              "p1_tx_gbps": 0.0,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 0.0,
+              "p1_rx_gbps": 0.0,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    "clean_72_220__228_125": {
+      "payload_bytes": 4294967296,
+      "summary": {
+        "valid_rounds": 3,
+        "total_rounds": 3,
+        "cw_agg_tx_hw_gbps_median": 17.9287,
+        "cw_agg_tx_hw_gbps_min": 17.3066,
+        "cw_agg_tx_hw_gbps_max": 18.2829,
+        "cw_agg_rx_hw_gbps_median": 17.9298,
+        "cw_agg_rx_hw_gbps_min": 17.3067,
+        "cw_agg_rx_hw_gbps_max": 18.2824,
+        "cw_pair1_tx_hw_gbps_median": 10.6403,
+        "cw_pair2_tx_hw_gbps_median": 7.1999,
+        "nominal_line_rate_gbps": 50.0,
+        "line_efficiency_pct_median": 35.86,
+        "agg_app_goodput_gbps_median": 15.584,
+        "agg_app_goodput_gbps_max": 15.644
+      },
+      "rounds": [
+        {
+          "round": 0,
+          "ok": true,
+          "start_skew_ms": 0.01,
+          "power_pre": {
+            "ts_utc": "2026-12-20T14:40:37Z",
+            "epoch": 1797777637.615,
+            "cluster_total_watts": 2206.3,
+            "apc_1500_pct": 82.0,
+            "cyberpower_1500_pct": 34.0,
+            "node_watts": {
+              "ai-srv01": 31.66,
+              "t4-node-b": 31.34,
+              "ai-infer01": 36.4,
+              "ai-ollama01": 14.35
+            }
+          },
+          "power_during": [
+            {
+              "ts_utc": "2026-12-20T14:40:38Z",
+              "epoch": 1797777638.623,
+              "cluster_total_watts": 2206.3,
+              "apc_1500_pct": 82.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.66,
+                "t4-node-b": 31.34,
+                "ai-infer01": 36.4,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:40:41Z",
+              "epoch": 1797777641.626,
+              "cluster_total_watts": 2206.3,
+              "apc_1500_pct": 82.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.66,
+                "t4-node-b": 31.34,
+                "ai-infer01": 36.4,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:40:44Z",
+              "epoch": 1797777644.629,
+              "cluster_total_watts": 2206.3,
+              "apc_1500_pct": 82.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.66,
+                "t4-node-b": 31.34,
+                "ai-infer01": 36.4,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:40:47Z",
+              "epoch": 1797777647.632,
+              "cluster_total_watts": 2206.3,
+              "apc_1500_pct": 82.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.66,
+                "t4-node-b": 31.34,
+                "ai-infer01": 36.4,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:40:50Z",
+              "epoch": 1797777650.635,
+              "cluster_total_watts": 2171.7,
+              "apc_1500_pct": 82.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.64,
+                "t4-node-b": 31.26,
+                "ai-infer01": 32.37,
+                "ai-ollama01": 14.34
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:40:53Z",
+              "epoch": 1797777653.638,
+              "cluster_total_watts": 2171.7,
+              "apc_1500_pct": 82.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.64,
+                "t4-node-b": 31.26,
+                "ai-infer01": 32.37,
+                "ai-ollama01": 14.34
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:40:56Z",
+              "epoch": 1797777656.641,
+              "cluster_total_watts": 2171.7,
+              "apc_1500_pct": 82.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.64,
+                "t4-node-b": 31.26,
+                "ai-infer01": 32.37,
+                "ai-ollama01": 14.34
+              }
+            }
+          ],
+          "power_post": {
+            "ts_utc": "2026-12-20T14:40:56Z",
+            "epoch": 1797777656.733,
+            "cluster_total_watts": 2171.7,
+            "apc_1500_pct": 82.0,
+            "cyberpower_1500_pct": 34.0,
+            "node_watts": {
+              "ai-srv01": 31.64,
+              "t4-node-b": 31.26,
+              "ai-infer01": 32.37,
+              "ai-ollama01": 14.34
+            }
+          },
+          "common_window": {
+            "valid": true,
+            "pair1_active_window_s": [
+              1797777642.0001,
+              1797777654.8216
+            ],
+            "pair2_active_window_s": [
+              1797777642.0001,
+              1797777656.7181
+            ],
+            "pad_each_edge_s": 2.0,
+            "common_window_epoch": [
+              1797777644.0001,
+              1797777652.8216
+            ],
+            "common_window_duration_s": 8.8215,
+            "pair1_tx_hw_gbps": 10.6403,
+            "pair1_rx_hw_gbps": 10.6396,
+            "pair2_tx_hw_gbps": 6.6663,
+            "pair2_rx_hw_gbps": 6.6671,
+            "aggregate_tx_hw_gbps": 17.3066,
+            "aggregate_rx_hw_gbps": 17.3067
+          },
+          "pair1": {
+            "pair": "pair1_72_to_220",
+            "transfers_attempted": 4,
+            "transfers_ok": 4,
+            "recv_ok_count": 4,
+            "crc32c_matches": 4,
+            "all_crc32c_match": true,
+            "total_payload_bytes": 17179869184,
+            "total_hw_tx_bytes": 17423810000,
+            "hw_to_payload_ratio": 1.0142,
+            "active_span_s": 12.8215,
+            "app_end_to_end_goodput_gbps": 10.7194,
+            "median_transfer_wire_gbps": 24.451,
+            "median_transfer_rdma_gbps": 24.4705,
+            "hw_tx_deltas": {
+              "port_xmit_data": 4355952500,
+              "port_rcv_data": 2278996,
+              "port_xmit_packets": 4202487,
+              "port_rcv_packets": 147032,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "np_cnp_sent": 0,
+              "rp_cnp_handled": 0,
+              "np_ecn_marked_roce_packets": 0,
+              "out_of_buffer": 0
+            },
+            "hw_rx_deltas": {
+              "port_xmit_data": 2278996,
+              "port_rcv_data": 4355952500,
+              "port_xmit_packets": 147032,
+              "port_rcv_packets": 4202487,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            },
+            "iters": [
+              {
+                "seq": 0,
+                "rc": 0,
+                "t0": 1797777642.0001,
+                "t1": 1797777644.8639,
+                "wall_s": 2.8638,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 24.399,
+                "rdma_only_gbps": 24.416,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 1.328,
+                "crc32c": "8868d5ad",
+                "err": ""
+              },
+              {
+                "seq": 1,
+                "rc": 0,
+                "t0": 1797777644.864,
+                "t1": 1797777648.1873,
+                "wall_s": 3.3233,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 24.456,
+                "rdma_only_gbps": 24.478,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 1.312,
+                "crc32c": "8868d5ad",
+                "err": ""
+              },
+              {
+                "seq": 2,
+                "rc": 0,
+                "t0": 1797777648.1874,
+                "t1": 1797777651.4926,
+                "wall_s": 3.3052,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 24.459,
+                "rdma_only_gbps": 24.477,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 1.35,
+                "crc32c": "8868d5ad",
+                "err": ""
+              },
+              {
+                "seq": 3,
+                "rc": 0,
+                "t0": 1797777651.4926,
+                "t1": 1797777654.8216,
+                "wall_s": 3.3289,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 24.446,
+                "rdma_only_gbps": 24.464,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 1.226,
+                "crc32c": "8868d5ad",
+                "err": ""
+              }
+            ]
+          },
+          "pair2": {
+            "pair": "pair2_228_to_125",
+            "transfers_attempted": 2,
+            "transfers_ok": 2,
+            "recv_ok_count": 2,
+            "crc32c_matches": 2,
+            "all_crc32c_match": true,
+            "total_payload_bytes": 8589934592,
+            "total_hw_tx_bytes": 8711901312,
+            "hw_to_payload_ratio": 1.0142,
+            "active_span_s": 14.718,
+            "app_end_to_end_goodput_gbps": 4.6691,
+            "median_transfer_wire_gbps": 9.184,
+            "median_transfer_rdma_gbps": 9.1875,
+            "hw_tx_deltas": {
+              "port_xmit_data": 2177975328,
+              "port_rcv_data": 1014304,
+              "port_xmit_packets": 2101184,
+              "port_rcv_packets": 65439,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            },
+            "hw_rx_deltas": {
+              "port_xmit_data": 1014305,
+              "port_rcv_data": 2177975328,
+              "port_xmit_packets": 65439,
+              "port_rcv_packets": 2101184,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            },
+            "iters": [
+              {
+                "seq": 0,
+                "rc": 0,
+                "t0": 1797777642.0001,
+                "t1": 1797777648.2587,
+                "wall_s": 6.2586,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 9.061,
+                "rdma_only_gbps": 9.064,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 13.899,
+                "crc32c": "f4af323c",
+                "err": ""
+              },
+              {
+                "seq": 1,
+                "rc": 0,
+                "t0": 1797777648.2588,
+                "t1": 1797777656.718,
+                "wall_s": 8.4592,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 9.307,
+                "rdma_only_gbps": 9.311,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 11.995,
+                "crc32c": "f4af323c",
+                "err": ""
+              }
+            ]
+          },
+          "aggregate_app_goodput_gbps": 15.3885,
+          "per_second_common_grid": [
+            {
+              "sec": 0,
+              "p1_tx_gbps": 0.0,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 0.0,
+              "p1_rx_gbps": 0.0,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 0.0
+            },
+            {
+              "sec": 1,
+              "p1_tx_gbps": 13.6546,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 13.6546,
+              "p1_rx_gbps": 13.665,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 13.665
+            },
+            {
+              "sec": 2,
+              "p1_tx_gbps": 21.1915,
+              "p2_tx_gbps": 5.1889,
+              "agg_tx_gbps": 26.3804,
+              "p1_rx_gbps": 21.1807,
+              "p2_rx_gbps": 5.1839,
+              "agg_rx_gbps": 26.3646
+            },
+            {
+              "sec": 3,
+              "p1_tx_gbps": 0.0015,
+              "p2_tx_gbps": 8.7797,
+              "agg_tx_gbps": 8.7812,
+              "p1_rx_gbps": 0.0019,
+              "p2_rx_gbps": 8.7975,
+              "agg_rx_gbps": 8.7994
+            },
+            {
+              "sec": 4,
+              "p1_tx_gbps": 19.8381,
+              "p2_tx_gbps": 9.0016,
+              "agg_tx_gbps": 28.8397,
+              "p1_rx_gbps": 19.8434,
+              "p2_rx_gbps": 9.0013,
+              "agg_rx_gbps": 28.8447
+            },
+            {
+              "sec": 5,
+              "p1_tx_gbps": 15.0089,
+              "p2_tx_gbps": 10.7021,
+              "agg_tx_gbps": 25.711,
+              "p1_rx_gbps": 15.0036,
+              "p2_rx_gbps": 10.7014,
+              "agg_rx_gbps": 25.705
+            },
+            {
+              "sec": 6,
+              "p1_tx_gbps": 0.0006,
+              "p2_tx_gbps": 1.1753,
+              "agg_tx_gbps": 1.1759,
+              "p1_rx_gbps": 0.0005,
+              "p2_rx_gbps": 1.1635,
+              "agg_rx_gbps": 1.164
+            },
+            {
+              "sec": 7,
+              "p1_tx_gbps": 12.1571,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 12.1571,
+              "p1_rx_gbps": 12.1681,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 12.1681
+            },
+            {
+              "sec": 8,
+              "p1_tx_gbps": 22.6888,
+              "p2_tx_gbps": 7.2477,
+              "agg_tx_gbps": 29.9365,
+              "p1_rx_gbps": 22.6772,
+              "p2_rx_gbps": 7.2669,
+              "agg_rx_gbps": 29.9441
+            },
+            {
+              "sec": 9,
+              "p1_tx_gbps": 0.0017,
+              "p2_tx_gbps": 9.2563,
+              "agg_tx_gbps": 9.258,
+              "p1_rx_gbps": 0.0023,
+              "p2_rx_gbps": 9.2315,
+              "agg_rx_gbps": 9.2338
+            },
+            {
+              "sec": 10,
+              "p1_tx_gbps": 4.6302,
+              "p2_tx_gbps": 9.2034,
+              "agg_tx_gbps": 13.8336,
+              "p1_rx_gbps": 4.6375,
+              "p2_rx_gbps": 9.2069,
+              "agg_rx_gbps": 13.8444
+            },
+            {
+              "sec": 11,
+              "p1_tx_gbps": 24.8519,
+              "p2_tx_gbps": 9.1391,
+              "agg_tx_gbps": 33.991,
+              "p1_rx_gbps": 24.851,
+              "p2_rx_gbps": 9.1412,
+              "agg_rx_gbps": 33.9922
+            },
+            {
+              "sec": 12,
+              "p1_tx_gbps": 5.3655,
+              "p2_tx_gbps": 0.0011,
+              "agg_tx_gbps": 5.3666,
+              "p1_rx_gbps": 5.3591,
+              "p2_rx_gbps": 0.0011,
+              "agg_rx_gbps": 5.3602
+            },
+            {
+              "sec": 13,
+              "p1_tx_gbps": 0.0,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 0.0,
+              "p1_rx_gbps": 0.0,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 0.0
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "ok": true,
+          "start_skew_ms": 0.03,
+          "power_pre": {
+            "ts_utc": "2026-12-20T14:41:00Z",
+            "epoch": 1797777660.027,
+            "cluster_total_watts": 2192.5,
+            "apc_1500_pct": 82.0,
+            "cyberpower_1500_pct": 34.0,
+            "node_watts": {
+              "ai-srv01": 31.76,
+              "t4-node-b": 31.32,
+              "ai-infer01": 32.18,
+              "ai-ollama01": 14.35
+            }
+          },
+          "power_during": [
+            {
+              "ts_utc": "2026-12-20T14:41:01Z",
+              "epoch": 1797777661.034,
+              "cluster_total_watts": 2192.5,
+              "apc_1500_pct": 82.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.76,
+                "t4-node-b": 31.32,
+                "ai-infer01": 32.18,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:41:04Z",
+              "epoch": 1797777664.036,
+              "cluster_total_watts": 2192.5,
+              "apc_1500_pct": 82.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.76,
+                "t4-node-b": 31.32,
+                "ai-infer01": 32.18,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:41:07Z",
+              "epoch": 1797777667.038,
+              "cluster_total_watts": 2192.5,
+              "apc_1500_pct": 82.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.76,
+                "t4-node-b": 31.32,
+                "ai-infer01": 32.18,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:41:10Z",
+              "epoch": 1797777670.041,
+              "cluster_total_watts": 2192.5,
+              "apc_1500_pct": 82.0,
+              "cyberpower_1500_pct": 34.0,
+              "node_watts": {
+                "ai-srv01": 31.76,
+                "t4-node-b": 31.32,
+                "ai-infer01": 32.18,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:41:13Z",
+              "epoch": 1797777673.044,
+              "cluster_total_watts": 2175.1,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 36.0,
+              "node_watts": {
+                "ai-srv01": 31.64,
+                "t4-node-b": 31.3,
+                "ai-infer01": 32.08,
+                "ai-ollama01": 14.44
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:41:16Z",
+              "epoch": 1797777676.046,
+              "cluster_total_watts": 2175.1,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 36.0,
+              "node_watts": {
+                "ai-srv01": 31.64,
+                "t4-node-b": 31.3,
+                "ai-infer01": 32.08,
+                "ai-ollama01": 14.44
+              }
+            }
+          ],
+          "power_post": {
+            "ts_utc": "2026-12-20T14:41:18Z",
+            "epoch": 1797777678.821,
+            "cluster_total_watts": 2175.1,
+            "apc_1500_pct": 75.0,
+            "cyberpower_1500_pct": 36.0,
+            "node_watts": {
+              "ai-srv01": 31.64,
+              "t4-node-b": 31.3,
+              "ai-infer01": 32.08,
+              "ai-ollama01": 14.44
+            }
+          },
+          "common_window": {
+            "valid": true,
+            "pair1_active_window_s": [
+              1797777665.0001,
+              1797777677.8857
+            ],
+            "pair2_active_window_s": [
+              1797777665.0001,
+              1797777678.8049
+            ],
+            "pad_each_edge_s": 2.0,
+            "common_window_epoch": [
+              1797777667.0001,
+              1797777675.8857
+            ],
+            "common_window_duration_s": 8.8856,
+            "pair1_tx_hw_gbps": 10.5641,
+            "pair1_rx_hw_gbps": 10.5633,
+            "pair2_tx_hw_gbps": 7.7188,
+            "pair2_rx_hw_gbps": 7.7191,
+            "aggregate_tx_hw_gbps": 18.2829,
+            "aggregate_rx_hw_gbps": 18.2824
+          },
+          "pair1": {
+            "pair": "pair1_72_to_220",
+            "transfers_attempted": 4,
+            "transfers_ok": 4,
+            "recv_ok_count": 4,
+            "crc32c_matches": 4,
+            "all_crc32c_match": true,
+            "total_payload_bytes": 17179869184,
+            "total_hw_tx_bytes": 17423810004,
+            "hw_to_payload_ratio": 1.0142,
+            "active_span_s": 12.8856,
+            "app_end_to_end_goodput_gbps": 10.6661,
+            "median_transfer_wire_gbps": 24.4585,
+            "median_transfer_rdma_gbps": 24.4765,
+            "hw_tx_deltas": {
+              "port_xmit_data": 4355952501,
+              "port_rcv_data": 2275245,
+              "port_xmit_packets": 4202487,
+              "port_rcv_packets": 146790,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "np_cnp_sent": 0,
+              "rp_cnp_handled": 0,
+              "np_ecn_marked_roce_packets": 0,
+              "out_of_buffer": 0
+            },
+            "hw_rx_deltas": {
+              "port_xmit_data": 2275245,
+              "port_rcv_data": 4355952501,
+              "port_xmit_packets": 146790,
+              "port_rcv_packets": 4202487,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            },
+            "iters": [
+              {
+                "seq": 0,
+                "rc": 0,
+                "t0": 1797777665.0001,
+                "t1": 1797777667.8663,
+                "wall_s": 2.8661,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 24.458,
+                "rdma_only_gbps": 24.476,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 1.246,
+                "crc32c": "8868d5ad",
+                "err": ""
+              },
+              {
+                "seq": 1,
+                "rc": 0,
+                "t0": 1797777667.8663,
+                "t1": 1797777671.1872,
+                "wall_s": 3.3209,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 24.459,
+                "rdma_only_gbps": 24.477,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 1.394,
+                "crc32c": "8868d5ad",
+                "err": ""
+              },
+              {
+                "seq": 2,
+                "rc": 0,
+                "t0": 1797777671.1873,
+                "t1": 1797777674.524,
+                "wall_s": 3.3367,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 24.461,
+                "rdma_only_gbps": 24.478,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 1.246,
+                "crc32c": "8868d5ad",
+                "err": ""
+              },
+              {
+                "seq": 3,
+                "rc": 0,
+                "t0": 1797777674.524,
+                "t1": 1797777677.8856,
+                "wall_s": 3.3616,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 24.458,
+                "rdma_only_gbps": 24.476,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 1.321,
+                "crc32c": "8868d5ad",
+                "err": ""
+              }
+            ]
+          },
+          "pair2": {
+            "pair": "pair2_228_to_125",
+            "transfers_attempted": 2,
+            "transfers_ok": 2,
+            "recv_ok_count": 2,
+            "crc32c_matches": 2,
+            "all_crc32c_match": true,
+            "total_payload_bytes": 8589934592,
+            "total_hw_tx_bytes": 8711898648,
+            "hw_to_payload_ratio": 1.0142,
+            "active_span_s": 13.8048,
+            "app_end_to_end_goodput_gbps": 4.9779,
+            "median_transfer_wire_gbps": 10.4835,
+            "median_transfer_rdma_gbps": 10.4875,
+            "hw_tx_deltas": {
+              "port_xmit_data": 2177974662,
+              "port_rcv_data": 1040112,
+              "port_xmit_packets": 2101141,
+              "port_rcv_packets": 67104,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            },
+            "hw_rx_deltas": {
+              "port_xmit_data": 1040112,
+              "port_rcv_data": 2177974661,
+              "port_xmit_packets": 67104,
+              "port_rcv_packets": 2101141,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            },
+            "iters": [
+              {
+                "seq": 0,
+                "rc": 0,
+                "t0": 1797777665.0001,
+                "t1": 1797777670.8745,
+                "wall_s": 5.8744,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 10.168,
+                "rdma_only_gbps": 10.172,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 14.264,
+                "crc32c": "f4af323c",
+                "err": ""
+              },
+              {
+                "seq": 1,
+                "rc": 0,
+                "t0": 1797777670.8746,
+                "t1": 1797777678.8049,
+                "wall_s": 7.9302,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 10.799,
+                "rdma_only_gbps": 10.803,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 11.935,
+                "crc32c": "f4af323c",
+                "err": ""
+              }
+            ]
+          },
+          "aggregate_app_goodput_gbps": 15.644,
+          "per_second_common_grid": [
+            {
+              "sec": 0,
+              "p1_tx_gbps": 0.0,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 0.0,
+              "p1_rx_gbps": 0.0,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 0.0
+            },
+            {
+              "sec": 1,
+              "p1_tx_gbps": 13.5249,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 13.5249,
+              "p1_rx_gbps": 13.5382,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 13.5382
+            },
+            {
+              "sec": 2,
+              "p1_tx_gbps": 21.3214,
+              "p2_tx_gbps": 5.2911,
+              "agg_tx_gbps": 26.6125,
+              "p1_rx_gbps": 21.3077,
+              "p2_rx_gbps": 5.3069,
+              "agg_rx_gbps": 26.6146
+            },
+            {
+              "sec": 3,
+              "p1_tx_gbps": 0.0014,
+              "p2_tx_gbps": 9.64,
+              "agg_tx_gbps": 9.6414,
+              "p1_rx_gbps": 0.0018,
+              "p2_rx_gbps": 9.6471,
+              "agg_rx_gbps": 9.6489
+            },
+            {
+              "sec": 4,
+              "p1_tx_gbps": 20.0102,
+              "p2_tx_gbps": 11.3849,
+              "agg_tx_gbps": 31.3951,
+              "p1_rx_gbps": 20.0205,
+              "p2_rx_gbps": 11.3668,
+              "agg_rx_gbps": 31.3873
+            },
+            {
+              "sec": 5,
+              "p1_tx_gbps": 14.8369,
+              "p2_tx_gbps": 8.5309,
+              "agg_tx_gbps": 23.3678,
+              "p1_rx_gbps": 14.8266,
+              "p2_rx_gbps": 8.5262,
+              "agg_rx_gbps": 23.3528
+            },
+            {
+              "sec": 6,
+              "p1_tx_gbps": 0.0005,
+              "p2_tx_gbps": 0.0006,
+              "agg_tx_gbps": 0.0011,
+              "p1_rx_gbps": 0.0005,
+              "p2_rx_gbps": 0.0006,
+              "agg_rx_gbps": 0.0011
+            },
+            {
+              "sec": 7,
+              "p1_tx_gbps": 11.8813,
+              "p2_tx_gbps": 2.2965,
+              "agg_tx_gbps": 14.1778,
+              "p1_rx_gbps": 11.8895,
+              "p2_rx_gbps": 2.2936,
+              "agg_rx_gbps": 14.1831
+            },
+            {
+              "sec": 8,
+              "p1_tx_gbps": 22.9639,
+              "p2_tx_gbps": 10.3939,
+              "agg_tx_gbps": 33.3578,
+              "p1_rx_gbps": 22.9015,
+              "p2_rx_gbps": 10.4154,
+              "agg_rx_gbps": 33.3169
+            },
+            {
+              "sec": 9,
+              "p1_tx_gbps": 0.0024,
+              "p2_tx_gbps": 11.4449,
+              "agg_tx_gbps": 11.4473,
+              "p1_rx_gbps": 0.0566,
+              "p2_rx_gbps": 11.4443,
+              "agg_rx_gbps": 11.5009
+            },
+            {
+              "sec": 10,
+              "p1_tx_gbps": 3.6992,
+              "p2_tx_gbps": 10.7112,
+              "agg_tx_gbps": 14.4104,
+              "p1_rx_gbps": 3.7074,
+              "p2_rx_gbps": 10.6923,
+              "agg_rx_gbps": 14.3997
+            },
+            {
+              "sec": 11,
+              "p1_tx_gbps": 24.8508,
+              "p2_tx_gbps": 0.001,
+              "agg_tx_gbps": 24.8518,
+              "p1_rx_gbps": 24.8497,
+              "p2_rx_gbps": 0.002,
+              "agg_rx_gbps": 24.8517
+            },
+            {
+              "sec": 12,
+              "p1_tx_gbps": 6.2976,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 6.2976,
+              "p1_rx_gbps": 6.2906,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 6.2906
+            },
+            {
+              "sec": 13,
+              "p1_tx_gbps": 0.0,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 0.0,
+              "p1_rx_gbps": 0.0,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 0.0
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "ok": true,
+          "start_skew_ms": 0.03,
+          "power_pre": {
+            "ts_utc": "2026-12-20T14:41:23Z",
+            "epoch": 1797777683.027,
+            "cluster_total_watts": 2175.1,
+            "apc_1500_pct": 75.0,
+            "cyberpower_1500_pct": 36.0,
+            "node_watts": {
+              "ai-srv01": 31.64,
+              "t4-node-b": 31.3,
+              "ai-infer01": 32.08,
+              "ai-ollama01": 14.44
+            }
+          },
+          "power_during": [
+            {
+              "ts_utc": "2026-12-20T14:41:24Z",
+              "epoch": 1797777684.034,
+              "cluster_total_watts": 2182.8,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 36.0,
+              "node_watts": {
+                "ai-srv01": 31.66,
+                "t4-node-b": 31.28,
+                "ai-infer01": 31.89,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:41:27Z",
+              "epoch": 1797777687.037,
+              "cluster_total_watts": 2182.8,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 36.0,
+              "node_watts": {
+                "ai-srv01": 31.66,
+                "t4-node-b": 31.28,
+                "ai-infer01": 31.89,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:41:30Z",
+              "epoch": 1797777690.04,
+              "cluster_total_watts": 2182.8,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 36.0,
+              "node_watts": {
+                "ai-srv01": 31.66,
+                "t4-node-b": 31.28,
+                "ai-infer01": 31.89,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:41:33Z",
+              "epoch": 1797777693.042,
+              "cluster_total_watts": 2182.8,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 36.0,
+              "node_watts": {
+                "ai-srv01": 31.66,
+                "t4-node-b": 31.28,
+                "ai-infer01": 31.89,
+                "ai-ollama01": 14.35
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:41:36Z",
+              "epoch": 1797777696.045,
+              "cluster_total_watts": 2140.5,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 35.0,
+              "node_watts": {
+                "ai-srv01": 31.64,
+                "t4-node-b": 31.28,
+                "ai-infer01": 31.79,
+                "ai-ollama01": 14.44
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:41:39Z",
+              "epoch": 1797777699.048,
+              "cluster_total_watts": 2140.5,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 35.0,
+              "node_watts": {
+                "ai-srv01": 31.64,
+                "t4-node-b": 31.28,
+                "ai-infer01": 31.79,
+                "ai-ollama01": 14.44
+              }
+            },
+            {
+              "ts_utc": "2026-12-20T14:41:42Z",
+              "epoch": 1797777702.051,
+              "cluster_total_watts": 2140.5,
+              "apc_1500_pct": 75.0,
+              "cyberpower_1500_pct": 35.0,
+              "node_watts": {
+                "ai-srv01": 31.64,
+                "t4-node-b": 31.28,
+                "ai-infer01": 31.79,
+                "ai-ollama01": 14.44
+              }
+            }
+          ],
+          "power_post": {
+            "ts_utc": "2026-12-20T14:41:42Z",
+            "epoch": 1797777702.129,
+            "cluster_total_watts": 2140.5,
+            "apc_1500_pct": 75.0,
+            "cyberpower_1500_pct": 35.0,
+            "node_watts": {
+              "ai-srv01": 31.64,
+              "t4-node-b": 31.28,
+              "ai-infer01": 31.79,
+              "ai-ollama01": 14.44
+            }
+          },
+          "common_window": {
+            "valid": true,
+            "pair1_active_window_s": [
+              1797777688.0001,
+              1797777700.8277
+            ],
+            "pair2_active_window_s": [
+              1797777688.0001,
+              1797777702.1119
+            ],
+            "pad_each_edge_s": 2.0,
+            "common_window_epoch": [
+              1797777690.0001,
+              1797777698.8277
+            ],
+            "common_window_duration_s": 8.8275,
+            "pair1_tx_hw_gbps": 10.7288,
+            "pair1_rx_hw_gbps": 10.7287,
+            "pair2_tx_hw_gbps": 7.1999,
+            "pair2_rx_hw_gbps": 7.2011,
+            "aggregate_tx_hw_gbps": 17.9287,
+            "aggregate_rx_hw_gbps": 17.9298
+          },
+          "pair1": {
+            "pair": "pair1_72_to_220",
+            "transfers_attempted": 4,
+            "transfers_ok": 4,
+            "recv_ok_count": 4,
+            "crc32c_matches": 4,
+            "all_crc32c_match": true,
+            "total_payload_bytes": 17179869184,
+            "total_hw_tx_bytes": 17423810312,
+            "hw_to_payload_ratio": 1.0142,
+            "active_span_s": 12.8275,
+            "app_end_to_end_goodput_gbps": 10.7144,
+            "median_transfer_wire_gbps": 24.46,
+            "median_transfer_rdma_gbps": 24.4775,
+            "hw_tx_deltas": {
+              "port_xmit_data": 4355952578,
+              "port_rcv_data": 2280701,
+              "port_xmit_packets": 4202492,
+              "port_rcv_packets": 147142,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "np_cnp_sent": 0,
+              "rp_cnp_handled": 0,
+              "np_ecn_marked_roce_packets": 0,
+              "out_of_buffer": 0
+            },
+            "hw_rx_deltas": {
+              "port_xmit_data": 2280701,
+              "port_rcv_data": 4355952578,
+              "port_xmit_packets": 147142,
+              "port_rcv_packets": 4202492,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            },
+            "iters": [
+              {
+                "seq": 0,
+                "rc": 0,
+                "t0": 1797777688.0001,
+                "t1": 1797777690.8859,
+                "wall_s": 2.8858,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 24.46,
+                "rdma_only_gbps": 24.477,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 1.305,
+                "crc32c": "8868d5ad",
+                "err": ""
+              },
+              {
+                "seq": 1,
+                "rc": 0,
+                "t0": 1797777690.886,
+                "t1": 1797777694.1721,
+                "wall_s": 3.2861,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 24.46,
+                "rdma_only_gbps": 24.478,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 1.305,
+                "crc32c": "8868d5ad",
+                "err": ""
+              },
+              {
+                "seq": 2,
+                "rc": 0,
+                "t0": 1797777694.1722,
+                "t1": 1797777697.4838,
+                "wall_s": 3.3116,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 24.46,
+                "rdma_only_gbps": 24.478,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 1.283,
+                "crc32c": "8868d5ad",
+                "err": ""
+              },
+              {
+                "seq": 3,
+                "rc": 0,
+                "t0": 1797777697.4838,
+                "t1": 1797777700.8276,
+                "wall_s": 3.3438,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 24.459,
+                "rdma_only_gbps": 24.476,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 1.164,
+                "crc32c": "8868d5ad",
+                "err": ""
+              }
+            ]
+          },
+          "pair2": {
+            "pair": "pair2_228_to_125",
+            "transfers_attempted": 2,
+            "transfers_ok": 2,
+            "recv_ok_count": 2,
+            "crc32c_matches": 2,
+            "all_crc32c_match": true,
+            "total_payload_bytes": 8589934592,
+            "total_hw_tx_bytes": 8711900008,
+            "hw_to_payload_ratio": 1.0142,
+            "active_span_s": 14.1118,
+            "app_end_to_end_goodput_gbps": 4.8696,
+            "median_transfer_wire_gbps": 9.806,
+            "median_transfer_rdma_gbps": 9.8095,
+            "hw_tx_deltas": {
+              "port_xmit_data": 2177975002,
+              "port_rcv_data": 1022938,
+              "port_xmit_packets": 2101163,
+              "port_rcv_packets": 65996,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            },
+            "hw_rx_deltas": {
+              "port_xmit_data": 1022938,
+              "port_rcv_data": 2177975003,
+              "port_xmit_packets": 65996,
+              "port_rcv_packets": 2101163,
+              "port_xmit_discards": 0,
+              "symbol_error": 0,
+              "port_rcv_errors": 0,
+              "port_xmit_wait": 0,
+              "out_of_sequence": 0,
+              "packet_seq_err": 0,
+              "rnr_nak_retry_err": 0,
+              "local_ack_timeout_err": 0,
+              "roce_adp_retrans": 0,
+              "out_of_buffer": 0
+            },
+            "iters": [
+              {
+                "seq": 0,
+                "rc": 0,
+                "t0": 1797777688.0002,
+                "t1": 1797777694.0954,
+                "wall_s": 6.0952,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 9.5,
+                "rdma_only_gbps": 9.503,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 14.054,
+                "crc32c": "f4af323c",
+                "err": ""
+              },
+              {
+                "seq": 1,
+                "rc": 0,
+                "t0": 1797777694.0955,
+                "t1": 1797777702.1119,
+                "wall_s": 8.0164,
+                "status": "OK",
+                "size_bytes": 4294967296,
+                "wire_gbps": 10.112,
+                "rdma_only_gbps": 10.116,
+                "crc32c_verify_ms": 0.0,
+                "mr_reg_ms": 12.121,
+                "crc32c": "f4af323c",
+                "err": ""
+              }
+            ]
+          },
+          "aggregate_app_goodput_gbps": 15.584,
+          "per_second_common_grid": [
+            {
+              "sec": 0,
+              "p1_tx_gbps": 0.0,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 0.0,
+              "p1_rx_gbps": 0.0,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 0.0
+            },
+            {
+              "sec": 1,
+              "p1_tx_gbps": 13.028,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 13.028,
+              "p1_rx_gbps": 13.0348,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 13.0348
+            },
+            {
+              "sec": 2,
+              "p1_tx_gbps": 21.8181,
+              "p2_tx_gbps": 6.5929,
+              "agg_tx_gbps": 28.411,
+              "p1_rx_gbps": 21.8104,
+              "p2_rx_gbps": 6.6002,
+              "agg_rx_gbps": 28.4106
+            },
+            {
+              "sec": 3,
+              "p1_tx_gbps": 0.0016,
+              "p2_tx_gbps": 8.5498,
+              "agg_tx_gbps": 8.5514,
+              "p1_rx_gbps": 0.0024,
+              "p2_rx_gbps": 8.5459,
+              "agg_rx_gbps": 8.5483
+            },
+            {
+              "sec": 4,
+              "p1_tx_gbps": 19.3046,
+              "p2_tx_gbps": 9.8579,
+              "agg_tx_gbps": 29.1625,
+              "p1_rx_gbps": 19.3106,
+              "p2_rx_gbps": 9.8653,
+              "agg_rx_gbps": 29.1759
+            },
+            {
+              "sec": 5,
+              "p1_tx_gbps": 15.5423,
+              "p2_tx_gbps": 9.846,
+              "agg_tx_gbps": 25.3883,
+              "p1_rx_gbps": 15.5362,
+              "p2_rx_gbps": 9.835,
+              "agg_rx_gbps": 25.3712
+            },
+            {
+              "sec": 6,
+              "p1_tx_gbps": 0.0008,
+              "p2_tx_gbps": 0.001,
+              "agg_tx_gbps": 0.0018,
+              "p1_rx_gbps": 0.0008,
+              "p2_rx_gbps": 0.0012,
+              "agg_rx_gbps": 0.002
+            },
+            {
+              "sec": 7,
+              "p1_tx_gbps": 12.5321,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 12.5321,
+              "p1_rx_gbps": 12.5366,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 12.5366
+            },
+            {
+              "sec": 8,
+              "p1_tx_gbps": 22.3138,
+              "p2_tx_gbps": 9.7998,
+              "agg_tx_gbps": 32.1136,
+              "p1_rx_gbps": 22.3093,
+              "p2_rx_gbps": 9.8035,
+              "agg_rx_gbps": 32.1128
+            },
+            {
+              "sec": 9,
+              "p1_tx_gbps": 0.0017,
+              "p2_tx_gbps": 10.3453,
+              "agg_tx_gbps": 10.347,
+              "p1_rx_gbps": 0.0016,
+              "p2_rx_gbps": 10.3518,
+              "agg_rx_gbps": 10.3534
+            },
+            {
+              "sec": 10,
+              "p1_tx_gbps": 4.8797,
+              "p2_tx_gbps": 10.3133,
+              "agg_tx_gbps": 15.193,
+              "p1_rx_gbps": 4.8884,
+              "p2_rx_gbps": 10.3225,
+              "agg_rx_gbps": 15.2109
+            },
+            {
+              "sec": 11,
+              "p1_tx_gbps": 24.8512,
+              "p2_tx_gbps": 4.3891,
+              "agg_tx_gbps": 29.2403,
+              "p1_rx_gbps": 24.853,
+              "p2_rx_gbps": 4.3697,
+              "agg_rx_gbps": 29.2227
+            },
+            {
+              "sec": 12,
+              "p1_tx_gbps": 5.1168,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 5.1168,
+              "p1_rx_gbps": 5.1062,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 5.1062
+            },
+            {
+              "sec": 13,
+              "p1_tx_gbps": 0.0,
+              "p2_tx_gbps": 0.0,
+              "agg_tx_gbps": 0.0,
+              "p1_rx_gbps": 0.0,
+              "p2_rx_gbps": 0.0,
+              "agg_rx_gbps": 0.0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "host_loadavg_post": {
+    "192.0.2.72": "0.68 0.52 0.33",
+    "192.0.2.220": "0.60 0.30 0.17",
+    "192.0.2.125": "12.20 9.54 5.80",
+    "192.0.2.228": "1.89 1.64 1.13"
+  },
+  "post_power": {
+    "ts_utc": "2026-12-20T14:41:46Z",
+    "epoch": 1797777706.636,
+    "cluster_total_watts": 2140.5,
+    "apc_1500_pct": 75.0,
+    "cyberpower_1500_pct": 35.0,
+    "node_watts": {
+      "ai-srv01": 31.64,
+      "t4-node-b": 31.28,
+      "ai-infer01": 31.79,
+      "ai-ollama01": 14.44
+    }
+  },
+  "finished_utc": "2026-12-20T14:41:46Z"
+}

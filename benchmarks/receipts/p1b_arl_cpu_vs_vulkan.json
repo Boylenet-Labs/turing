@@ -1,0 +1,1532 @@
+{
+  "schema": "bd.p1b.arl_cpu_vs_vulkan.v1",
+  "timestamp_utc": "2026-12-20T14:34:19Z",
+  "node": "edge-node-1",
+  "hardware": "Intel Core Ultra 5 235T (14C/14T Arrow Lake), 30 GiB RAM, Intel(R) Graphics (ARL), Mesa 26.2.4, Vulkan 1.4.354",
+  "models": {
+    "gemma4-p1b": "gemma-4-26B-A4B-Q3_K_L.gguf (13 GiB, 26B MoE / 4B active)",
+    "qwen3-coder-30b-a3b-p1b": "Ollama tag qwen3-coder-30b-a3b:16k -> actual blob metadata qwen35moe 34.7B Q4_K_M (20 GiB, 256 experts / 8 used)"
+  },
+  "server_configs": [
+    {
+      "node": "edge-node-1",
+      "vulkan": false,
+      "num_parallel": 1,
+      "ollama_version": "ollama version is 0.40.18",
+      "startup_log": "{\"version\":\"0.40.18\"}\ntime=2026-12-20T14:37:25.990Z level=INFO source=types.go:50 msg=\"inference compute\" id=cpu library=cpu compute=\"\" name=cpu description=cpu libdirs=ollama driver=\"\" pci_id=\"\" type=\"\" total=\"30.1 GiB\" available=\"20.9 GiB\"\ntime=2026-12-20T14:37:25.990Z level=INFO source=routes.go:2596 msg=\"vram-based default context\" total_vram=\"0 B\" default_num_ctx=4096"
+    }
+  ],
+  "model_imports": [
+    {
+      "node": "edge-node-1",
+      "tag": "gemma4-p1b",
+      "status": "ALREADY_PRESENT"
+    },
+    {
+      "node": "edge-node-1",
+      "tag": "qwen3-coder-30b-a3b-p1b",
+      "status": "CREATED_IN_20S"
+    }
+  ],
+  "results": {
+    "vulkan_gemma4_26b": {
+      "backend": "ollama_vulkan_1_4",
+      "model_tag": "gemma4-p1b",
+      "num_ctx": 4096,
+      "warmup": {
+        "wall_s": 3.283,
+        "ttft_s": 0.537,
+        "load_s": 0.001,
+        "prompt_eval_s": 0.526,
+        "eval_s": 2.747,
+        "prompt_tokens": 69,
+        "completion_tokens": 16,
+        "pp_tok_s": 131.25,
+        "tg_tok_s": 5.82,
+        "stream_chunks": 16,
+        "windows": [
+          {
+            "window": 1,
+            "t_start_s": 0.54,
+            "t_end_s": 1.22,
+            "chunks": 4,
+            "tok_s": 5.83
+          },
+          {
+            "window": 2,
+            "t_start_s": 1.22,
+            "t_end_s": 1.91,
+            "chunks": 4,
+            "tok_s": 5.83
+          },
+          {
+            "window": 3,
+            "t_start_s": 1.91,
+            "t_end_s": 2.6,
+            "chunks": 4,
+            "tok_s": 5.83
+          },
+          {
+            "window": 4,
+            "t_start_s": 2.6,
+            "t_end_s": 3.28,
+            "chunks": 4,
+            "tok_s": 5.83
+          }
+        ],
+        "done_reason": "length",
+        "response_len": 58,
+        "thinking_len": 0,
+        "preview": "To explain how Vulken 1.4-compliant integrated GPUs (iGPUs",
+        "node": "edge-node-1"
+      },
+      "ps_snapshot": "---PS---\nNAME                 ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL               \ngemma4-p1b:latest    d3c22aec044f    14 GB    100% GPU     4096       llamacpp    29 minutes from now    \n---API_PS---\n{\"models\":[{\"name\":\"gemma4-p1b:latest\",\"model\":\"gemma4-p1b:latest\",\"size\":14092347635,\"digest\":\"d3c22aec044f1c07f8acfb2a272d21245f6b34f10621e46c7240152f2b7751f7\",\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"gemma4\",\"families\":[\"gemma4\"],\"parameter_size\":\"25.2B\",\"quantization_level\":\"Q3_K_L\"},\"expires_at\":\"2026-12-20T15:04:42.655770955Z\",\"size_vram\":14092347635,\"context_length\":4096,\"runner\":\"llamacpp\"}]}\n---MEM---\n               total        used        free      shared  buff/cache   available\nMem:           30835       23672         352       17088       24360        7163\nSwap:          15900       15900           0\n---RSS---\n   2196 38556 2714948 ollama\n1431568 77876 2846868 ollama\n1432480 290836 16361116 llama-server\n---LOG_OFFLOAD---\nload_tensors: offloading output layer to GPU\nload_tensors: offloading 29 repeating layers to GPU\nload_tensors: offloaded 31/31 layers to GPU\nload_tensors:   CPU_Mapped model buffer size =   577.50 MiB\nload_tensors:      Vulkan0 model buffer size = 13168.97 MiB\nllama_kv_cache_iswa: creating non-SWA KV cache, size = 4096 cells\nllama_kv_cache: size =   42.50 MiB (  4096 cells,   5 layers,  1/1 seqs), K (q8_0):   21.25 MiB, V (q8_0):   21.25 MiB\nllama_kv_cache_iswa: creating     SWA KV cache, size = 1536 cells\nllama_kv_cache: size =  159.38 MiB (  1536 cells,  25 layers,  1/1 seqs), K (q8_0):   79.69 MiB, V (q8_0):   79.69 MiB\nsched_reserve:    Vulkan0 compute buffer size =   104.52 MiB\nsched_reserve: Vulkan_Host compute buffer size =    27.54 MiB\ncmn  common_init_: KV cache shifting is not supported for this context, disabling KV cache shifting",
+      "runs": [
+        {
+          "rep": 1,
+          "wall_s": 29.655,
+          "ttft_s": 0.5,
+          "load_s": 0.001,
+          "prompt_eval_s": 0.492,
+          "eval_s": 29.153,
+          "prompt_tokens": 69,
+          "completion_tokens": 160,
+          "pp_tok_s": 140.29,
+          "tg_tok_s": 5.49,
+          "stream_chunks": 160,
+          "windows": [
+            {
+              "window": 1,
+              "t_start_s": 0.5,
+              "t_end_s": 7.79,
+              "chunks": 40,
+              "tok_s": 5.49
+            },
+            {
+              "window": 2,
+              "t_start_s": 7.79,
+              "t_end_s": 15.08,
+              "chunks": 40,
+              "tok_s": 5.49
+            },
+            {
+              "window": 3,
+              "t_start_s": 15.08,
+              "t_end_s": 22.36,
+              "chunks": 40,
+              "tok_s": 5.49
+            },
+            {
+              "window": 4,
+              "t_start_s": 22.36,
+              "t_end_s": 29.65,
+              "chunks": 40,
+              "tok_s": 5.49
+            }
+          ],
+          "done_reason": "length",
+          "response_len": 714,
+          "thinking_len": 0,
+          "preview": "To explain how Vulken 1.4-compliant integrated GPUs (iGPUs) optimize the decoding phase of a Mixture-of-Experts (MoE) Large Language Model (LLM), we must look at the intersection o",
+          "node": "edge-node-1",
+          "measured_wall_s": 29.715,
+          "power": {
+            "sample_count": 30,
+            "avg_pkg_w": 22.42,
+            "peak_pkg_w": 23.04,
+            "avg_psys_w": 54.42,
+            "peak_psys_w": 55.58,
+            "apc_1500_min_pct": 77.0,
+            "apc_1500_max_pct": 78.0,
+            "per_node_pkg": {
+              "edge-node-1": {
+                "avg_w": 22.42,
+                "peak_w": 23.04
+              }
+            },
+            "per_node_psys": {
+              "edge-node-1": {
+                "avg_w": 54.42,
+                "peak_w": 55.58
+              }
+            }
+          },
+          "energy_pkg": {
+            "tok_s_per_w": 0.2449,
+            "joules_per_token_steady": 4.084,
+            "joules_per_token_wall": 4.164,
+            "wh_per_1000_tok_steady": 1.134,
+            "wh_per_1000_tok_wall": 1.157,
+            "energy_joules_wall": 666.2
+          },
+          "energy_psys": {
+            "tok_s_per_w": 0.1009,
+            "joules_per_token_steady": 9.913,
+            "joules_per_token_wall": 10.107,
+            "wh_per_1000_tok_steady": 2.753,
+            "wh_per_1000_tok_wall": 2.807,
+            "energy_joules_wall": 1617.1
+          },
+          "telemetry_summary": {
+            "sample_count": 15,
+            "cpu_pkg_c": {
+              "min": 40.0,
+              "avg": 41.5,
+              "max": 43.0
+            },
+            "cpu_core_max_c": {
+              "min": 40.0,
+              "avg": 41.7,
+              "max": 44.0
+            },
+            "gpu_act_mhz": {
+              "min": 800,
+              "avg": 1813.3,
+              "max": 2000
+            },
+            "gpu_cur_mhz": {
+              "min": 1667,
+              "avg": 1977.8,
+              "max": 2000
+            },
+            "cpu_avg_mhz": {
+              "min": 1660.0,
+              "avg": 2325.1,
+              "max": 3427.0
+            },
+            "mem_used_mib": {
+              "min": 23643,
+              "avg": 23690.6,
+              "max": 23730
+            },
+            "mem_avail_mib": {
+              "min": 7105,
+              "avg": 7144.4,
+              "max": 7192
+            },
+            "shmem_mib": {
+              "min": 17088,
+              "avg": 17088,
+              "max": 17088
+            },
+            "swap_used_mib": {
+              "min": 15900,
+              "avg": 15900,
+              "max": 15900
+            }
+          }
+        },
+        {
+          "rep": 2,
+          "wall_s": 29.637,
+          "ttft_s": 0.495,
+          "load_s": 0.001,
+          "prompt_eval_s": 0.487,
+          "eval_s": 29.14,
+          "prompt_tokens": 69,
+          "completion_tokens": 160,
+          "pp_tok_s": 141.54,
+          "tg_tok_s": 5.49,
+          "stream_chunks": 160,
+          "windows": [
+            {
+              "window": 1,
+              "t_start_s": 0.5,
+              "t_end_s": 7.78,
+              "chunks": 40,
+              "tok_s": 5.49
+            },
+            {
+              "window": 2,
+              "t_start_s": 7.78,
+              "t_end_s": 15.07,
+              "chunks": 40,
+              "tok_s": 5.49
+            },
+            {
+              "window": 3,
+              "t_start_s": 15.07,
+              "t_end_s": 22.35,
+              "chunks": 40,
+              "tok_s": 5.49
+            },
+            {
+              "window": 4,
+              "t_start_s": 22.35,
+              "t_end_s": 29.64,
+              "chunks": 40,
+              "tok_s": 5.49
+            }
+          ],
+          "done_reason": "length",
+          "response_len": 714,
+          "thinking_len": 0,
+          "preview": "To explain how Vulken 1.4-compliant integrated GPUs (iGPUs) optimize the decoding phase of a Mixture-of-Experts (MoE) Large Language Model (LLM), we must look at the intersection o",
+          "node": "edge-node-1",
+          "measured_wall_s": 29.694,
+          "power": {
+            "sample_count": 30,
+            "avg_pkg_w": 21.02,
+            "peak_pkg_w": 21.8,
+            "avg_psys_w": 52.73,
+            "peak_psys_w": 53.09,
+            "apc_1500_min_pct": 77.0,
+            "apc_1500_max_pct": 78.0,
+            "per_node_pkg": {
+              "edge-node-1": {
+                "avg_w": 21.02,
+                "peak_w": 21.8
+              }
+            },
+            "per_node_psys": {
+              "edge-node-1": {
+                "avg_w": 52.73,
+                "peak_w": 53.09
+              }
+            }
+          },
+          "energy_pkg": {
+            "tok_s_per_w": 0.2612,
+            "joules_per_token_steady": 3.829,
+            "joules_per_token_wall": 3.901,
+            "wh_per_1000_tok_steady": 1.064,
+            "wh_per_1000_tok_wall": 1.084,
+            "energy_joules_wall": 624.2
+          },
+          "energy_psys": {
+            "tok_s_per_w": 0.1041,
+            "joules_per_token_steady": 9.605,
+            "joules_per_token_wall": 9.786,
+            "wh_per_1000_tok_steady": 2.668,
+            "wh_per_1000_tok_wall": 2.718,
+            "energy_joules_wall": 1565.8
+          },
+          "telemetry_summary": {
+            "sample_count": 15,
+            "cpu_pkg_c": {
+              "min": 39.0,
+              "avg": 40.8,
+              "max": 42.0
+            },
+            "cpu_core_max_c": {
+              "min": 38.0,
+              "avg": 41.1,
+              "max": 42.0
+            },
+            "gpu_act_mhz": {
+              "min": 1150,
+              "avg": 1923.3,
+              "max": 2000
+            },
+            "gpu_cur_mhz": {
+              "min": 1667,
+              "avg": 1977.8,
+              "max": 2000
+            },
+            "cpu_avg_mhz": {
+              "min": 1584.0,
+              "avg": 2126.0,
+              "max": 2650.0
+            },
+            "mem_used_mib": {
+              "min": 23620,
+              "avg": 23633.1,
+              "max": 23647
+            },
+            "mem_avail_mib": {
+              "min": 7188,
+              "avg": 7201.9,
+              "max": 7215
+            },
+            "shmem_mib": {
+              "min": 17086,
+              "avg": 17086.1,
+              "max": 17088
+            },
+            "swap_used_mib": {
+              "min": 15900,
+              "avg": 15900,
+              "max": 15900
+            }
+          }
+        }
+      ],
+      "summary": {
+        "pp_tok_s": {
+          "median": 140.915,
+          "min": 140.29,
+          "max": 141.54,
+          "values": [
+            140.29,
+            141.54
+          ]
+        },
+        "tg_tok_s": {
+          "median": 5.49,
+          "min": 5.49,
+          "max": 5.49,
+          "values": [
+            5.49,
+            5.49
+          ]
+        },
+        "wall_s": {
+          "median": 29.7045,
+          "min": 29.694,
+          "max": 29.715,
+          "values": [
+            29.715,
+            29.694
+          ]
+        },
+        "ttft_s": {
+          "median": 0.4975,
+          "min": 0.495,
+          "max": 0.5,
+          "values": [
+            0.5,
+            0.495
+          ]
+        },
+        "avg_pkg_w": {
+          "median": 21.72,
+          "min": 21.02,
+          "max": 22.42,
+          "values": [
+            22.42,
+            21.02
+          ]
+        },
+        "avg_psys_w": {
+          "median": 53.575,
+          "min": 52.73,
+          "max": 54.42,
+          "values": [
+            54.42,
+            52.73
+          ]
+        },
+        "joules_per_tok_pkg_wall": {
+          "median": 4.0325,
+          "min": 3.901,
+          "max": 4.164,
+          "values": [
+            4.164,
+            3.901
+          ]
+        },
+        "wh_per_1000_tok_pkg_wall": {
+          "median": 1.1205,
+          "min": 1.084,
+          "max": 1.157,
+          "values": [
+            1.157,
+            1.084
+          ]
+        },
+        "tok_s_per_w_pkg": {
+          "median": 0.253,
+          "min": 0.2449,
+          "max": 0.2612,
+          "values": [
+            0.2449,
+            0.2612
+          ]
+        },
+        "joules_per_tok_psys_wall": {
+          "median": 9.9465,
+          "min": 9.786,
+          "max": 10.107,
+          "values": [
+            10.107,
+            9.786
+          ]
+        },
+        "wh_per_1000_tok_psys_wall": {
+          "median": 2.7625,
+          "min": 2.718,
+          "max": 2.807,
+          "values": [
+            2.807,
+            2.718
+          ]
+        }
+      }
+    },
+    "vulkan_qwen3_coder_30b_a3b": {
+      "backend": "ollama_vulkan_1_4",
+      "model_tag": "qwen3-coder-30b-a3b-p1b",
+      "num_ctx": 4096,
+      "warmup": {
+        "wall_s": 27.068,
+        "ttft_s": 23.725,
+        "load_s": 19.731,
+        "prompt_eval_s": 3.974,
+        "eval_s": 3.35,
+        "prompt_tokens": 67,
+        "completion_tokens": 16,
+        "pp_tok_s": 16.86,
+        "tg_tok_s": 4.78,
+        "stream_chunks": 16,
+        "windows": [
+          {
+            "window": 1,
+            "t_start_s": 23.72,
+            "t_end_s": 24.56,
+            "chunks": 3,
+            "tok_s": 3.6
+          },
+          {
+            "window": 2,
+            "t_start_s": 24.56,
+            "t_end_s": 25.39,
+            "chunks": 4,
+            "tok_s": 4.79
+          },
+          {
+            "window": 3,
+            "t_start_s": 25.39,
+            "t_end_s": 26.23,
+            "chunks": 4,
+            "tok_s": 4.79
+          },
+          {
+            "window": 4,
+            "t_start_s": 26.23,
+            "t_end_s": 27.06,
+            "chunks": 5,
+            "tok_s": 5.99
+          }
+        ],
+        "done_reason": "length",
+        "response_len": 82,
+        "thinking_len": 0,
+        "preview": "1. **Unified Memory Architecture and Bandwidth Optimization**\n   In unified-memory",
+        "node": "edge-node-1"
+      },
+      "ps_snapshot": "---PS---\nNAME                              ID              SIZE     PROCESSOR         CONTEXT    RUNNER      UNTIL               \nqwen3-coder-30b-a3b-p1b:latest    2df26521d5e1    18 GB    1%/99% CPU/GPU    4096       llamacpp    29 minutes from now    \n---API_PS---\n{\"models\":[{\"name\":\"qwen3-coder-30b-a3b-p1b:latest\",\"model\":\"qwen3-coder-30b-a3b-p1b:latest\",\"size\":18983933704,\"digest\":\"2df26521d5e1b12cfb4e4d55ba5e89fee30cf589061f087fa57c948ed3c940ce\",\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen35moe\",\"families\":[\"qwen35moe\"],\"parameter_size\":\"34.7B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2026-12-20T15:06:15.302027756Z\",\"size_vram\":18810929150,\"context_length\":4096,\"runner\":\"llamacpp\"}]}\n---MEM---\n               total        used        free      shared  buff/cache   available\nMem:           30835       28057         300       21588       24598        2777\nSwap:          15900       15900           0\n---RSS---\n   2196 37908 2714948 ollama\n1431568 42832 2846868 ollama\n1439982 634592 41128452 llama-server\n---LOG_OFFLOAD---\nload_tensors:   CPU_Mapped model buffer size =   210.00 MiB\nload_tensors:   CPU_Mapped model buffer size =   144.00 MiB\nload_tensors:   CPU_Mapped model buffer size =   144.00 MiB\nload_tensors:   CPU_Mapped model buffer size =   210.00 MiB\nload_tensors:   CPU_Mapped model buffer size =   144.00 MiB\nload_tensors:   CPU_Mapped model buffer size =   144.00 MiB\nload_tensors:      Vulkan0 model buffer size = 17553.51 MiB\nllama_kv_cache: size =   42.50 MiB (  4096 cells,  10 layers,  1/1 seqs), K (q8_0):   21.25 MiB, V (q8_0):   21.25 MiB\nllama_memory_recurrent: size =   62.81 MiB (     1 cells,  40 layers,  1 seqs  0 rs_seq), R (f32):    2.81 MiB, S (f32):   60.00 MiB, P (f32):    0.00 MiB\nsched_reserve:    Vulkan0 compute buffer size =   278.02 MiB\nsched_reserve: Vulkan_Host compute buffer size =    20.04 MiB\ncmn  common_init_: KV cache shifting is not supported for this context, disabling KV cache shifting",
+      "runs": [
+        {
+          "rep": 1,
+          "wall_s": 31.274,
+          "ttft_s": 1.024,
+          "load_s": 0.002,
+          "prompt_eval_s": 1.008,
+          "eval_s": 30.245,
+          "prompt_tokens": 67,
+          "completion_tokens": 160,
+          "pp_tok_s": 66.44,
+          "tg_tok_s": 5.29,
+          "stream_chunks": 160,
+          "windows": [
+            {
+              "window": 1,
+              "t_start_s": 1.02,
+              "t_end_s": 8.58,
+              "chunks": 41,
+              "tok_s": 5.42
+            },
+            {
+              "window": 2,
+              "t_start_s": 8.58,
+              "t_end_s": 16.15,
+              "chunks": 38,
+              "tok_s": 5.03
+            },
+            {
+              "window": 3,
+              "t_start_s": 16.15,
+              "t_end_s": 23.71,
+              "chunks": 41,
+              "tok_s": 5.42
+            },
+            {
+              "window": 4,
+              "t_start_s": 23.71,
+              "t_end_s": 31.27,
+              "chunks": 40,
+              "tok_s": 5.29
+            }
+          ],
+          "done_reason": "length",
+          "response_len": 862,
+          "thinking_len": 0,
+          "preview": "1. **Unified Memory Architecture and Bandwidth Optimization**\n   In unified-memory Vulkan 1.4 integrated GPUs, the CPU and GPU share a single physical memory pool, eliminating the ",
+          "node": "edge-node-1",
+          "measured_wall_s": 31.36,
+          "power": {
+            "sample_count": 32,
+            "avg_pkg_w": 21.47,
+            "peak_pkg_w": 22.65,
+            "avg_psys_w": 50.98,
+            "peak_psys_w": 52.72,
+            "apc_1500_min_pct": 74.0,
+            "apc_1500_max_pct": 74.0,
+            "per_node_pkg": {
+              "edge-node-1": {
+                "avg_w": 21.47,
+                "peak_w": 22.65
+              }
+            },
+            "per_node_psys": {
+              "edge-node-1": {
+                "avg_w": 50.98,
+                "peak_w": 52.72
+              }
+            }
+          },
+          "energy_pkg": {
+            "tok_s_per_w": 0.2464,
+            "joules_per_token_steady": 4.059,
+            "joules_per_token_wall": 4.208,
+            "wh_per_1000_tok_steady": 1.127,
+            "wh_per_1000_tok_wall": 1.169,
+            "energy_joules_wall": 673.3
+          },
+          "energy_psys": {
+            "tok_s_per_w": 0.1038,
+            "joules_per_token_steady": 9.637,
+            "joules_per_token_wall": 9.992,
+            "wh_per_1000_tok_steady": 2.677,
+            "wh_per_1000_tok_wall": 2.776,
+            "energy_joules_wall": 1598.7
+          },
+          "telemetry_summary": {
+            "sample_count": 16,
+            "cpu_pkg_c": {
+              "min": 39.0,
+              "avg": 41.5,
+              "max": 44.0
+            },
+            "cpu_core_max_c": {
+              "min": 40.0,
+              "avg": 41.1,
+              "max": 42.0
+            },
+            "gpu_act_mhz": {
+              "min": 850,
+              "avg": 1521.9,
+              "max": 2000
+            },
+            "gpu_cur_mhz": {
+              "min": 1883,
+              "avg": 1983.3,
+              "max": 2000
+            },
+            "cpu_avg_mhz": {
+              "min": 1422.0,
+              "avg": 2433.8,
+              "max": 3263.0
+            },
+            "mem_used_mib": {
+              "min": 27982,
+              "avg": 28032.4,
+              "max": 28144
+            },
+            "mem_avail_mib": {
+              "min": 2691,
+              "avg": 2802.6,
+              "max": 2853
+            },
+            "shmem_mib": {
+              "min": 21588,
+              "avg": 21588.2,
+              "max": 21590
+            },
+            "swap_used_mib": {
+              "min": 15900,
+              "avg": 15900,
+              "max": 15900
+            }
+          }
+        },
+        {
+          "rep": 2,
+          "wall_s": 34.489,
+          "ttft_s": 1.049,
+          "load_s": 0.003,
+          "prompt_eval_s": 0.706,
+          "eval_s": 33.443,
+          "prompt_tokens": 67,
+          "completion_tokens": 160,
+          "pp_tok_s": 94.95,
+          "tg_tok_s": 4.78,
+          "stream_chunks": 160,
+          "windows": [
+            {
+              "window": 1,
+              "t_start_s": 1.05,
+              "t_end_s": 9.41,
+              "chunks": 42,
+              "tok_s": 5.02
+            },
+            {
+              "window": 2,
+              "t_start_s": 9.41,
+              "t_end_s": 17.77,
+              "chunks": 38,
+              "tok_s": 4.55
+            },
+            {
+              "window": 3,
+              "t_start_s": 17.77,
+              "t_end_s": 26.13,
+              "chunks": 38,
+              "tok_s": 4.55
+            },
+            {
+              "window": 4,
+              "t_start_s": 26.13,
+              "t_end_s": 34.48,
+              "chunks": 42,
+              "tok_s": 5.02
+            }
+          ],
+          "done_reason": "length",
+          "response_len": 862,
+          "thinking_len": 0,
+          "preview": "1. **Unified Memory Architecture and Bandwidth Optimization**\n   In unified-memory Vulkan 1.4 integrated GPUs, the CPU and GPU share a single physical memory pool, eliminating the ",
+          "node": "edge-node-1",
+          "measured_wall_s": 34.557,
+          "power": {
+            "sample_count": 35,
+            "avg_pkg_w": 21.67,
+            "peak_pkg_w": 22.46,
+            "avg_psys_w": 51.18,
+            "peak_psys_w": 52.37,
+            "apc_1500_min_pct": 74.0,
+            "apc_1500_max_pct": 75.0,
+            "per_node_pkg": {
+              "edge-node-1": {
+                "avg_w": 21.67,
+                "peak_w": 22.46
+              }
+            },
+            "per_node_psys": {
+              "edge-node-1": {
+                "avg_w": 51.18,
+                "peak_w": 52.37
+              }
+            }
+          },
+          "energy_pkg": {
+            "tok_s_per_w": 0.2206,
+            "joules_per_token_steady": 4.533,
+            "joules_per_token_wall": 4.68,
+            "wh_per_1000_tok_steady": 1.259,
+            "wh_per_1000_tok_wall": 1.3,
+            "energy_joules_wall": 748.9
+          },
+          "energy_psys": {
+            "tok_s_per_w": 0.0934,
+            "joules_per_token_steady": 10.707,
+            "joules_per_token_wall": 11.054,
+            "wh_per_1000_tok_steady": 2.974,
+            "wh_per_1000_tok_wall": 3.071,
+            "energy_joules_wall": 1768.6
+          },
+          "telemetry_summary": {
+            "sample_count": 18,
+            "cpu_pkg_c": {
+              "min": 40.0,
+              "avg": 41.4,
+              "max": 44.0
+            },
+            "cpu_core_max_c": {
+              "min": 40.0,
+              "avg": 41.8,
+              "max": 44.0
+            },
+            "gpu_act_mhz": {
+              "min": 0,
+              "avg": 1311.1,
+              "max": 2000
+            },
+            "gpu_cur_mhz": {
+              "min": 0,
+              "avg": 1806.4,
+              "max": 2000
+            },
+            "cpu_avg_mhz": {
+              "min": 1509.0,
+              "avg": 2652.0,
+              "max": 4311.0
+            },
+            "mem_used_mib": {
+              "min": 28049,
+              "avg": 28157.7,
+              "max": 28265
+            },
+            "mem_avail_mib": {
+              "min": 2570,
+              "avg": 2677.3,
+              "max": 2786
+            },
+            "shmem_mib": {
+              "min": 21588,
+              "avg": 21590.1,
+              "max": 21594
+            },
+            "swap_used_mib": {
+              "min": 15900,
+              "avg": 15900,
+              "max": 15900
+            }
+          }
+        }
+      ],
+      "summary": {
+        "pp_tok_s": {
+          "median": 80.695,
+          "min": 66.44,
+          "max": 94.95,
+          "values": [
+            66.44,
+            94.95
+          ]
+        },
+        "tg_tok_s": {
+          "median": 5.035,
+          "min": 4.78,
+          "max": 5.29,
+          "values": [
+            5.29,
+            4.78
+          ]
+        },
+        "wall_s": {
+          "median": 32.9585,
+          "min": 31.36,
+          "max": 34.557,
+          "values": [
+            31.36,
+            34.557
+          ]
+        },
+        "ttft_s": {
+          "median": 1.0365,
+          "min": 1.024,
+          "max": 1.049,
+          "values": [
+            1.024,
+            1.049
+          ]
+        },
+        "avg_pkg_w": {
+          "median": 21.57,
+          "min": 21.47,
+          "max": 21.67,
+          "values": [
+            21.47,
+            21.67
+          ]
+        },
+        "avg_psys_w": {
+          "median": 51.08,
+          "min": 50.98,
+          "max": 51.18,
+          "values": [
+            50.98,
+            51.18
+          ]
+        },
+        "joules_per_tok_pkg_wall": {
+          "median": 4.444,
+          "min": 4.208,
+          "max": 4.68,
+          "values": [
+            4.208,
+            4.68
+          ]
+        },
+        "wh_per_1000_tok_pkg_wall": {
+          "median": 1.2345,
+          "min": 1.169,
+          "max": 1.3,
+          "values": [
+            1.169,
+            1.3
+          ]
+        },
+        "tok_s_per_w_pkg": {
+          "median": 0.2335,
+          "min": 0.2206,
+          "max": 0.2464,
+          "values": [
+            0.2464,
+            0.2206
+          ]
+        },
+        "joules_per_tok_psys_wall": {
+          "median": 10.523,
+          "min": 9.992,
+          "max": 11.054,
+          "values": [
+            9.992,
+            11.054
+          ]
+        },
+        "wh_per_1000_tok_psys_wall": {
+          "median": 2.9235,
+          "min": 2.776,
+          "max": 3.071,
+          "values": [
+            2.776,
+            3.071
+          ]
+        }
+      }
+    },
+    "cpu_gemma4_26b": {
+      "backend": "ollama_cpu_only",
+      "model_tag": "gemma4-p1b",
+      "num_ctx": 4096,
+      "warmup": {
+        "wall_s": 10.781,
+        "ttft_s": 9.739,
+        "load_s": 8.08,
+        "prompt_eval_s": 1.65,
+        "eval_s": 1.041,
+        "prompt_tokens": 69,
+        "completion_tokens": 16,
+        "pp_tok_s": 41.82,
+        "tg_tok_s": 15.37,
+        "stream_chunks": 16,
+        "windows": [
+          {
+            "window": 1,
+            "t_start_s": 9.74,
+            "t_end_s": 10.0,
+            "chunks": 4,
+            "tok_s": 15.38
+          },
+          {
+            "window": 2,
+            "t_start_s": 10.0,
+            "t_end_s": 10.26,
+            "chunks": 4,
+            "tok_s": 15.38
+          },
+          {
+            "window": 3,
+            "t_start_s": 10.26,
+            "t_end_s": 10.52,
+            "chunks": 4,
+            "tok_s": 15.38
+          },
+          {
+            "window": 4,
+            "t_start_s": 10.52,
+            "t_end_s": 10.78,
+            "chunks": 4,
+            "tok_s": 15.38
+          }
+        ],
+        "done_reason": "length",
+        "response_len": 81,
+        "thinking_len": 0,
+        "preview": "To explain how Vulken 1.4-compliant unified memory architectures optimize Mixture",
+        "node": "edge-node-1"
+      },
+      "ps_snapshot": "---PS---\nNAME                 ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL               \ngemma4-p1b:latest    d3c22aec044f    14 GB    100% CPU     4096       llamacpp    29 minutes from now    \n---API_PS---\n{\"models\":[{\"name\":\"gemma4-p1b:latest\",\"model\":\"gemma4-p1b:latest\",\"size\":14099173865,\"digest\":\"d3c22aec044f1c07f8acfb2a272d21245f6b34f10621e46c7240152f2b7751f7\",\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"gemma4\",\"families\":[\"gemma4\"],\"parameter_size\":\"25.2B\",\"quantization_level\":\"Q3_K_L\"},\"expires_at\":\"2026-12-20T15:07:36.888093555Z\",\"size_vram\":0,\"context_length\":4096,\"runner\":\"llamacpp\"}]}\n---MEM---\n               total        used        free      shared  buff/cache   available\nMem:           30835       22994        1931        3447        9816        7841\nSwap:          15900       15900           0\n---RSS---\n   2196 38076 2714948 ollama\n1442280 40996 2567028 ollama\n1442339 13867696 15209684 llama-server\n---LOG_OFFLOAD---\nllama_model_loader: - kv  24:          gemma4.attention.shared_kv_layers u32              = 0\nllama_model_loader: - kv  25:    gemma4.embedding_length_per_layer_input u32              = 0\nprint_info: n_layer               = 30\nprint_info: n_layer_all           = 30\nload_tensors: loading model tensors, this can take a while... (load_mode = none)\nload_tensors:          CPU model buffer size = 13168.97 MiB\nllama_kv_cache_iswa: creating non-SWA KV cache, size = 4096 cells\nllama_kv_cache: size =   42.50 MiB (  4096 cells,   5 layers,  1/1 seqs), K (q8_0):   21.25 MiB, V (q8_0):   21.25 MiB\nllama_kv_cache_iswa: creating     SWA KV cache, size = 1536 cells\nllama_kv_cache: size =  159.38 MiB (  1536 cells,  25 layers,  1/1 seqs), K (q8_0):   79.69 MiB, V (q8_0):   79.69 MiB\nsched_reserve:        CPU compute buffer size =   110.03 MiB\ncmn  common_init_: KV cache shifting is not supported for this context, disabling KV cache shifting",
+      "runs": [
+        {
+          "rep": 1,
+          "wall_s": 11.445,
+          "ttft_s": 0.243,
+          "load_s": 0.001,
+          "prompt_eval_s": 0.235,
+          "eval_s": 11.2,
+          "prompt_tokens": 69,
+          "completion_tokens": 160,
+          "pp_tok_s": 293.67,
+          "tg_tok_s": 14.29,
+          "stream_chunks": 160,
+          "windows": [
+            {
+              "window": 1,
+              "t_start_s": 0.24,
+              "t_end_s": 3.04,
+              "chunks": 41,
+              "tok_s": 14.64
+            },
+            {
+              "window": 2,
+              "t_start_s": 3.04,
+              "t_end_s": 5.84,
+              "chunks": 40,
+              "tok_s": 14.29
+            },
+            {
+              "window": 3,
+              "t_start_s": 5.84,
+              "t_end_s": 8.64,
+              "chunks": 39,
+              "tok_s": 13.93
+            },
+            {
+              "window": 4,
+              "t_start_s": 8.64,
+              "t_end_s": 11.44,
+              "chunks": 40,
+              "tok_s": 14.29
+            }
+          ],
+          "done_reason": "length",
+          "response_len": 701,
+          "thinking_len": 0,
+          "preview": "To explain how Vulken 1.4-compliant drivers leverage unified memory on integrated GPUs (iGPUs) for Mixture-of-Experts (MoE) LLM decoding, we must look at the intersection of hardwa",
+          "node": "edge-node-1",
+          "measured_wall_s": 11.509,
+          "power": {
+            "sample_count": 12,
+            "avg_pkg_w": 20.21,
+            "peak_pkg_w": 41.34,
+            "avg_psys_w": 49.26,
+            "peak_psys_w": 76.94,
+            "apc_1500_min_pct": 75.0,
+            "apc_1500_max_pct": 75.0,
+            "per_node_pkg": {
+              "edge-node-1": {
+                "avg_w": 20.21,
+                "peak_w": 41.34
+              }
+            },
+            "per_node_psys": {
+              "edge-node-1": {
+                "avg_w": 49.26,
+                "peak_w": 76.94
+              }
+            }
+          },
+          "energy_pkg": {
+            "tok_s_per_w": 0.7071,
+            "joules_per_token_steady": 1.414,
+            "joules_per_token_wall": 1.454,
+            "wh_per_1000_tok_steady": 0.393,
+            "wh_per_1000_tok_wall": 0.404,
+            "energy_joules_wall": 232.6
+          },
+          "energy_psys": {
+            "tok_s_per_w": 0.2901,
+            "joules_per_token_steady": 3.447,
+            "joules_per_token_wall": 3.543,
+            "wh_per_1000_tok_steady": 0.958,
+            "wh_per_1000_tok_wall": 0.984,
+            "energy_joules_wall": 566.9
+          },
+          "telemetry_summary": {
+            "sample_count": 6,
+            "cpu_pkg_c": {
+              "min": 51.0,
+              "avg": 53.0,
+              "max": 54.0
+            },
+            "cpu_core_max_c": {
+              "min": 50.0,
+              "avg": 52.3,
+              "max": 54.0
+            },
+            "gpu_act_mhz": {
+              "min": 0,
+              "avg": 0,
+              "max": 0
+            },
+            "gpu_cur_mhz": {
+              "min": 0,
+              "avg": 0,
+              "max": 0
+            },
+            "cpu_avg_mhz": {
+              "min": 2459.0,
+              "avg": 3008.3,
+              "max": 3755.0
+            },
+            "mem_used_mib": {
+              "min": 22996,
+              "avg": 23035.8,
+              "max": 23070
+            },
+            "mem_avail_mib": {
+              "min": 7765,
+              "avg": 7799.2,
+              "max": 7839
+            },
+            "shmem_mib": {
+              "min": 3447,
+              "avg": 3447,
+              "max": 3447
+            },
+            "swap_used_mib": {
+              "min": 15900,
+              "avg": 15900,
+              "max": 15900
+            }
+          }
+        },
+        {
+          "rep": 2,
+          "wall_s": 11.499,
+          "ttft_s": 0.267,
+          "load_s": 0.001,
+          "prompt_eval_s": 0.247,
+          "eval_s": 11.23,
+          "prompt_tokens": 69,
+          "completion_tokens": 160,
+          "pp_tok_s": 279.08,
+          "tg_tok_s": 14.25,
+          "stream_chunks": 160,
+          "windows": [
+            {
+              "window": 1,
+              "t_start_s": 0.27,
+              "t_end_s": 3.07,
+              "chunks": 41,
+              "tok_s": 14.6
+            },
+            {
+              "window": 2,
+              "t_start_s": 3.07,
+              "t_end_s": 5.88,
+              "chunks": 40,
+              "tok_s": 14.25
+            },
+            {
+              "window": 3,
+              "t_start_s": 5.88,
+              "t_end_s": 8.69,
+              "chunks": 39,
+              "tok_s": 13.89
+            },
+            {
+              "window": 4,
+              "t_start_s": 8.69,
+              "t_end_s": 11.5,
+              "chunks": 40,
+              "tok_s": 14.25
+            }
+          ],
+          "done_reason": "length",
+          "response_len": 701,
+          "thinking_len": 0,
+          "preview": "To explain how Vulken 1.4-compliant drivers leverage unified memory on integrated GPUs (iGPUs) for Mixture-of-Experts (MoE) LLM decoding, we must look at the intersection of hardwa",
+          "node": "edge-node-1",
+          "measured_wall_s": 11.557,
+          "power": {
+            "sample_count": 12,
+            "avg_pkg_w": 40.39,
+            "peak_pkg_w": 41.34,
+            "avg_psys_w": 75.48,
+            "peak_psys_w": 76.94,
+            "apc_1500_min_pct": 75.0,
+            "apc_1500_max_pct": 76.0,
+            "per_node_pkg": {
+              "edge-node-1": {
+                "avg_w": 40.39,
+                "peak_w": 41.34
+              }
+            },
+            "per_node_psys": {
+              "edge-node-1": {
+                "avg_w": 75.48,
+                "peak_w": 76.94
+              }
+            }
+          },
+          "energy_pkg": {
+            "tok_s_per_w": 0.3528,
+            "joules_per_token_steady": 2.834,
+            "joules_per_token_wall": 2.917,
+            "wh_per_1000_tok_steady": 0.787,
+            "wh_per_1000_tok_wall": 0.81,
+            "energy_joules_wall": 466.8
+          },
+          "energy_psys": {
+            "tok_s_per_w": 0.1888,
+            "joules_per_token_steady": 5.297,
+            "joules_per_token_wall": 5.452,
+            "wh_per_1000_tok_steady": 1.471,
+            "wh_per_1000_tok_wall": 1.514,
+            "energy_joules_wall": 872.3
+          },
+          "telemetry_summary": {
+            "sample_count": 6,
+            "cpu_pkg_c": {
+              "min": 52.0,
+              "avg": 53.8,
+              "max": 55.0
+            },
+            "cpu_core_max_c": {
+              "min": 50.0,
+              "avg": 54.7,
+              "max": 56.0
+            },
+            "gpu_act_mhz": {
+              "min": 0,
+              "avg": 0,
+              "max": 0
+            },
+            "gpu_cur_mhz": {
+              "min": 0,
+              "avg": 0,
+              "max": 0
+            },
+            "cpu_avg_mhz": {
+              "min": 2267.0,
+              "avg": 2536.3,
+              "max": 2818.0
+            },
+            "mem_used_mib": {
+              "min": 23011,
+              "avg": 23029.5,
+              "max": 23065
+            },
+            "mem_avail_mib": {
+              "min": 7770,
+              "avg": 7805.5,
+              "max": 7824
+            },
+            "shmem_mib": {
+              "min": 3447,
+              "avg": 3447,
+              "max": 3447
+            },
+            "swap_used_mib": {
+              "min": 15900,
+              "avg": 15900,
+              "max": 15900
+            }
+          }
+        }
+      ],
+      "summary": {
+        "pp_tok_s": {
+          "median": 286.375,
+          "min": 279.08,
+          "max": 293.67,
+          "values": [
+            293.67,
+            279.08
+          ]
+        },
+        "tg_tok_s": {
+          "median": 14.27,
+          "min": 14.25,
+          "max": 14.29,
+          "values": [
+            14.29,
+            14.25
+          ]
+        },
+        "wall_s": {
+          "median": 11.533,
+          "min": 11.509,
+          "max": 11.557,
+          "values": [
+            11.509,
+            11.557
+          ]
+        },
+        "ttft_s": {
+          "median": 0.255,
+          "min": 0.243,
+          "max": 0.267,
+          "values": [
+            0.243,
+            0.267
+          ]
+        },
+        "avg_pkg_w": {
+          "median": 30.3,
+          "min": 20.21,
+          "max": 40.39,
+          "values": [
+            20.21,
+            40.39
+          ]
+        },
+        "avg_psys_w": {
+          "median": 62.37,
+          "min": 49.26,
+          "max": 75.48,
+          "values": [
+            49.26,
+            75.48
+          ]
+        },
+        "joules_per_tok_pkg_wall": {
+          "median": 2.1855,
+          "min": 1.454,
+          "max": 2.917,
+          "values": [
+            1.454,
+            2.917
+          ]
+        },
+        "wh_per_1000_tok_pkg_wall": {
+          "median": 0.607,
+          "min": 0.404,
+          "max": 0.81,
+          "values": [
+            0.404,
+            0.81
+          ]
+        },
+        "tok_s_per_w_pkg": {
+          "median": 0.5299,
+          "min": 0.3528,
+          "max": 0.7071,
+          "values": [
+            0.7071,
+            0.3528
+          ]
+        },
+        "joules_per_tok_psys_wall": {
+          "median": 4.4975,
+          "min": 3.543,
+          "max": 5.452,
+          "values": [
+            3.543,
+            5.452
+          ]
+        },
+        "wh_per_1000_tok_psys_wall": {
+          "median": 1.249,
+          "min": 0.984,
+          "max": 1.514,
+          "values": [
+            0.984,
+            1.514
+          ]
+        }
+      }
+    },
+    "cpu_qwen3_coder_30b_a3b": {
+      "backend": "ollama_cpu_only",
+      "model_tag": "qwen3-coder-30b-a3b-p1b",
+      "num_ctx": 4096,
+      "warmup": {
+        "node": "edge-node-1",
+        "error": "Traceback (most recent call last):\n  File \"<string>\", line 14, in <module>\n    with urllib.request.urlopen(req, timeout=timeout_s) as resp:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/urllib/request.py\", line 187, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/urllib/request.py\", line 493, in open\n    response = meth(req, response)\n  File \"/usr/lib/python3.14/urllib/request.py\", "
+      },
+      "ps_snapshot": "---PS---\nNAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL \n---API_PS---\n{\"models\":[]}\n---MEM---\n               total        used        free      shared  buff/cache   available\nMem:           30835        9556       19151        3447        6180       21279\nSwap:          15900       15900           0\n---RSS---\n   2196 38096 2714948 ollama\n1442280 39444 2567284 ollama\n---LOG_OFFLOAD---\nllama_kv_cache_iswa: creating non-SWA KV cache, size = 4096 cells\nllama_kv_cache: size =   42.50 MiB (  4096 cells,   5 layers,  1/1 seqs), K (q8_0):   21.25 MiB, V (q8_0):   21.25 MiB\nllama_kv_cache_iswa: creating     SWA KV cache, size = 1536 cells\nllama_kv_cache: size =  159.38 MiB (  1536 cells,  25 layers,  1/1 seqs), K (q8_0):   79.69 MiB, V (q8_0):   79.69 MiB\nsched_reserve:        CPU compute buffer size =   110.03 MiB\ncmn  common_init_: KV cache shifting is not supported for this context, disabling KV cache shifting\nllama_model_loader: - kv  22: qwen35moe.attention.layer_norm_rms_epsilon f32              = 0.000001\nprint_info: n_layer               = 40\nprint_info: n_layer_all           = 40\nload_tensors: loading model tensors, this can take a while... (load_mode = none)\nload_tensors:          CPU model buffer size =  5160.48 MiB\nload_tensors:   CPU_REPACK model buffer size = 15015.23 MiB",
+      "runs": [
+        {
+          "rep": 1,
+          "node": "edge-node-1",
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 14, in <module>\n    with urllib.request.urlopen(req, timeout=timeout_s) as resp:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/urllib/request.py\", line 187, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/urllib/request.py\", line 493, in open\n    response = meth(req, response)\n  File \"/usr/lib/python3.14/urllib/request.py\", ",
+          "measured_wall_s": 14.204,
+          "power": {
+            "sample_count": 15,
+            "avg_pkg_w": 20.46,
+            "peak_pkg_w": 27.71,
+            "avg_psys_w": 49.62,
+            "peak_psys_w": 57.53,
+            "apc_1500_min_pct": 76.0,
+            "apc_1500_max_pct": 76.0,
+            "per_node_pkg": {
+              "edge-node-1": {
+                "avg_w": 20.46,
+                "peak_w": 27.71
+              }
+            },
+            "per_node_psys": {
+              "edge-node-1": {
+                "avg_w": 49.62,
+                "peak_w": 57.53
+              }
+            }
+          },
+          "energy_pkg": {},
+          "energy_psys": {},
+          "telemetry_summary": {
+            "sample_count": 8,
+            "cpu_pkg_c": {
+              "min": 41.0,
+              "avg": 45.1,
+              "max": 49.0
+            },
+            "cpu_core_max_c": {
+              "min": 40.0,
+              "avg": 45.0,
+              "max": 50.0
+            },
+            "gpu_act_mhz": {
+              "min": 0,
+              "avg": 137.5,
+              "max": 1100
+            },
+            "gpu_cur_mhz": {
+              "min": 0,
+              "avg": 250,
+              "max": 2000
+            },
+            "cpu_avg_mhz": {
+              "min": 1492.0,
+              "avg": 2365.6,
+              "max": 4001.0
+            },
+            "mem_used_mib": {
+              "min": 9518,
+              "avg": 16613.2,
+              "max": 25851
+            },
+            "mem_avail_mib": {
+              "min": 4984,
+              "avg": 14221.8,
+              "max": 21317
+            },
+            "shmem_mib": {
+              "min": 3447,
+              "avg": 3447,
+              "max": 3447
+            },
+            "swap_used_mib": {
+              "min": 15900,
+              "avg": 15900,
+              "max": 15900
+            }
+          }
+        },
+        {
+          "rep": 2,
+          "node": "edge-node-1",
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 14, in <module>\n    with urllib.request.urlopen(req, timeout=timeout_s) as resp:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/urllib/request.py\", line 187, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/urllib/request.py\", line 493, in open\n    response = meth(req, response)\n  File \"/usr/lib/python3.14/urllib/request.py\", ",
+          "measured_wall_s": 17.0,
+          "power": {
+            "sample_count": 17,
+            "avg_pkg_w": 19.02,
+            "peak_pkg_w": 19.58,
+            "avg_psys_w": 47.66,
+            "peak_psys_w": 48.89,
+            "apc_1500_min_pct": 75.0,
+            "apc_1500_max_pct": 75.0,
+            "per_node_pkg": {
+              "edge-node-1": {
+                "avg_w": 19.02,
+                "peak_w": 19.58
+              }
+            },
+            "per_node_psys": {
+              "edge-node-1": {
+                "avg_w": 47.66,
+                "peak_w": 48.89
+              }
+            }
+          },
+          "energy_pkg": {},
+          "energy_psys": {},
+          "telemetry_summary": {
+            "sample_count": 9,
+            "cpu_pkg_c": {
+              "min": 40.0,
+              "avg": 46.6,
+              "max": 50.0
+            },
+            "cpu_core_max_c": {
+              "min": 40.0,
+              "avg": 46.2,
+              "max": 50.0
+            },
+            "gpu_act_mhz": {
+              "min": 0,
+              "avg": 127.8,
+              "max": 1150
+            },
+            "gpu_cur_mhz": {
+              "min": 0,
+              "avg": 222.2,
+              "max": 2000
+            },
+            "cpu_avg_mhz": {
+              "min": 1618.0,
+              "avg": 2092.2,
+              "max": 2714.0
+            },
+            "mem_used_mib": {
+              "min": 9534,
+              "avg": 18820.3,
+              "max": 26297
+            },
+            "mem_avail_mib": {
+              "min": 4538,
+              "avg": 12014.7,
+              "max": 21301
+            },
+            "shmem_mib": {
+              "min": 3447,
+              "avg": 3447,
+              "max": 3447
+            },
+            "swap_used_mib": {
+              "min": 15900,
+              "avg": 15900,
+              "max": 15900
+            }
+          }
+        }
+      ],
+      "summary": {
+        "pp_tok_s": null,
+        "tg_tok_s": null,
+        "wall_s": null,
+        "ttft_s": null,
+        "avg_pkg_w": {
+          "median": 19.74,
+          "min": 19.02,
+          "max": 20.46,
+          "values": [
+            20.46,
+            19.02
+          ]
+        },
+        "avg_psys_w": {
+          "median": 48.64,
+          "min": 47.66,
+          "max": 49.62,
+          "values": [
+            49.62,
+            47.66
+          ]
+        },
+        "joules_per_tok_pkg_wall": null,
+        "wh_per_1000_tok_pkg_wall": null,
+        "tok_s_per_w_pkg": null,
+        "joules_per_tok_psys_wall": null,
+        "wh_per_1000_tok_psys_wall": null
+      }
+    }
+  },
+  "magnitude_0_3_43_reference": {
+    "source_receipt": "turing_receipts/m3_arc_vulkan_swarm.json",
+    "timestamp_utc": "2026-12-20T04:57:47Z",
+    "engine": "magnitude-inference 0.3.43 (Vulkan 1.4.354)",
+    "model": "local:gemma-4-26b-a4b-it-ultra-uncensored-heretic-q3_k_l:21998d43485e",
+    "note": "Prior empirical receipt on edge-node-1; whole_bank_short=1.37 GB in 13:39Z log; 0.56 pp / 3.28 tg tok/s.",
+    "pp_tok_s": 0.56,
+    "tg_tok_s": 3.28,
+    "wall_s": 195.884,
+    "prompt_tokens": 63,
+    "completion_tokens": 160,
+    "avg_watts": 16.15,
+    "peak_watts": 22.94,
+    "tg_per_watt": 0.203,
+    "joules_per_token_steady": 4.924,
+    "joules_per_token_wall": 19.772,
+    "wh_per_1000_tok_steady": 1.368,
+    "wh_per_1000_tok_wall": 5.492
+  },
+  "comparisons": {
+    "gemma4_26b": {
+      "vulkan_vs_cpu_tg_ratio": 0.385,
+      "vulkan_vs_cpu_pp_ratio": 0.492,
+      "vulkan_vs_cpu_tpw_pkg_ratio": 0.477,
+      "vulkan_vs_cpu_jtok_psys_ratio": 2.212
+    },
+    "gemma4_26b_vulkan_vs_magnitude": {
+      "ollama_vk_vs_mag_tg_ratio": 1.674,
+      "ollama_vk_vs_mag_pp_ratio": 251.634,
+      "ollama_vk_vs_mag_tpw_ratio": 1.246
+    }
+  }
+}

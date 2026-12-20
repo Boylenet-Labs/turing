@@ -1,0 +1,38 @@
+{
+  "cold_idle": {
+    "pkg_w": 10.93,
+    "psys_w": 32.43,
+    "apc_pct": 79.0
+  },
+  "cpu_qwen35_diag": {
+    "result": {
+      "ok": false,
+      "http_code": 500,
+      "error_body": "{\"error\":\"llama-server process has terminated: signal: killed\"}",
+      "wall_s": 14.068
+    },
+    "log_tail": "print_info: ssm_d_conv            = 4\nprint_info: ssm_d_inner           = 4096\nprint_info: ssm_d_state           = 128\nprint_info: ssm_dt_rank           = 32\nprint_info: ssm_n_group           = 16\nprint_info: ssm_dt_b_c_rms        = 0\nprint_info: model type            = 35B.A3B\nprint_info: model params          = 34.66 B\nprint_info: general.name          = Huihui Qwen3.6 35B A3B Claude 4.7 Opus Abliterated\nprint_info: vocab type            = BPE\nprint_info: n_vocab               = 248320\nprint_info: n_merges              = 247587\nprint_info: BOS token             = 248044 '<|endoftext|>'\nprint_info: EOS token             = 248046 '<|im_end|>'\nprint_info: EOT token             = 248046 '<|im_end|>'\nprint_info: PAD token             = 248055 '<|vision_pad|>'\nprint_info: LF token              = 198 '\u010a'\nprint_info: FIM PRE token         = 248060 '<|fim_prefix|>'\nprint_info: FIM SUF token         = 248062 '<|fim_suffix|>'\nprint_info: FIM MID token         = 248061 '<|fim_middle|>'\nprint_info: FIM PAD token         = 248063 '<|fim_pad|>'\nprint_info: FIM REP token         = 248064 '<|repo_name|>'\nprint_info: FIM SEP token         = 248065 '<|file_sep|>'\nprint_info: EOG token             = 248044 '<|endoftext|>'\nprint_info: EOG token             = 248046 '<|im_end|>'\nprint_info: EOG token             = 248063 '<|fim_pad|>'\nprint_info: EOG token             = 248064 '<|repo_name|>'\nprint_info: EOG token             = 248065 '<|file_sep|>'\nprint_info: max token length      = 256\nload_tensors: loading model tensors, this can take a while... (load_mode = none)\nload_tensors:          CPU model buffer size =  5160.48 MiB\nload_tensors:   CPU_REPACK model buffer size = 15015.23 MiB\ntime=2026-12-20T14:46:10.158Z level=INFO source=llama_server.go:1455 msg=\"waiting for llama-server to become available\" status=\"llm server not responding\"\ntime=2026-12-20T14:46:10.408Z level=INFO source=sched.go:684 msg=\"Load failed\" model=<ollama-workdir>/blobs/sha256-5201dac2f3833fb5d4a6e84091ecb2c4ecd850875a76229e3c54237de60373d3 error=\"llama-server process has terminated: signal: killed\"\n[GIN] 2026/12/20 - 14:46:10 | 500 |   14.05s |       127.0.0.1 | POST     \"/api/generate\"\n"
+  },
+  "cpu_gemma4_sustained": {
+    "result": {
+      "ok": true,
+      "wall_s": 49.123,
+      "load_s": 0.001,
+      "prompt_tokens": 76,
+      "completion_tokens": 640,
+      "pp_tok_s": 43.86,
+      "tg_tok_s": 13.51,
+      "done_reason": "length",
+      "preview": "# Engineering Monograph: Unified-Memory Sparse MoE Inference on Intel Arrow Lake via Vulken 1.4/Mesa ANV\n\n**Date:** May "
+    },
+    "measured_wall_s": 49.19,
+    "samples": 50,
+    "avg_pkg_w_all": 38.06,
+    "avg_pkg_w_steady_half2": 43.78,
+    "peak_pkg_w": 44.57,
+    "avg_psys_w_all": 74.87,
+    "avg_psys_w_steady_half2": 82.45,
+    "peak_psys_w": 84.64,
+    "end_temp_and_mem": "52000\n               total        used        free      shared  buff/cache   available\nMem:           30835       22671         836        3447       11234        8164\nSwap:          15900       15900           0"
+  }
+}
