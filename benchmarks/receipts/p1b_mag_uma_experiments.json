@@ -1,0 +1,146 @@
+{
+  "timestamp_utc": "2026-12-20T14:54:29Z",
+  "cases": [
+    {
+      "name": "clamp_16gib_host_and_vram",
+      "config": {
+        "host": {
+          "maxBytes": 17179869184
+        },
+        "vram": {
+          "maxBytes": 17179869184
+        }
+      },
+      "apc_pct_start": 84.0,
+      "fence_before": 13,
+      "effective_limits_get": {
+        "host": {
+          "maxBytes": 17179869184
+        }
+      },
+      "model_id": "local:gemma-4-26b-a4b-it-ultra-uncensored-heretic-q3_k_l:21998d43485e",
+      "query_result": {
+        "ok": false,
+        "http_code": 500,
+        "wall_s": 70.951,
+        "error_body": "{\"error\":{\"message\":\"device lost: failed to tune attention_prefill_k8v4 on native (vulkan) with A=bf16;codec=CodecSpec { key: Affine { bits: 8, group: 32, scale_dtype: F16 }, key_width: 512, value: Own { codec: Affine { bits: 4, group: 32, scale_dtype: F16 }, width: 512 }, packing: 1 }: the all-defaults configuration is unusable: Measurement { point: \\\"m512-c4096\\\", detail: \\\"device lost: vkGetQueryPoolResults: timestamp queries 2..4 remained VK_NOT_READY for 50ms after submission completion (possible GPU ring reset / device loss)\\\" }\",\"type\":\"server_error\",\"param\":\"model\",\"code\":\"device_lost\""
+      },
+      "fence_after": 14,
+      "new_fence_timeouts": 1,
+      "key_logs": [
+        "2026-12-20T14:48:29.060839Z  INFO tokio-rt-worker http.request{http.request.method=GET http.route=\"/api/v1/hardware/memory-limits\" url.path=\"/api/v1/hardware/memory-limits\" network.protocol.version=HTTP/1.1}: tower_http::trace::on_response: finished processing request latency=0 ms status=200",
+        "2026-12-20T14:48:31.350210Z  INFO tokio-rt-worker magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(17179869184) whole_bank_bytes=Some(17611692559) whole_bank_short=Some(431823375) whole_bank_limiting=Some(Allocation) whole_bank_terms=weights 14634394985 (13638318357 in device storage), state 780597440 (startup 115407040), graph pools 320156140 at 128 chain places, recorded graphs 730800 device and 806617088 upload, prepared 1586234896, process 458730864, qualification 624956928, target import 605552640, head import 0, component import 0, host 610465238, allocation 17611692559 resident_bytes=Some(16233410650) resident_short=None resident_limiting=None resident_terms=weights 14089713388 (14089713388 in device storage), state 780597440 (startup 115407040), graph pools 320156124 at 1 chain places, recorded graphs 514672 device and 106954752 upload, prepared 852795460, process 425169908, qualification 624956928, target import 605552640, head import 0, component import 0, host 510304362, allocation 16233410650 graph_pricing=Measured(Chunked { launch: 16, chunk: 262144 }) form=Some(Resident)",
+        "2026-12-20T14:48:32.308462Z  INFO inference-worker-stderr-3612131 magnitude_service_server::residency::worker: inference worker worker.pid=3612131 2026-12-20T14:48:32.308405Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(17179869184) whole_bank_bytes=Some(17611692559) whole_bank_short=Some(431823375) whole_bank_limiting=Some(Allocation) whole_bank_terms=weights 14634394985 (13638318357 in device storage), state 780597440 (startup 115407040), graph pools 320156140 at 128 chain places, recorded graphs 730800 device and 806617088 upload, prepared 1586234896, process 458730864, qualification 624956928, target import 605552640, head import 0, component import 0, host 610465238, allocation 17611692559 resident_bytes=Some(16233410650) resident_short=None resident_limiting=None resident_terms=weights 14089713388 (14089713388 in device storage), state 780597440 (startup 115407040), graph pools 320156124 at 1 chain places, recorded graphs 514672 device and 106954752 upload, prepared 852795460, process 425169908, qualification 624956928, target import 605552640, head import 0, component import 0, host 510304362, allocation 16233410650 graph_pricing=Measured(Chunked { launch: 16, chunk: 262144 }) form=Some(Resident)",
+        "2026-12-20T14:49:40.040035Z  WARN inference-worker-stderr-3612131 magnitude_service_server::residency::worker: inference worker worker.pid=3612131 inference worker ended: LoadFailed(DeviceLost { reason: \"failed to tune attention_prefill_k8v4 on native (vulkan) with A=bf16;codec=CodecSpec { key: Affine { bits: 8, group: 32, scale_dtype: F16 }, key_width: 512, value: Own { codec: Affine { bits: 4, group: 32, scale_dtype: F16 }, width: 512 }, packing: 1 }: the all-defaults configuration is unusable: Measurement { point: \\\"m512-c4096\\\", detail: \\\"device lost: vkGetQueryPoolResults: timestamp queries 2..4 remained VK_NOT_READY for 50ms after submission completion (possible GPU ring reset / device loss)\\\" }\" })",
+        "2026-12-20T14:49:40.060771Z  INFO                 tokio-rt-worker magnitude_service_server::residency: model residency terminalized instance model.id=local:gemma-4-26b-a4b-it-ultra-uncensored-heretic-q3_k_l:21998d43485e model.instance.id=instance-standalone-1 residency.state=\"vacant\" model.instance.lifecycle=Failed { failure: Operation { code: \"device_lost\", message: \"device lost: failed to tune attention_prefill_k8v4 on native (vulkan) with A=bf16;codec=CodecSpec { key: Affine { bits: 8, group: 32, scale_dtype: F16 }, key_width: 512, value: Own { codec: Affine { bits: 4, group: 32, scale_dtype: F16 }, width: 512 }, packing: 1 }: the all-defaults configuration is unusable: Measurement { point: \\\"m512-c4096\\\", detail: \\\"device lost: vkGetQueryPoolResults: timestamp queries 2..4 remained VK_NOT_READY for 50ms after submission completion (possible GPU ring reset / device loss)\\\" }\", retryable: true } } residency.revision=15",
+        "2026-12-20T14:49:40.060799Z ERROR                 tokio-rt-worker http.request{http.request.method=POST http.route=\"/v1/chat/completions\" url.path=\"/v1/chat/completions\" network.protocol.version=HTTP/1.1}:serving.chat_completions{completion.id=\"chatcmpl-icn-1\" model.id=\"local:gemma-4-26b-a4b-it-ultra-uncensored-heretic-q3_k_l:21998d43485e\"}: magnitude_serving::chat: error=ApiError { status: 500, body: ApiErrorBody { message: \"device lost: failed to tune attention_prefill_k8v4 on native (vulkan) with A=bf16;codec=CodecSpec { key: Affine { bits: 8, group: 32, scale_dtype: F16 }, key_width: 512, value: Own { codec: Affine { bits: 4, group: 32, scale_dtype: F16 }, width: 512 }, packing: 1 }: the all-defaults configuration is unusable: Measurement { point: \\\"m512-c4096\\\", detail: \\\"device lost: vkGetQueryPoolResults: timestamp queries 2..4 remained VK_NOT_READY for 50ms after submission completion (possible GPU ring reset / device loss)\\\" }\", type: \"server_error\", param: Some(\"model\"), code: \"device_lost\", retryable: true } }"
+      ]
+    },
+    {
+      "name": "clamp_14gib_host_and_vram",
+      "config": {
+        "host": {
+          "maxBytes": 15032385536
+        },
+        "vram": {
+          "maxBytes": 15032385536
+        }
+      },
+      "apc_pct_start": 79.0,
+      "fence_before": 14,
+      "effective_limits_get": {
+        "host": {
+          "maxBytes": 15032385536
+        }
+      },
+      "model_id": "local:gemma-4-26b-a4b-it-ultra-uncensored-heretic-q3_k_l:21998d43485e",
+      "query_result": {
+        "ok": true,
+        "wall_s": 173.229,
+        "usage": {
+          "prompt_tokens": 24,
+          "completion_tokens": 27,
+          "total_tokens": 51,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 24,
+          "prompt_ms": 87101.121548,
+          "time_to_first_token_ms": 87116.501909,
+          "prompt_per_token_ms": 3629.213397833333,
+          "prompt_per_second": 0.27554180214285756,
+          "predicted_n": 27,
+          "predicted_ms": 7139.664033,
+          "predicted_per_token_ms": 274.6024628076923,
+          "predicted_per_second": 3.6416279365284248,
+          "sampler_ms": 0.0,
+          "parser_ms": 2.158604
+        },
+        "finish_reason": "stop",
+        "preview": "Unified memory is a shared memory architecture where the CPU and GPU access the same pool of data without needing to copy it between them."
+      },
+      "fence_after": 14,
+      "new_fence_timeouts": 0,
+      "key_logs": [
+        "2026-12-20T14:49:44.433776Z  INFO tokio-rt-worker http.request{http.request.method=GET http.route=\"/api/v1/hardware/memory-limits\" url.path=\"/api/v1/hardware/memory-limits\" network.protocol.version=HTTP/1.1}: tower_http::trace::on_response: finished processing request latency=0 ms status=200",
+        "2026-12-20T14:49:46.165721Z  INFO tokio-rt-worker magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(15032385536) whole_bank_bytes=Some(19848142063) whole_bank_short=Some(4815756527) whole_bank_limiting=Some(Allocation) whole_bank_terms=weights 14970871145 (13638318357 in device storage), state 2684282400 (startup 207021600), graph pools 320156140 at 512 chain places, recorded graphs 689200 device and 802947072 upload, prepared 1582523280, process 458730864, qualification 624956928, target import 605552640, head import 0, component import 0, host 610465238, allocation 19848142063 resident_bytes=Some(18061294394) resident_short=Some(3655258255) resident_limiting=Some(Allocation) resident_terms=weights 14089713388 (14089713388 in device storage), state 2684282400 (startup 207021600), graph pools 320156124 at 1 chain places, recorded graphs 473072 device and 103284736 upload, prepared 776994244, process 353080308, qualification 624956928, target import 605552640, head import 0, component import 0, host 510304362, allocation 18061294394 graph_pricing=Measured(Chunked { launch: 16, chunk: 262144 }) form=None",
+        "2026-12-20T14:51:02.999592Z  INFO inference-worker-stderr-3614883 magnitude_service_server::residency::worker: inference worker worker.pid=3614883 2026-12-20T14:51:02.999572Z  INFO magnitude_engine::execution: load memory record={\"host\":{\"total_bytes\":32333737984,\"supply_bytes\":19252490240,\"free_beyond_target_bytes\":16668368896,\"clean_cache_bytes\":2545463296,\"cold_reclaimable_bytes\":38658048},\"moment\":\"loaded\",\"footprint_bytes\":446443520,\"malloc_live_bytes\":317776624,\"graphics_bytes\":0,\"mapped_bytes\":245714944,\"rest_bytes\":128666896,\"device_allocated_bytes\":13559914496,\"device_room_bytes\":10847498240,\"host_large_page_bytes\":0,\"host_small_page_bytes\":0,\"peak_footprint_bytes\":848924672,\"charge\":{\"allocated\":13559914496,\"weights\":12700369072,\"state\":165733920,\"graphs\":1307112408,\"programs\":4,\"owned_features\":0}}"
+      ]
+    },
+    {
+      "name": "clamp_14gib_device_only",
+      "config": {
+        "devices": {
+          "vulkan:8680677d-0600-0000-0002-000000000000": {
+            "maxBytes": 15032385536
+          }
+        }
+      },
+      "apc_pct_start": 74.0,
+      "fence_before": 14,
+      "effective_limits_get": {},
+      "model_id": "local:gemma-4-26b-a4b-it-ultra-uncensored-heretic-q3_k_l:21998d43485e",
+      "query_result": {
+        "ok": true,
+        "wall_s": 104.905,
+        "usage": {
+          "prompt_tokens": 24,
+          "completion_tokens": 32,
+          "total_tokens": 56,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 24,
+          "prompt_ms": 46819.479741,
+          "time_to_first_token_ms": 46823.1447,
+          "prompt_per_token_ms": 1950.811655875,
+          "prompt_per_second": 0.5126071484084243,
+          "predicted_n": 32,
+          "predicted_ms": 6545.00602,
+          "predicted_per_token_ms": 211.1292264516129,
+          "predicted_per_second": 4.736435674049999,
+          "sampler_ms": 0.0,
+          "parser_ms": 0.373281
+        },
+        "finish_reason": "length",
+        "preview": "<pad>\ud819\uddd7\ud819\uddd7\ud819\uddd7\ud819\uddd7\ud819\uddd7\ud819\uddd7\ud819\uddd7\ufffd"
+      },
+      "fence_after": 18,
+      "new_fence_timeouts": 4,
+      "key_logs": [
+        "2026-12-20T14:52:42.130112Z  INFO tokio-rt-worker http.request{http.request.method=GET http.route=\"/api/v1/hardware/memory-limits\" url.path=\"/api/v1/hardware/memory-limits\" network.protocol.version=HTTP/1.1}: tower_http::trace::on_response: finished processing request latency=0 ms status=200",
+        "2026-12-20T14:52:43.760701Z  INFO tokio-rt-worker magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(20852181312) whole_bank_bytes=Some(19863855375) whole_bank_short=None whole_bank_limiting=None whole_bank_terms=weights 14970871145 (13638318357 in device storage), state 2684620160 (startup 207359360), graph pools 320156140 at 512 chain places, recorded graphs 860400 device and 818151424 upload, prepared 1597898832, process 458730864, qualification 624956928, target import 605552640, head import 0, component import 0, host 610465238, allocation 19863855375 resident_bytes=None resident_short=None resident_limiting=None resident_terms=none graph_pricing=Measured(Chunked { launch: 16, chunk: 262144 }) form=Some(Bank)",
+        "2026-12-20T14:52:43.978206Z  WARN                 tokio-rt-worker magnitude_service_server::assessment::assessor: engine model assessment failed target.id=bundle_4989ddf847518aff541022babe14226beeab4142c361831bf6f536588b07eae3 error=assessment graph construction failed: target graph topology (RowForm { attention_decode: false, attention_prepared_append: false, recurrent_chunked: true, routed_decode: false }, false, false, Run(Front), 2) of block 2 (untapped: false) has no certified layout",
+        "2026-12-20T14:52:44.192522Z  WARN                 tokio-rt-worker magnitude_service_server::assessment::assessor: engine model assessment failed target.id=bundle_0d8f451f43502e136dad0377897326cf63680471930d0205bd27d7050d191135 error=assessment graph construction failed: target graph topology (RowForm { attention_decode: false, attention_prepared_append: false, recurrent_chunked: true, routed_decode: false }, false, false, Run(Front), 2) of block 2 (untapped: false) has no certified layout",
+        "2026-12-20T14:52:44.274972Z  INFO inference-worker-stderr-3617999 magnitude_service_server::residency::worker: inference worker worker.pid=3617999 2026-12-20T14:52:44.261843Z  INFO magnitude_executor::planning::execution_plan: the load's experts are placed budget_available=Some(19615689024) whole_bank_bytes=Some(19863855375) whole_bank_short=Some(248166351) whole_bank_limiting=Some(Allocation) whole_bank_terms=weights 14970871145 (13638318357 in device storage), state 2684620160 (startup 207359360), graph pools 320156140 at 512 chain places, recorded graphs 860400 device and 818151424 upload, prepared 1597898832, process 458730864, qualification 624956928, target import 605552640, head import 0, component import 0, host 610465238, allocation 19863855375 resident_bytes=Some(18149097306) resident_short=None resident_limiting=None resident_terms=weights 14089713388 (14089713388 in device storage), state 2684620160 (startup 207359360), graph pools 320156124 at 1 chain places, recorded graphs 644272 device and 118489088 upload, prepared 864459396, process 425169908, qualification 624956928, target import 605552640, head import 0, component import 0, host 510304362, allocation 18149097306 graph_pricing=Measured(Chunked { launch: 16, chunk: 262144 }) form=Some(Resident)",
+        "2026-12-20T14:53:33.316937Z  INFO inference-worker-stderr-3617999 magnitude_service_server::residency::worker: inference worker worker.pid=3617999 2026-12-20T14:53:33.316919Z  INFO magnitude_engine::execution: load memory record={\"host\":{\"total_bytes\":32333737984,\"supply_bytes\":8611065856,\"free_beyond_target_bytes\":6210805760,\"clean_cache_bytes\":2361241600,\"cold_reclaimable_bytes\":39018496},\"moment\":\"loaded\",\"footprint_bytes\":436858880,\"malloc_live_bytes\":303029008,\"graphics_bytes\":0,\"mapped_bytes\":243445760,\"rest_bytes\":133829872,\"device_allocated_bytes\":14928351232,\"device_room_bytes\":8650891264,\"host_large_page_bytes\":0,\"host_small_page_bytes\":0,\"peak_footprint_bytes\":901488640,\"charge\":{\"allocated\":14928023552,\"weights\":14089713388,\"state\":166091200,\"graphs\":436827852,\"programs\":4,\"owned_features\":0}}"
+      ]
+    }
+  ]
+}

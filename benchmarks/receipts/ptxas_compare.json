@@ -1,0 +1,596 @@
+{
+  "upstream_so_sha256": "02c22753b8130f84dc0ba04ee8e2658557f624d33e38353816f1b2bc55ea28eb",
+  "patched_so_sha256": "06a11601662f66e086ac14c91dc5f43423e6896758e4195eab15905da49bd1c7",
+  "upstream_ptxas": {
+    "flash_fwd_kernel_d64_M128_N128_w8_c1_e0": {
+      "regs": 254,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_fwd_kernel_d64_M128_N128_w8_c1_e1": {
+      "regs": 254,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_fwd_kernel_d128_M128_N64_w8_c0_e0": {
+      "regs": 210,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_fwd_kernel_d128_M128_N64_w8_c0_e1": {
+      "regs": 222,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_fwd_kernel_d128_M128_N64_w8_c1_e0": {
+      "regs": 222,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_fwd_kernel_d128_M128_N64_w8_c1_e1": {
+      "regs": 242,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c0_e0": {
+      "regs": 167,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c0_e1": {
+      "regs": 168,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c0_e0": {
+      "regs": 155,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c0_e1": {
+      "regs": 153,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dot_do_o_kernel_d64_M64_N64_w8_c0": {
+      "regs": 16,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c1_e0": {
+      "regs": 168,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c1_e1": {
+      "regs": 168,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c1_e0": {
+      "regs": 128,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c1_e1": {
+      "regs": 149,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dot_do_o_kernel_d64_M64_N64_w8_c1": {
+      "regs": 16,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c0_e0": {
+      "regs": 196,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c0_e1": {
+      "regs": 206,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c0_e0": {
+      "regs": 156,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c0_e1": {
+      "regs": 158,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dot_do_o_kernel_d128_M64_N64_w8_c0": {
+      "regs": 20,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c1_e0": {
+      "regs": 200,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c1_e1": {
+      "regs": 206,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c1_e0": {
+      "regs": 168,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c1_e1": {
+      "regs": 167,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dot_do_o_kernel_d128_M64_N64_w8_c1": {
+      "regs": 20,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c0_e0": {
+      "regs": 168,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c0_e1": {
+      "regs": 168,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c0_e0": {
+      "regs": 142,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c0_e1": {
+      "regs": 156,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dot_do_o_kernel_d96_M64_N64_w8_c0": {
+      "regs": 18,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c1_e0": {
+      "regs": 170,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c1_e1": {
+      "regs": 168,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c1_e0": {
+      "regs": 141,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c1_e1": {
+      "regs": 150,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dot_do_o_kernel_d96_M64_N64_w8_c1": {
+      "regs": 18,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_fwd_kernel_d64_M128_N128_w8_c0_e0": {
+      "regs": 238,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_fwd_kernel_d64_M128_N128_w8_c0_e1": {
+      "regs": 236,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_fwd_kernel_d96_M128_N64_w8_c1_e0": {
+      "regs": 222,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_fwd_kernel_d96_M128_N64_w8_c1_e1": {
+      "regs": 214,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_fwd_kernel_d96_M128_N64_w8_c0_e0": {
+      "regs": 178,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_fwd_kernel_d96_M128_N64_w8_c0_e1": {
+      "regs": 176,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    }
+  },
+  "patched_ptxas": {
+    "flash_fwd_kernel_d64_M128_N128_w8_c1_e0": {
+      "regs": 254,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_fwd_kernel_d64_M128_N128_w8_c1_e1": {
+      "regs": 254,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_fwd_kernel_d128_M128_N64_w8_c0_e0": {
+      "regs": 212,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_fwd_kernel_d128_M128_N64_w8_c0_e1": {
+      "regs": 222,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_fwd_kernel_d128_M128_N64_w8_c1_e0": {
+      "regs": 228,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_fwd_kernel_d128_M128_N64_w8_c1_e1": {
+      "regs": 240,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c0_e0": {
+      "regs": 167,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c0_e1": {
+      "regs": 168,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c0_e0": {
+      "regs": 155,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c0_e1": {
+      "regs": 153,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dot_do_o_kernel_d64_M64_N64_w8_c0": {
+      "regs": 16,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c1_e0": {
+      "regs": 168,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c1_e1": {
+      "regs": 168,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c1_e0": {
+      "regs": 128,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi64ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d64_M64_N64_w8_c1_e1": {
+      "regs": 149,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dot_do_o_kernel_d64_M64_N64_w8_c1": {
+      "regs": 16,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c0_e0": {
+      "regs": 168,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c0_e1": {
+      "regs": 168,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c0_e0": {
+      "regs": 142,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c0_e1": {
+      "regs": 156,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dot_do_o_kernel_d96_M64_N64_w8_c0": {
+      "regs": 18,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c0_e0": {
+      "regs": 196,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c0_e1": {
+      "regs": 206,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c0_e0": {
+      "regs": 156,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c0_e1": {
+      "regs": 158,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dot_do_o_kernel_d128_M64_N64_w8_c0": {
+      "regs": 20,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c1_e0": {
+      "regs": 200,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c1_e1": {
+      "regs": 206,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c1_e0": {
+      "regs": 168,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi128ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d128_M64_N64_w8_c1_e1": {
+      "regs": 167,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dot_do_o_kernel_d128_M64_N64_w8_c1": {
+      "regs": 20,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c1_e0": {
+      "regs": 170,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dk_dv_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c1_e1": {
+      "regs": 168,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c1_e0": {
+      "regs": 141,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dq_kernelI23Flash_bwd_kernel_traitsILi96ELi64ELi64ELi8EN7cutlass6half_tE19Flash_kernel_d96_M64_N64_w8_c1_e1": {
+      "regs": 150,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_bwd_dot_do_o_kernel_d96_M64_N64_w8_c1": {
+      "regs": 18,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_fwd_kernel_d64_M128_N128_w8_c0_e0": {
+      "regs": 238,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_fwd_kernel_d64_M128_N128_w8_c0_e1": {
+      "regs": 234,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_fwd_kernel_d96_M128_N64_w8_c1_e0": {
+      "regs": 230,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_fwd_kernel_d96_M128_N64_w8_c1_e1": {
+      "regs": 214,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_fwd_kernel_d96_M128_N64_w8_c0_e0": {
+      "regs": 178,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "flash_fwd_kernel_d96_M128_N64_w8_c0_e1": {
+      "regs": 176,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    }
+  }
+}

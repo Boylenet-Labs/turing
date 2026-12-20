@@ -1,0 +1,229 @@
+{
+  "engine": "vLLM (vllm serve + concurrent SSE client)",
+  "host_tag": "t4",
+  "timestamp_utc": "2026-12-20T17:25:45Z",
+  "gpu_initial": {
+    "name": "Tesla T4",
+    "mem_total_mib": 15360.0,
+    "mem_used_mib": 3.0,
+    "mem_free_mib": 15093.0,
+    "temp_c": 65.0,
+    "power_w": 10.98,
+    "clock_sm_mhz": 300.0,
+    "clock_mem_mhz": 405.0,
+    "throttle_hex": "0x0000000000000001"
+  },
+  "versions": {
+    "vllm": "0.35.0",
+    "flashinfer_python": "0.7.6.post1",
+    "torch": "2.14.0+cu130",
+    "cuda": "13.0"
+  },
+  "model": "Qwen/Qwen3-1.7B",
+  "input_len": 512,
+  "output_len": 64,
+  "concurrencies": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "variants": {
+    "fp16_auto": {
+      "variant": "fp16_auto",
+      "serve_cmd": "<bench-workdir>/venv-vllm/bin/vllm serve <bench-workdir>/models/Qwen3-1.7B --served-model-name Qwen3-1.7B --dtype float16 --max-model-len 2048 --max-num-seqs 16 --gpu-memory-utilization 0.80 --no-enable-prefix-caching --kv-cache-dtype auto --host 127.0.0.1 --port 8000",
+      "concurrency_runs": {
+        "1": {
+          "status": "OK",
+          "concurrency": 1,
+          "completed": 1,
+          "wall_s": 2.05,
+          "total_input_tokens": 495,
+          "total_output_tokens": 64,
+          "output_throughput_tok_s": 31.2,
+          "total_throughput_tok_s": 272.6,
+          "ttft_p50_ms": 222.163,
+          "ttft_p95_ms": 222.163,
+          "ttft_p99_ms": 222.163,
+          "tpot_p50_ms": 28.993,
+          "tpot_p95_ms": 28.993,
+          "tpot_p99_ms": 28.993,
+          "itl_p50_ms": 28.466,
+          "itl_p95_ms": 36.269,
+          "itl_p99_ms": 57.828,
+          "telemetry": {
+            "n_samples": 7,
+            "peak_vram_mib": 11809.0,
+            "peak_vram_gib": 11.5322,
+            "min_temp_c": 72.0,
+            "max_temp_c": 74.0,
+            "avg_power_w": 60.79,
+            "max_power_w": 65.26,
+            "avg_clock_sm_mhz": 507.9,
+            "avg_clock_mem_mhz": 5000.0,
+            "throttle_states": [
+              "0x0000000000000000",
+              "0x0000000000000004"
+            ]
+          }
+        },
+        "2": {
+          "status": "OK",
+          "concurrency": 2,
+          "completed": 2,
+          "wall_s": 1.755,
+          "total_input_tokens": 988,
+          "total_output_tokens": 128,
+          "output_throughput_tok_s": 72.9,
+          "total_throughput_tok_s": 635.9,
+          "ttft_p50_ms": 305.06,
+          "ttft_p95_ms": 375.462,
+          "ttft_p99_ms": 381.72,
+          "tpot_p50_ms": 22.859,
+          "tpot_p95_ms": 23.846,
+          "tpot_p99_ms": 23.933,
+          "itl_p50_ms": 21.739,
+          "itl_p95_ms": 23.973,
+          "itl_p99_ms": 24.618,
+          "telemetry": {
+            "n_samples": 7,
+            "peak_vram_mib": 11809.0,
+            "peak_vram_gib": 11.5322,
+            "min_temp_c": 73.0,
+            "max_temp_c": 75.0,
+            "avg_power_w": 54.34,
+            "max_power_w": 61.18,
+            "avg_clock_sm_mhz": 887.1,
+            "avg_clock_mem_mhz": 5000.0,
+            "throttle_states": [
+              "0x0000000000000000",
+              "0x0000000000000004"
+            ]
+          }
+        },
+        "4": {
+          "status": "OK",
+          "concurrency": 4,
+          "completed": 4,
+          "wall_s": 2.21,
+          "total_input_tokens": 1978,
+          "total_output_tokens": 256,
+          "output_throughput_tok_s": 115.8,
+          "total_throughput_tok_s": 1010.9,
+          "ttft_p50_ms": 586.324,
+          "ttft_p95_ms": 587.809,
+          "ttft_p99_ms": 587.966,
+          "tpot_p50_ms": 25.719,
+          "tpot_p95_ms": 30.44,
+          "tpot_p99_ms": 31.106,
+          "itl_p50_ms": 25.705,
+          "itl_p95_ms": 27.868,
+          "itl_p99_ms": 29.535,
+          "telemetry": {
+            "n_samples": 8,
+            "peak_vram_mib": 11875.0,
+            "peak_vram_gib": 11.5967,
+            "min_temp_c": 74.0,
+            "max_temp_c": 76.0,
+            "avg_power_w": 55.74,
+            "max_power_w": 64.24,
+            "avg_clock_sm_mhz": 922.5,
+            "avg_clock_mem_mhz": 5000.0,
+            "throttle_states": [
+              "0x0000000000000000",
+              "0x0000000000000004"
+            ]
+          }
+        },
+        "8": {
+          "status": "OK",
+          "concurrency": 8,
+          "completed": 8,
+          "wall_s": 3.266,
+          "total_input_tokens": 3955,
+          "total_output_tokens": 512,
+          "output_throughput_tok_s": 156.8,
+          "total_throughput_tok_s": 1367.7,
+          "ttft_p50_ms": 776.924,
+          "ttft_p95_ms": 1167.736,
+          "ttft_p99_ms": 1168.554,
+          "tpot_p50_ms": 39.109,
+          "tpot_p95_ms": 44.482,
+          "tpot_p99_ms": 46.788,
+          "itl_p50_ms": 33.394,
+          "itl_p95_ms": 35.253,
+          "itl_p99_ms": 379.964,
+          "telemetry": {
+            "n_samples": 12,
+            "peak_vram_mib": 11923.0,
+            "peak_vram_gib": 11.6436,
+            "min_temp_c": 76.0,
+            "max_temp_c": 78.0,
+            "avg_power_w": 56.71,
+            "max_power_w": 61.69,
+            "avg_clock_sm_mhz": 950.0,
+            "avg_clock_mem_mhz": 5000.0,
+            "throttle_states": [
+              "0x0000000000000000",
+              "0x0000000000000004"
+            ]
+          }
+        }
+      },
+      "correctness": [
+        {
+          "prompt_idx": 0,
+          "text": " Tensor cores are designed to accelerate matrix multiplication by leveraging their specialized architecture for high-performance computing. They are optimized for the parallel processing of large matrices, enabling faster and more efficient computations in applications like deep learning and scientific simulations. \n\nThe second sentence is a bit long. Let me rephrase it to be more concise. Here",
+          "sha256": "23dcc7b542b57bb9bdd78eef9938e8b12bb12ca9cd4ceb7780ee0f179cf165ed"
+        },
+        {
+          "prompt_idx": 1,
+          "text": " 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 98",
+          "sha256": "b43b2758845a3d68f032324bf9bd6dab38f9373007d15db69c7f0746a46d405f"
+        }
+      ],
+      "startup_s": 63.04,
+      "status": "OK",
+      "backend_lines": [
+        "FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.",
+        "FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.",
+        "(EngineCore pid=967405) INFO 12-20 17:26:12 [core.py:156] Initializing a V1 LLM engine (v0.35.0) with config: model='<bench-workdir>/models/Qwen3-1.7B', speculative_config=None, tokenizer='<bench-workdir>/models/Qwen3-1.7B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=2048, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Qwen3-1.7B, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::qwen_gdn_attention_core_fused_norm_rocm', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::nemotron_shortcut_gdp', 'vllm::nemotron_shortcut_sdsa_indexer', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 24, 32], 'max_prefill_cudagraph_capture_tokens': 32, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8, 16], 'max_decode_cudagraph_capture_requests': 16, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 32, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)",
+        "(EngineCore pid=967405) INFO 12-20 17:26:18 [utils.py:415]   attention |    28 | TRITON_ATTN             | model.layers.[0-27].self_attn.attn",
+        "(EngineCore pid=967405) WARNING 12-20 17:26:19 [topk_topp_sampler.py:126] FlashInfer top-p/top-k sampling unavailable: FlashInfer kernels are disabled; falling back. Set VLLM_USE_FLASHINFER_SAMPLER=0 to silence.",
+        "(EngineCore pid=967405) INFO 12-20 17:26:29 [gpu_worker.py:866] Available KV cache memory: 8.4 GiB",
+        "(EngineCore pid=967405) INFO 12-20 17:26:45 [kv_cache_utils.py:1218] GPU KV cache size: 74,752 tokens, Maximum concurrency for 2,048 tokens per request: 36.50x"
+      ]
+    },
+    "fp8_e5m2_default": {
+      "status": "FAILED",
+      "rc": 1,
+      "error_lines": [
+        "FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.",
+        "FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.",
+        "(EngineCore pid=968907) ERROR 12-20 17:28:11 [core.py:1808]     raise ValueError(",
+        "(EngineCore pid=968907) ERROR 12-20 17:28:11 [core.py:1808] ValueError: FP8 KV cache is not supported by the Triton attention backend on Tesla T4 (compute capability 7.5); native FP8 (fp8e4nv) requires SM89+. Re-run with --kv-cache-dtype float16.",
+        "raise ValueError(",
+        "ValueError: FP8 KV cache is not supported by the Triton attention backend on Tesla T4 (compute capability 7.5); native FP8 (fp8e4nv) requires SM89+. Re-run with --kv-cache-dtype float16."
+      ],
+      "log_tail": "                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/venv-vllm/lib/python3.12/site-packages/vllm/tracing/otel.py\", line 175, in sync_wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 184, in make_async_mp_client\n    return AsyncMPClient(\n           ^^^^^^^^^^^^^^\n  File \"<bench-workdir>/venv-vllm/lib/python3.12/site-packages/vllm/tracing/otel.py\", line 175, in sync_wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 1205, in __init__\n    super().__init__(\n  File \"<bench-workdir>/venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 738, in __init__\n    with launch_core_engines(\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"<home>/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/contextlib.py\", line 144, in __exit__\n    next(self.gen)\n  File \"<bench-workdir>/venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/utils.py\", line 1410, in launch_core_engines\n    wait_for_engine_startup(\n  File \"<bench-workdir>/venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/utils.py\", line 1494, in wait_for_engine_startup\n    raise RuntimeError(\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}\n"
+    },
+    "fp8_e5m2_flashinfer": {
+      "status": "FAILED",
+      "rc": 1,
+      "error_lines": [
+        "FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.",
+        "FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.",
+        "(EngineCore pid=969653) ERROR 12-20 17:28:45 [core.py:1808]     raise ValueError(",
+        "(EngineCore pid=969653) ERROR 12-20 17:28:45 [core.py:1808] ValueError: FP8 KV cache is not supported by the Triton attention backend on Tesla T4 (compute capability 7.5); native FP8 (fp8e4nv) requires SM89+. Re-run with --kv-cache-dtype float16.",
+        "raise ValueError(",
+        "ValueError: FP8 KV cache is not supported by the Triton attention backend on Tesla T4 (compute capability 7.5); native FP8 (fp8e4nv) requires SM89+. Re-run with --kv-cache-dtype float16."
+      ],
+      "log_tail": "                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/venv-vllm/lib/python3.12/site-packages/vllm/tracing/otel.py\", line 175, in sync_wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 184, in make_async_mp_client\n    return AsyncMPClient(\n           ^^^^^^^^^^^^^^\n  File \"<bench-workdir>/venv-vllm/lib/python3.12/site-packages/vllm/tracing/otel.py\", line 175, in sync_wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 1205, in __init__\n    super().__init__(\n  File \"<bench-workdir>/venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/core_client.py\", line 738, in __init__\n    with launch_core_engines(\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"<home>/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/contextlib.py\", line 144, in __exit__\n    next(self.gen)\n  File \"<bench-workdir>/venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/utils.py\", line 1410, in launch_core_engines\n    wait_for_engine_startup(\n  File \"<bench-workdir>/venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/utils.py\", line 1494, in wait_for_engine_startup\n    raise RuntimeError(\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}\n"
+    }
+  },
+  "thermal_mode": "start <= 65C P8, short bursts num_prompts=c, output_len=64",
+  "t4_thermal_audit": {
+    "thermal_throttle_events": [],
+    "thermal_pure": true
+  }
+}

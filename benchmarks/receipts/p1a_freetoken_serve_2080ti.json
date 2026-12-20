@@ -1,0 +1,564 @@
+{
+  "engine": "FreeToken (ft serve + ft bench serve)",
+  "host_tag": "2080ti",
+  "timestamp_utc": "2026-12-20T15:32:26Z",
+  "gpu_initial": {
+    "name": "NVIDIA GeForce RTX 2080 Ti",
+    "mem_total_mib": 11264.0,
+    "mem_used_mib": 104.0,
+    "mem_free_mib": 10924.0,
+    "temp_c": 43.0,
+    "power_w": 21.6,
+    "clock_sm_mhz": 300.0,
+    "clock_mem_mhz": 405.0,
+    "throttle_hex": "0x0000000000000001"
+  },
+  "model_path": "<bench-workdir>/models/Qwen3-1.7B",
+  "model_hf_id": "Qwen/Qwen3-1.7B",
+  "workload": "random",
+  "input_len": 512,
+  "output_len": 128,
+  "concurrencies": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "rule6_architecture_audit": {
+    "qsa_model_search_hf": "FOUND NONE fitting 11-16 GiB VRAM; positive control: Qwen/Qwen4-35B-A3B (35B-A3B qwen4_moe) returned 439k+ downloads.",
+    "qwen3_1_7b_uses_qsa": false,
+    "qwen3_1_7b_attention_backend": "triton (dense GQA paged attention via freetoken.models.qwen3.attention.Qwen3Attention)",
+    "qsa_block_sparse_paged_attention_sm75_callers_in_models_or_attention": 0,
+    "qsa_block_sparse_paged_attention_sm75_callers_note": "In freetoken-fork5@c1574b3, only clamp_block_n_for_sm75() is wired into python/freetoken/kernel/triton/qsa/attend.py (token-level qsa_sparse_paged_attention, used by qwen4_exp). qsa_block_sparse_paged_attention_sm75() is standalone/tested in tests/test_qsa_sm75_tc_dispatch.py and NOT called by qsa_sparse.py or any model."
+  },
+  "variants": {
+    "upstream_main_7406070": {
+      "variant": "upstream_main_7406070",
+      "src_root": "<bench-workdir>/freetoken-main-src",
+      "env_override": {},
+      "serve_cmd": "<bench-workdir>/venv-freetoken/bin/python -m freetoken.cli serve --model-path <bench-workdir>/models/Qwen3-1.7B --dtype float16 --attention-backend triton --cache-type radix --enable-cache-report --enable-timings-report --max-running-requests 8 --cuda-graph-max-bs 8 --memory-ratio 0.8 --host 127.0.0.1 --port 1919",
+      "log_path": "<bench-workdir>/p1a/work_2080ti/ft_serve_upstream_main_7406070.log",
+      "correctness": [],
+      "concurrency_runs": {},
+      "status": "ERROR",
+      "error": "RuntimeError(\"ft serve health=error: {'status': 'error', 'message': 'OutOfResources: out of resource: shared memory, Required: 98304, Hardware limit: 65536. Reducing block sizes or `num_stages` may help.', 'instance_id': '2de5afd4-2fb3-4bda-834d-0573ee49d440'}\")",
+      "server_log_tail": "g-bench/freetoken-main-src/python/freetoken/models/qwen3/model.py\", line 67, in forward\n    x, residual = layer.forward(x, residual)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/freetoken-main-src/python/freetoken/utils/torch_utils.py\", line 46, in wrapper\n    return fn(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/freetoken-main-src/python/freetoken/models/qwen3/model.py\", line 38, in forward\n    x = self.self_attn.forward(x)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/freetoken-main-src/python/freetoken/utils/torch_utils.py\", line 46, in wrapper\n    return fn(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/freetoken-main-src/python/freetoken/models/qwen3/attention.py\", line 87, in forward\n    o = ctx.attn_backend.forward(q, k, v, self.layer_id, ctx.batch)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/freetoken-main-src/python/freetoken/attention/triton.py\", line 189, in forward\n    return extend_paged_attention(\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/freetoken-main-src/python/freetoken/kernel/triton/attention.py\", line 1182, in extend_paged_attention\n    _extend_attention_split_kernel[grid](\n  File \"<bench-workdir>/venv-freetoken/lib/python3.12/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/venv-freetoken/lib/python3.12/site-packages/triton/runtime/jit.py\", line 743, in run\n    launch_metadata = kernel.launch_metadata(grid, stream, *bound_args.values())\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/venv-freetoken/lib/python3.12/site-packages/triton/compiler/compiler.py\", line 482, in launch_metadata\n    self._init_handles()\n  File \"<bench-workdir>/venv-freetoken/lib/python3.12/site-packages/triton/compiler/compiler.py\", line 456, in _init_handles\n    raise_(OutOfResources(self.metadata.shared, max_shared, \"shared memory\"))\n  File \"<bench-workdir>/venv-freetoken/lib/python3.12/site-packages/triton/compiler/compiler.py\", line 448, in raise_\n    raise err\ntriton.runtime.errors.OutOfResources: out of resource: shared memory, Required: 98304, Hardware limit: 65536. Reducing block sizes or `num_stages` may help.\nINFO:     Shutting down\nINFO:     Waiting for application shutdown.\nINFO:     Application shutdown complete.\nINFO:     Finished server process [308433]\n<python-stdlib>/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 3 leaked semaphore objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '\n",
+      "qsa_warning_seen": false
+    },
+    "fork5_c1574b3_tc0": {
+      "variant": "fork5_c1574b3_tc0",
+      "src_root": "<bench-workdir>/freetoken-fork5",
+      "env_override": {
+        "FREETOKEN_QSA_SM75_TC": "0"
+      },
+      "serve_cmd": "<bench-workdir>/venv-freetoken/bin/python -m freetoken.cli serve --model-path <bench-workdir>/models/Qwen3-1.7B --dtype float16 --attention-backend triton --cache-type radix --enable-cache-report --enable-timings-report --max-running-requests 8 --cuda-graph-max-bs 8 --memory-ratio 0.8 --host 127.0.0.1 --port 1919",
+      "log_path": "<bench-workdir>/p1a/work_2080ti/ft_serve_fork5_c1574b3_tc0.log",
+      "correctness": [],
+      "concurrency_runs": {},
+      "status": "ERROR",
+      "error": "RuntimeError(\"ft serve health=error: {'status': 'error', 'message': 'OutOfResources: out of resource: shared memory, Required: 98304, Hardware limit: 65536. Reducing block sizes or `num_stages` may help.', 'instance_id': '4c128aae-ea38-4edc-8daa-2792936cac5e'}\")",
+      "server_log_tail": " File \"<bench-workdir>/freetoken-fork5/python/freetoken/models/qwen3/model.py\", line 67, in forward\n    x, residual = layer.forward(x, residual)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/freetoken-fork5/python/freetoken/utils/torch_utils.py\", line 46, in wrapper\n    return fn(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/freetoken-fork5/python/freetoken/models/qwen3/model.py\", line 38, in forward\n    x = self.self_attn.forward(x)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/freetoken-fork5/python/freetoken/utils/torch_utils.py\", line 46, in wrapper\n    return fn(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/freetoken-fork5/python/freetoken/models/qwen3/attention.py\", line 87, in forward\n    o = ctx.attn_backend.forward(q, k, v, self.layer_id, ctx.batch)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/freetoken-fork5/python/freetoken/attention/triton.py\", line 189, in forward\n    return extend_paged_attention(\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/freetoken-fork5/python/freetoken/kernel/triton/attention.py\", line 1182, in extend_paged_attention\n    _extend_attention_split_kernel[grid](\n  File \"<bench-workdir>/venv-freetoken/lib/python3.12/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/venv-freetoken/lib/python3.12/site-packages/triton/runtime/jit.py\", line 743, in run\n    launch_metadata = kernel.launch_metadata(grid, stream, *bound_args.values())\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/venv-freetoken/lib/python3.12/site-packages/triton/compiler/compiler.py\", line 482, in launch_metadata\n    self._init_handles()\n  File \"<bench-workdir>/venv-freetoken/lib/python3.12/site-packages/triton/compiler/compiler.py\", line 456, in _init_handles\n    raise_(OutOfResources(self.metadata.shared, max_shared, \"shared memory\"))\n  File \"<bench-workdir>/venv-freetoken/lib/python3.12/site-packages/triton/compiler/compiler.py\", line 448, in raise_\n    raise err\ntriton.runtime.errors.OutOfResources: out of resource: shared memory, Required: 98304, Hardware limit: 65536. Reducing block sizes or `num_stages` may help.\nINFO:     Shutting down\nINFO:     Waiting for application shutdown.\nINFO:     Application shutdown complete.\nINFO:     Finished server process [309082]\n<python-stdlib>/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 3 leaked semaphore objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '\n",
+      "qsa_warning_seen": false
+    },
+    "fork5_c1574b3_tc1": {
+      "variant": "fork5_c1574b3_tc1",
+      "src_root": "<bench-workdir>/freetoken-fork5",
+      "env_override": {
+        "FREETOKEN_QSA_SM75_TC": "1"
+      },
+      "serve_cmd": "<bench-workdir>/venv-freetoken/bin/python -m freetoken.cli serve --model-path <bench-workdir>/models/Qwen3-1.7B --dtype float16 --attention-backend triton --cache-type radix --enable-cache-report --enable-timings-report --max-running-requests 8 --cuda-graph-max-bs 8 --memory-ratio 0.8 --host 127.0.0.1 --port 1919",
+      "log_path": "<bench-workdir>/p1a/work_2080ti/ft_serve_fork5_c1574b3_tc1.log",
+      "correctness": [],
+      "concurrency_runs": {},
+      "status": "ERROR",
+      "error": "RuntimeError(\"ft serve health=error: {'status': 'error', 'message': 'OutOfResources: out of resource: shared memory, Required: 98304, Hardware limit: 65536. Reducing block sizes or `num_stages` may help.', 'instance_id': 'f9b8f64b-a8d0-4eb3-aa09-8b49edb6d7bb'}\")",
+      "server_log_tail": " File \"<bench-workdir>/freetoken-fork5/python/freetoken/models/qwen3/model.py\", line 67, in forward\n    x, residual = layer.forward(x, residual)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/freetoken-fork5/python/freetoken/utils/torch_utils.py\", line 46, in wrapper\n    return fn(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/freetoken-fork5/python/freetoken/models/qwen3/model.py\", line 38, in forward\n    x = self.self_attn.forward(x)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/freetoken-fork5/python/freetoken/utils/torch_utils.py\", line 46, in wrapper\n    return fn(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/freetoken-fork5/python/freetoken/models/qwen3/attention.py\", line 87, in forward\n    o = ctx.attn_backend.forward(q, k, v, self.layer_id, ctx.batch)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/freetoken-fork5/python/freetoken/attention/triton.py\", line 189, in forward\n    return extend_paged_attention(\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/freetoken-fork5/python/freetoken/kernel/triton/attention.py\", line 1182, in extend_paged_attention\n    _extend_attention_split_kernel[grid](\n  File \"<bench-workdir>/venv-freetoken/lib/python3.12/site-packages/triton/runtime/jit.py\", line 370, in <lambda>\n    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/venv-freetoken/lib/python3.12/site-packages/triton/runtime/jit.py\", line 743, in run\n    launch_metadata = kernel.launch_metadata(grid, stream, *bound_args.values())\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<bench-workdir>/venv-freetoken/lib/python3.12/site-packages/triton/compiler/compiler.py\", line 482, in launch_metadata\n    self._init_handles()\n  File \"<bench-workdir>/venv-freetoken/lib/python3.12/site-packages/triton/compiler/compiler.py\", line 456, in _init_handles\n    raise_(OutOfResources(self.metadata.shared, max_shared, \"shared memory\"))\n  File \"<bench-workdir>/venv-freetoken/lib/python3.12/site-packages/triton/compiler/compiler.py\", line 448, in raise_\n    raise err\ntriton.runtime.errors.OutOfResources: out of resource: shared memory, Required: 98304, Hardware limit: 65536. Reducing block sizes or `num_stages` may help.\nINFO:     Shutting down\nINFO:     Waiting for application shutdown.\nINFO:     Application shutdown complete.\nINFO:     Finished server process [309318]\n<python-stdlib>/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 3 leaked semaphore objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '\n",
+      "qsa_warning_seen": false
+    },
+    "fix_sm75_extend_tile_smem": {
+      "variant": "fix_sm75_extend_tile_smem",
+      "src_root": "<bench-workdir>/freetoken-fix-extend",
+      "env_override": {},
+      "serve_cmd": "<bench-workdir>/venv-freetoken/bin/python -m freetoken.cli serve --model-path <bench-workdir>/models/Qwen3-1.7B --dtype float16 --attention-backend triton --cache-type radix --enable-cache-report --enable-timings-report --max-running-requests 8 --cuda-graph-max-bs 8 --memory-ratio 0.8 --host 127.0.0.1 --port 1920",
+      "log_path": "<bench-workdir>/p1a/work_ab_2080ti/ft_serve_fix_sm75_extend_tile_smem.log",
+      "correctness": [
+        {
+          "prompt_idx": 0,
+          "prompt": "Explain in two concise sentences why tensor cores accelerate matrix multiplication.",
+          "text": " Tensor cores are designed to accelerate matrix multiplication by leveraging their specialized architecture for high-performance computing. They are optimized for the parallel processing of large matrices, enabling faster and more efficient computations in applications like deep learning and scientific simulations. \n\nThe second sentence is a bit long. Let me rephrase it to be more concise. Here",
+          "sha256": "23dcc7b542b57bb9bdd78eef9938e8b12bb12ca9cd4ceb7780ee0f179cf165ed",
+          "usage": {
+            "prompt_tokens": 13,
+            "completion_tokens": 64,
+            "total_tokens": 77
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 13,
+            "prompt_ms": 64.63466596323997,
+            "prompt_per_token_ms": 4.97189738178769,
+            "prompt_per_second": 201.13045849720274,
+            "predicted_n": 64,
+            "predicted_ms": 483.0734960269183,
+            "predicted_per_token_ms": 7.667833270268544,
+            "predicted_per_second": 130.4149379300442,
+            "queue_ms": 0.5642280448228121
+          }
+        },
+        {
+          "prompt_idx": 1,
+          "prompt": "Write a Python function def fib(n: int) -> int that returns the nth Fibonacci number:",
+          "text": " 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 98",
+          "sha256": "b43b2758845a3d68f032324bf9bd6dab38f9373007d15db69c7f0746a46d405f",
+          "usage": {
+            "prompt_tokens": 19,
+            "completion_tokens": 64,
+            "total_tokens": 83
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 19,
+            "prompt_ms": 23.04256008937955,
+            "prompt_per_token_ms": 1.2127663204936605,
+            "prompt_per_second": 824.5611566727437,
+            "predicted_n": 64,
+            "predicted_ms": 467.7773559233174,
+            "predicted_per_token_ms": 7.4250373956082125,
+            "predicted_per_second": 134.6794563743859,
+            "queue_ms": 0.5056069931015372
+          }
+        }
+      ],
+      "concurrency_runs": {
+        "1": {
+          "status": "OK",
+          "bench_cmd": "<bench-workdir>/venv-freetoken/bin/python -m freetoken.cli bench serve --base-url http://127.0.0.1:1920 --backend openai --workload random --bs 1 --num-prompts 4 --input-len 512 --output-len 128 --ignore-eos --tokenizer <bench-workdir>/models/Qwen3-1.7B --save <bench-workdir>/p1a/work_ab_2080ti/ft_bench_fix_sm75_extend_tile_smem_bs1.json",
+          "summary": {
+            "date": "20261220-105749",
+            "model_id": "Qwen3-1.7B",
+            "backend": "openai",
+            "workload": "random",
+            "bs": 1,
+            "num_prompts": 4,
+            "input_len": 512,
+            "output_len": 128,
+            "ignore_eos": true,
+            "sampling": {
+              "temperature": 0.6,
+              "top_k": 20,
+              "top_p": 0.95
+            },
+            "completed": 4,
+            "duration": 4.293047657934949,
+            "total_input_tokens": 2038,
+            "total_output_tokens": 512,
+            "cached_tokens": 0,
+            "output_throughput": 119.2625940347197,
+            "avg_input_tokens": 509.5,
+            "avg_output_tokens": 128.0,
+            "avg_prefill_tok_s": 10410.572723469091,
+            "avg_decode_tok_s": 125.2218809203069,
+            "mean_ttft_ms": 56.30943150026724,
+            "median_ttft_ms": 56.36746849631891,
+            "std_ttft_ms": 1.4100926251031003,
+            "p99_ttft_ms": 58.149996175197884,
+            "mean_tpot_ms": 7.980948997666971,
+            "median_tpot_ms": 8.003402928964741,
+            "std_tpot_ms": 0.05241149333789637,
+            "p99_tpot_ms": 8.024618997014914,
+            "mean_itl_ms": 7.980948997666971,
+            "median_itl_ms": 8.001473033800721,
+            "std_itl_ms": 0.44535027150167955,
+            "p99_itl_ms": 9.152667203452438,
+            "failed": 0,
+            "p50_ttft_ms": null,
+            "p95_ttft_ms": null,
+            "p99_ttft_ms_calc": null,
+            "p50_tpot_ms": null,
+            "p95_tpot_ms": null,
+            "p99_tpot_ms_calc": null
+          },
+          "n_requests_ok": 4,
+          "telemetry": {
+            "n_samples": 57,
+            "peak_vram_mib": 8691.0,
+            "peak_vram_gib": 8.4873,
+            "min_temp_c": 49.0,
+            "max_temp_c": 59.0,
+            "avg_power_w": 162.38,
+            "max_power_w": 265.66,
+            "avg_clock_sm_mhz": 1828.2,
+            "max_clock_sm_mhz": 1965.0,
+            "avg_clock_mem_mhz": 6656.2,
+            "throttle_states": [
+              "0x0000000000000000",
+              "0x0000000000000001",
+              "0x0000000000000004"
+            ]
+          },
+          "stdout_summary": "[bench] 1/4 requests\n[bench] 2/4 requests\n[bench] 3/4 requests\n[bench] 4/4 requests\n============ Serving Benchmark Result ============\nPrefill throughput, avg (tok/s):         10410.57  \n  at avg input tokens:                   509.50    \nDecode throughput, avg (tok/s):          125.22    \nWorkload:                                random    \nBatch size:                              1         \nSuccessful requests:                     4         \nFailed requests:                         0         \nBenchmark duration (s):                  4.29      \nTotal input tokens:                      2038      \nPrefix cache hit tokens:                 0         \nTotal generated tokens:                  512       \nOutput token throughput (tok/s):         119.26    \n---------------Time to First Token----------------\nMean TTFT (ms):                          56.31     \nMedian TTFT (ms):                        56.37     \nP99 TTFT (ms):                           58.15     \n-----Time per Output Token (excl. 1st token)------\nMean TPOT (ms):                          7.98      \nMedian TPOT (ms):                        8.00      \nP99 TPOT (ms):                           8.02      \n---------------Inter-token Latency----------------\nMean ITL (ms):                           7.98      \nMedian ITL (ms):                         8.00      \nP99 ITL (ms):                            9.15      \n------------------Output Length-------------------\nAvg output tokens:                       128.00    \n=================================================="
+        },
+        "2": {
+          "status": "OK",
+          "bench_cmd": "<bench-workdir>/venv-freetoken/bin/python -m freetoken.cli bench serve --base-url http://127.0.0.1:1920 --backend openai --workload random --bs 2 --num-prompts 4 --input-len 512 --output-len 128 --ignore-eos --tokenizer <bench-workdir>/models/Qwen3-1.7B --save <bench-workdir>/p1a/work_ab_2080ti/ft_bench_fix_sm75_extend_tile_smem_bs2.json",
+          "summary": {
+            "date": "20261220-105801",
+            "model_id": "Qwen3-1.7B",
+            "backend": "openai",
+            "workload": "random",
+            "bs": 2,
+            "num_prompts": 4,
+            "input_len": 512,
+            "output_len": 128,
+            "ignore_eos": true,
+            "sampling": {
+              "temperature": 0.6,
+              "top_k": 20,
+              "top_p": 0.95
+            },
+            "completed": 4,
+            "duration": 2.398882706067525,
+            "total_input_tokens": 2038,
+            "total_output_tokens": 512,
+            "cached_tokens": 0,
+            "output_throughput": 213.4326946061147,
+            "avg_input_tokens": 509.5,
+            "avg_output_tokens": 128.0,
+            "avg_prefill_tok_s": 7740.910433440671,
+            "avg_decode_tok_s": 114.81496500146602,
+            "mean_ttft_ms": 90.04047003691085,
+            "median_ttft_ms": 90.53174307337031,
+            "std_ttft_ms": 14.76230393202103,
+            "p99_ttft_ms": 104.951216931222,
+            "mean_tpot_ms": 8.71279588776758,
+            "median_tpot_ms": 8.711291964745193,
+            "std_tpot_ms": 0.11664794443865596,
+            "p99_tpot_ms": 8.834997009555627,
+            "mean_itl_ms": 8.712795887767578,
+            "median_itl_ms": 8.591432531829923,
+            "std_itl_ms": 1.8230997059570355,
+            "p99_itl_ms": 9.557924852706492,
+            "failed": 0,
+            "p50_ttft_ms": null,
+            "p95_ttft_ms": null,
+            "p99_ttft_ms_calc": null,
+            "p50_tpot_ms": null,
+            "p95_tpot_ms": null,
+            "p99_tpot_ms_calc": null
+          },
+          "n_requests_ok": 4,
+          "telemetry": {
+            "n_samples": 40,
+            "peak_vram_mib": 8691.0,
+            "peak_vram_gib": 8.4873,
+            "min_temp_c": 50.0,
+            "max_temp_c": 58.0,
+            "avg_power_w": 158.01,
+            "max_power_w": 248.61,
+            "avg_clock_sm_mhz": 1716.4,
+            "max_clock_sm_mhz": 1965.0,
+            "avg_clock_mem_mhz": 6620.0,
+            "throttle_states": [
+              "0x0000000000000000",
+              "0x0000000000000001",
+              "0x0000000000000004"
+            ]
+          },
+          "stdout_summary": "[bench] 2/4 requests\n[bench] 4/4 requests\n============ Serving Benchmark Result ============\nPrefill throughput, avg (tok/s):         7740.91   \n  at avg input tokens:                   509.50    \nDecode throughput, avg (tok/s):          114.81    \nWorkload:                                random    \nBatch size:                              2         \nSuccessful requests:                     4         \nFailed requests:                         0         \nBenchmark duration (s):                  2.40      \nTotal input tokens:                      2038      \nPrefix cache hit tokens:                 0         \nTotal generated tokens:                  512       \nOutput token throughput (tok/s):         213.43    \n---------------Time to First Token----------------\nMean TTFT (ms):                          90.04     \nMedian TTFT (ms):                        90.53     \nP99 TTFT (ms):                           104.95    \n-----Time per Output Token (excl. 1st token)------\nMean TPOT (ms):                          8.71      \nMedian TPOT (ms):                        8.71      \nP99 TPOT (ms):                           8.83      \n---------------Inter-token Latency----------------\nMean ITL (ms):                           8.71      \nMedian ITL (ms):                         8.59      \nP99 ITL (ms):                            9.56      \n------------------Output Length-------------------\nAvg output tokens:                       128.00    \n=================================================="
+        },
+        "4": {
+          "status": "OK",
+          "bench_cmd": "<bench-workdir>/venv-freetoken/bin/python -m freetoken.cli bench serve --base-url http://127.0.0.1:1920 --backend openai --workload random --bs 4 --num-prompts 8 --input-len 512 --output-len 128 --ignore-eos --tokenizer <bench-workdir>/models/Qwen3-1.7B --save <bench-workdir>/p1a/work_ab_2080ti/ft_bench_fix_sm75_extend_tile_smem_bs4.json",
+          "summary": {
+            "date": "20261220-105818",
+            "model_id": "Qwen3-1.7B",
+            "backend": "openai",
+            "workload": "random",
+            "bs": 4,
+            "num_prompts": 8,
+            "input_len": 512,
+            "output_len": 128,
+            "ignore_eos": true,
+            "sampling": {
+              "temperature": 0.6,
+              "top_k": 20,
+              "top_p": 0.95
+            },
+            "completed": 8,
+            "duration": 2.944347298005596,
+            "total_input_tokens": 4086,
+            "total_output_tokens": 1024,
+            "cached_tokens": 0,
+            "output_throughput": 347.7850594233989,
+            "avg_input_tokens": 510.75,
+            "avg_output_tokens": 128.0,
+            "avg_prefill_tok_s": 3019.4421183637587,
+            "avg_decode_tok_s": 105.12227712493328,
+            "mean_ttft_ms": 258.29716288717464,
+            "median_ttft_ms": 234.26099849166349,
+            "std_ttft_ms": 101.83736755314379,
+            "p99_ttft_ms": 374.7762147337198,
+            "mean_tpot_ms": 9.52181812306118,
+            "median_tpot_ms": 9.434625850147091,
+            "std_tpot_ms": 0.392108207848205,
+            "p99_tpot_ms": 10.231909965014628,
+            "mean_itl_ms": 9.559453767816363,
+            "median_itl_ms": 9.206346527207643,
+            "std_itl_ms": 5.0811131753290555,
+            "p99_itl_ms": 12.503528865054246,
+            "failed": 0,
+            "p50_ttft_ms": null,
+            "p95_ttft_ms": null,
+            "p99_ttft_ms_calc": null,
+            "p50_tpot_ms": null,
+            "p95_tpot_ms": null,
+            "p99_tpot_ms_calc": null
+          },
+          "n_requests_ok": 8,
+          "telemetry": {
+            "n_samples": 55,
+            "peak_vram_mib": 8691.0,
+            "peak_vram_gib": 8.4873,
+            "min_temp_c": 50.0,
+            "max_temp_c": 59.0,
+            "avg_power_w": 158.7,
+            "max_power_w": 265.17,
+            "avg_clock_sm_mhz": 1808.5,
+            "max_clock_sm_mhz": 1965.0,
+            "avg_clock_mem_mhz": 6451.2,
+            "throttle_states": [
+              "0x0000000000000000",
+              "0x0000000000000001",
+              "0x0000000000000004"
+            ]
+          },
+          "stdout_summary": "[bench] 4/8 requests\n[bench] 8/8 requests\n============ Serving Benchmark Result ============\nPrefill throughput, avg (tok/s):         3019.44   \n  at avg input tokens:                   510.75    \nDecode throughput, avg (tok/s):          105.12    \nWorkload:                                random    \nBatch size:                              4         \nSuccessful requests:                     8         \nFailed requests:                         0         \nBenchmark duration (s):                  2.94      \nTotal input tokens:                      4086      \nPrefix cache hit tokens:                 0         \nTotal generated tokens:                  1024      \nOutput token throughput (tok/s):         347.79    \n---------------Time to First Token----------------\nMean TTFT (ms):                          258.30    \nMedian TTFT (ms):                        234.26    \nP99 TTFT (ms):                           374.78    \n-----Time per Output Token (excl. 1st token)------\nMean TPOT (ms):                          9.52      \nMedian TPOT (ms):                        9.43      \nP99 TPOT (ms):                           10.23     \n---------------Inter-token Latency----------------\nMean ITL (ms):                           9.56      \nMedian ITL (ms):                         9.21      \nP99 ITL (ms):                            12.50     \n------------------Output Length-------------------\nAvg output tokens:                       128.00    \n=================================================="
+        },
+        "8": {
+          "status": "OK",
+          "bench_cmd": "<bench-workdir>/venv-freetoken/bin/python -m freetoken.cli bench serve --base-url http://127.0.0.1:1920 --backend openai --workload random --bs 8 --num-prompts 16 --input-len 512 --output-len 128 --ignore-eos --tokenizer <bench-workdir>/models/Qwen3-1.7B --save <bench-workdir>/p1a/work_ab_2080ti/ft_bench_fix_sm75_extend_tile_smem_bs8.json",
+          "summary": {
+            "date": "20261220-105839",
+            "model_id": "Qwen3-1.7B",
+            "backend": "openai",
+            "workload": "random",
+            "bs": 8,
+            "num_prompts": 16,
+            "input_len": 512,
+            "output_len": 128,
+            "ignore_eos": true,
+            "sampling": {
+              "temperature": 0.6,
+              "top_k": 20,
+              "top_p": 0.95
+            },
+            "completed": 16,
+            "duration": 3.515750558930449,
+            "total_input_tokens": 8182,
+            "total_output_tokens": 2048,
+            "cached_tokens": 0,
+            "output_throughput": 582.5214177376214,
+            "avg_input_tokens": 511.375,
+            "avg_output_tokens": 128.0,
+            "avg_prefill_tok_s": 2666.379439469222,
+            "avg_decode_tok_s": 89.63792147180695,
+            "mean_ttft_ms": 328.8292223078315,
+            "median_ttft_ms": 367.61578550795093,
+            "std_ttft_ms": 102.47824879934554,
+            "p99_ttft_ms": 368.9277380646672,
+            "mean_tpot_ms": 11.198520186489198,
+            "median_tpot_ms": 10.905099055073482,
+            "std_tpot_ms": 0.8138185832902062,
+            "p99_tpot_ms": 13.354533385736575,
+            "mean_itl_ms": 11.209553211303474,
+            "median_itl_ms": 10.879635054152459,
+            "std_itl_ms": 9.722389141259665,
+            "p99_itl_ms": 12.66768384492025,
+            "failed": 0,
+            "p50_ttft_ms": null,
+            "p95_ttft_ms": null,
+            "p99_ttft_ms_calc": null,
+            "p50_tpot_ms": null,
+            "p95_tpot_ms": null,
+            "p99_tpot_ms_calc": null
+          },
+          "n_requests_ok": 16,
+          "telemetry": {
+            "n_samples": 70,
+            "peak_vram_mib": 8691.0,
+            "peak_vram_gib": 8.4873,
+            "min_temp_c": 51.0,
+            "max_temp_c": 59.0,
+            "avg_power_w": 157.14,
+            "max_power_w": 261.01,
+            "avg_clock_sm_mhz": 1845.2,
+            "max_clock_sm_mhz": 1965.0,
+            "avg_clock_mem_mhz": 6697.1,
+            "throttle_states": [
+              "0x0000000000000000",
+              "0x0000000000000001",
+              "0x0000000000000004"
+            ]
+          },
+          "stdout_summary": "[bench] 8/16 requests\n[bench] 16/16 requests\n============ Serving Benchmark Result ============\nPrefill throughput, avg (tok/s):         2666.38   \n  at avg input tokens:                   511.38    \nDecode throughput, avg (tok/s):          89.64     \nWorkload:                                random    \nBatch size:                              8         \nSuccessful requests:                     16        \nFailed requests:                         0         \nBenchmark duration (s):                  3.52      \nTotal input tokens:                      8182      \nPrefix cache hit tokens:                 0         \nTotal generated tokens:                  2048      \nOutput token throughput (tok/s):         582.52    \n---------------Time to First Token----------------\nMean TTFT (ms):                          328.83    \nMedian TTFT (ms):                        367.62    \nP99 TTFT (ms):                           368.93    \n-----Time per Output Token (excl. 1st token)------\nMean TPOT (ms):                          11.20     \nMedian TPOT (ms):                        10.91     \nP99 TPOT (ms):                           13.35     \n---------------Inter-token Latency----------------\nMean ITL (ms):                           11.21     \nMedian ITL (ms):                         10.88     \nP99 ITL (ms):                            12.67     \n------------------Output Length-------------------\nAvg output tokens:                       128.00    \n=================================================="
+        }
+      },
+      "startup_s": 17.65,
+      "server_models": {
+        "object": "list",
+        "data": [
+          {
+            "id": "Qwen3-1.7B",
+            "object": "model",
+            "created": 1797782251,
+            "owned_by": "FreeToken",
+            "root": "<bench-workdir>/models/Qwen3-1.7B",
+            "max_model_len": 40960,
+            "context_length": 40960,
+            "supported_reasoning_efforts": null,
+            "default_reasoning_effort": null
+          }
+        ]
+      },
+      "server_stats_initial": {
+        "instance_id": "1eda191a-beaa-49f7-b8eb-b1aa3b6fc532",
+        "model": {
+          "id": "Qwen3-1.7B",
+          "ctx": 40960,
+          "attn": "mha",
+          "moe": false,
+          "input_modalities": [
+            "text"
+          ],
+          "sampling": {
+            "temperature": 0.6,
+            "top_k": 20,
+            "top_p": 0.95
+          }
+        },
+        "uptime_s": 0,
+        "kv": null,
+        "mamba": null,
+        "swa": null,
+        "vram_bytes": 0,
+        "gpus": [
+          {
+            "index": 0,
+            "name": "NVIDIA GeForce RTX 2080 Ti",
+            "uuid": "GPU-<redacted-2080ti>",
+            "total_bytes": 11810701312
+          }
+        ],
+        "throughput": {
+          "decode_tps": 0.0,
+          "prefill_tps": 0.0
+        },
+        "requests": {
+          "active": 0,
+          "completed": 0,
+          "p95_ms": 0,
+          "ttft_mean_ms": 0,
+          "prompt_tokens_total": 0,
+          "completion_tokens_total": 0
+        }
+      },
+      "server_stats_final": {
+        "instance_id": "1eda191a-beaa-49f7-b8eb-b1aa3b6fc532",
+        "model": {
+          "id": "Qwen3-1.7B",
+          "ctx": 40960,
+          "attn": "mha",
+          "moe": false,
+          "input_modalities": [
+            "text"
+          ],
+          "sampling": {
+            "temperature": 0.6,
+            "top_k": 20,
+            "top_p": 0.95
+          }
+        },
+        "uptime_s": 69,
+        "kv": {
+          "used_pages": 0,
+          "total_pages": 42499,
+          "page_size": 1
+        },
+        "mamba": null,
+        "swa": null,
+        "vram_bytes": 8753512448,
+        "gpus": [
+          {
+            "index": 0,
+            "name": "NVIDIA GeForce RTX 2080 Ti",
+            "uuid": "GPU-<redacted-2080ti>",
+            "total_bytes": 11810701312
+          }
+        ],
+        "throughput": {
+          "decode_tps": 543.1,
+          "prefill_tps": 2035.3
+        },
+        "requests": {
+          "active": 0,
+          "completed": 49,
+          "p95_ms": 5,
+          "ttft_mean_ms": 0,
+          "prompt_tokens_total": 24016,
+          "completion_tokens_total": 8064
+        }
+      },
+      "status": "OK",
+      "server_log_tail": "0, #running-req: 8, #queue-req: 0, input throughput (token/s): 11616.61\n\u001b[1m[2026-12-20|10:58:36|core|rank=0]\u001b[0m \u001b[32mINFO    \u001b[0m Decode batch, #running-req: 8, #token: 4398, token usage: 0.10, gen throughput (token/s): 396.27, #queue-req: 0\n\u001b[1m[2026-12-20|10:58:37|core|rank=0]\u001b[0m \u001b[32mINFO    \u001b[0m Decode batch, #running-req: 8, #token: 4718, token usage: 0.11, gen throughput (token/s): 734.91, #queue-req: 0\n\u001b[1m[2026-12-20|10:58:37|core|rank=0]\u001b[0m \u001b[32mINFO    \u001b[0m Decode batch, #running-req: 8, #token: 5038, token usage: 0.12, gen throughput (token/s): 726.55, #queue-req: 0\n\u001b[1m[2026-12-20|10:58:37|core|rank=0]\u001b[0m \u001b[32mINFO    \u001b[0m Scheduler is idle, waiting for new reqs...\n\u001b[1m[2026-12-20|10:58:37|core|rank=0]\u001b[0m \u001b[32mINFO    \u001b[0m Cache flushed: 5102 prefix-cache tokens freed\n\u001b[1m[2026-12-20|10:58:37|core|rank=0]\u001b[0m \u001b[32mINFO    \u001b[0m Scheduler is idle, waiting for new reqs...\nINFO:     127.0.0.1:46243 - \"POST /v1/cache/flush?timeout=60 HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:46265 - \"POST /v1/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:46269 - \"POST /v1/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:46257 - \"POST /v1/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:46271 - \"POST /v1/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:46281 - \"POST /v1/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:46289 - \"POST /v1/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:46293 - \"POST /v1/completions HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:46301 - \"POST /v1/completions HTTP/1.1\" 200 OK\n\u001b[1m[2026-12-20|10:58:37|core|rank=0]\u001b[0m \u001b[32mINFO    \u001b[0m Prefill batch, #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.10, #running-req: 8, #queue-req: 0, input throughput (token/s): 10866.77\n\u001b[1m[2026-12-20|10:58:37|core|rank=0]\u001b[0m \u001b[32mINFO    \u001b[0m Prefill batch, #new-seq: 7, #new-token: 3584, #cached-token: 0, token usage: 0.10, #running-req: 8, #queue-req: 0, input throughput (token/s): 11663.45\n\u001b[1m[2026-12-20|10:58:38|core|rank=0]\u001b[0m \u001b[32mINFO    \u001b[0m Decode batch, #running-req: 8, #token: 4352, token usage: 0.10, gen throughput (token/s): 395.27, #queue-req: 0\n\u001b[1m[2026-12-20|10:58:38|core|rank=0]\u001b[0m \u001b[32mINFO    \u001b[0m Decode batch, #running-req: 8, #token: 4672, token usage: 0.11, gen throughput (token/s): 734.39, #queue-req: 0\n\u001b[1m[2026-12-20|10:58:39|core|rank=0]\u001b[0m \u001b[32mINFO    \u001b[0m Decode batch, #running-req: 8, #token: 4992, token usage: 0.12, gen throughput (token/s): 727.07, #queue-req: 0\n\u001b[1m[2026-12-20|10:58:39|core|rank=0]\u001b[0m \u001b[32mINFO    \u001b[0m Scheduler is idle, waiting for new reqs...\nINFO:     Shutting down\nINFO:     Waiting for application shutdown.\nINFO:     Application shutdown complete.\nINFO:     Finished server process [328370]\n<python-stdlib>/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 4 leaked semaphore objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '\n",
+      "qsa_warning_seen": false
+    }
+  },
+  "correctness_match_audit": {
+    "upstream_vs_fork5_c1574b3_tc0": [],
+    "upstream_vs_fork5_c1574b3_tc1": []
+  },
+  "kernel_level_supplement": {
+    "upstream_main_7406070": {
+      "note": "Kernel-level QSA supplement (NOT ft bench serve). Qwen3-1.7B does not call QSA.",
+      "triton_qsa_sparse_paged_attention": {
+        "status": "OK",
+        "max_abs": 0.01519012451171875,
+        "has_nan": false
+      }
+    },
+    "fork5_c1574b3": {
+      "note": "Kernel-level QSA supplement (NOT ft bench serve). Qwen3-1.7B does not call QSA.",
+      "triton_qsa_sparse_paged_attention": {
+        "status": "OK",
+        "max_abs": 0.01519012451171875,
+        "has_nan": false
+      }
+    },
+    "qsa_sm75_tc_abi_note": {
+      "venv_freetoken_cu130_import": "ImportError: libcudart.so.12: cannot open shared object file (compiled against cu128)",
+      "venv_exl3_cu128_import": "OK (is_qsa_sm75_tc_available() == True)"
+    },
+    "qsa_block_sparse_tc_cu128": {
+      "note": "qsa_block_sparse_paged_attention_sm75 run inside venv-exl3 (cu128) matching compiled _ext.so ABI.",
+      "is_qsa_sm75_tc_available": true,
+      "block_sparse_tc_api_d256": {
+        "status": "OK",
+        "head_dim": 256,
+        "decision_tc0": [
+          false,
+          "disabled by FREETOKEN_QSA_SM75_TC=0"
+        ],
+        "decision_tc1": [
+          true,
+          "sm75_tc_none"
+        ],
+        "max_abs_diff": 3.1e-05,
+        "mean_abs_diff": 1e-06,
+        "has_nan_tc": false,
+        "tc0_fallback_ms": 8.3438,
+        "tc1_sm75_tc_ms": 0.0975,
+        "speedup_tc1_vs_tc0": 85.577
+      }
+    }
+  }
+}

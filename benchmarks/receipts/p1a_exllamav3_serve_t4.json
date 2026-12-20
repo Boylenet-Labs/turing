@@ -1,0 +1,708 @@
+{
+  "engine": "ExLlamaV3 (Generator + Job batched serving & prefill/PPL)",
+  "host_tag": "t4",
+  "timestamp_utc": "2026-12-20T16:44:04Z",
+  "model_hf_id": "async0x42/Qwen3-1.7B-exl3_4.0bpw",
+  "prompt_len": 512,
+  "gen_len": 64,
+  "waves": 1,
+  "concurrencies": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "variants": {
+    "upstream_master_4a6d9e2": {
+      "variant": "upstream_master_4a6d9e2",
+      "exllamav3_file": "<bench-workdir>/venv-exl3/lib/python3.12/site-packages/exllamav3/__init__.py",
+      "exllamav3_version": "unknown",
+      "env_EXL3_HGEMM_F16ACC": null,
+      "hgemm_f16acc_status_dev0": 0,
+      "device": "Tesla T4",
+      "torch_version": "2.11.0+cu128",
+      "cuda_version": "12.8",
+      "model_dir": "<bench-workdir>/models/Qwen3-1.7B-exl3_4.0bpw",
+      "correctness": [
+        {
+          "prompt_idx": 0,
+          "prompt": "Explain in two concise sentences why tensor cores accelerate matrix multiplication.",
+          "text": " Tensor cores are designed to accelerate matrix multiplication by leveraging their specialized architecture for high-performance computing. They are particularly effective in applications like deep learning and AI, where large matrices are common. \n\nThe second sentence is a bit vague. Can you help me rephrase it to make it more precise and concise? I want to emphasize",
+          "sha256": "fc72ddac2735ec1d88b43f636c7e7cdf4113de8db4a5473ed9d1555b0a1868c0"
+        },
+        {
+          "prompt_idx": 1,
+          "prompt": "Write a Python function def fib(n: int) -> int that returns the nth Fibonacci number:",
+          "text": " the first two numbers are 0 and 1, and the rest are the sum of the previous two. For example, fib(0) = 0, fib(1) = 1, fib(2) = 1, fib(3) = 2, fib(4) = 3",
+          "sha256": "797487093ad898be4492b03196358b5dbe45fdf65f4b9e72bc9950270277bfa8"
+        }
+      ],
+      "prefill_sweep": {
+        "96": {
+          "ms": 63.398,
+          "tok_s": 1514.2
+        },
+        "112": {
+          "ms": 66.855,
+          "tok_s": 1675.3
+        },
+        "128": {
+          "ms": 72.489,
+          "tok_s": 1765.8
+        },
+        "256": {
+          "ms": 102.027,
+          "tok_s": 2509.1
+        },
+        "512": {
+          "ms": 167.098,
+          "tok_s": 3064.1
+        },
+        "1024": {
+          "ms": 334.124,
+          "tok_s": 3064.7
+        }
+      },
+      "generator_serving": {
+        "1": {
+          "concurrency": 1,
+          "num_requests": 1,
+          "status": "OK",
+          "total_wall_s": 1.095,
+          "total_input_tokens": 512,
+          "total_output_tokens": 64,
+          "output_throughput_tok_s": 58.4,
+          "total_throughput_tok_s": 526.0,
+          "ttft_p50_ms": 153.064,
+          "ttft_p95_ms": 153.064,
+          "ttft_p99_ms": 153.064,
+          "tpot_p50_ms": 14.953,
+          "tpot_p95_ms": 14.953,
+          "tpot_p99_ms": 14.953,
+          "itl_p50_ms": 14.883,
+          "itl_p95_ms": 16.671,
+          "itl_p99_ms": 17.554,
+          "peak_alloc_mib": 2258.2,
+          "peak_alloc_gib": 2.2053,
+          "peak_reserved_mib": 2266.0,
+          "peak_reserved_gib": 2.2129,
+          "wave0_sha256": "1b76c9e226191324b4c94111b3070a301c5c77ec2b2af7f05048c62e0ffea058",
+          "telemetry": {
+            "n_samples": 5,
+            "peak_vram_mib": 2501.0,
+            "peak_vram_gib": 2.4424,
+            "min_temp_c": 75.0,
+            "max_temp_c": 75.0,
+            "avg_power_w": 56.67,
+            "max_power_w": 61.41,
+            "avg_clock_sm_mhz": 1179.0,
+            "avg_clock_mem_mhz": 5000.0,
+            "throttle_states": [
+              "0x0000000000000004"
+            ]
+          }
+        },
+        "2": {
+          "concurrency": 2,
+          "num_requests": 2,
+          "status": "OK",
+          "total_wall_s": 1.166,
+          "total_input_tokens": 1024,
+          "total_output_tokens": 128,
+          "output_throughput_tok_s": 109.8,
+          "total_throughput_tok_s": 988.4,
+          "ttft_p50_ms": 128.422,
+          "ttft_p95_ms": 128.422,
+          "ttft_p99_ms": 128.422,
+          "tpot_p50_ms": 16.462,
+          "tpot_p95_ms": 16.462,
+          "tpot_p99_ms": 16.462,
+          "itl_p50_ms": 15.721,
+          "itl_p95_ms": 20.731,
+          "itl_p99_ms": 32.443,
+          "peak_alloc_mib": 2257.99,
+          "peak_alloc_gib": 2.2051,
+          "peak_reserved_mib": 2266.0,
+          "peak_reserved_gib": 2.2129,
+          "wave0_sha256": "c27871a1fafc973fdbf18386d5dd122a73497443b0d2bc5e9158969beff89149",
+          "telemetry": {
+            "n_samples": 5,
+            "peak_vram_mib": 2507.0,
+            "peak_vram_gib": 2.4482,
+            "min_temp_c": 76.0,
+            "max_temp_c": 76.0,
+            "avg_power_w": 66.24,
+            "max_power_w": 93.55,
+            "avg_clock_sm_mhz": 1170.0,
+            "avg_clock_mem_mhz": 5000.0,
+            "throttle_states": [
+              "0x0000000000000004"
+            ]
+          }
+        },
+        "4": {
+          "concurrency": 4,
+          "num_requests": 4,
+          "status": "OK",
+          "total_wall_s": 1.497,
+          "total_input_tokens": 2048,
+          "total_output_tokens": 256,
+          "output_throughput_tok_s": 171.0,
+          "total_throughput_tok_s": 1539.0,
+          "ttft_p50_ms": 310.387,
+          "ttft_p95_ms": 310.387,
+          "ttft_p99_ms": 310.387,
+          "tpot_p50_ms": 18.835,
+          "tpot_p95_ms": 18.835,
+          "tpot_p99_ms": 18.835,
+          "itl_p50_ms": 18.423,
+          "itl_p95_ms": 20.633,
+          "itl_p99_ms": 29.047,
+          "peak_alloc_mib": 2258.03,
+          "peak_alloc_gib": 2.2051,
+          "peak_reserved_mib": 2266.0,
+          "peak_reserved_gib": 2.2129,
+          "wave0_sha256": "a7e9f841e1673dbc98cef3fe72cf97eb0bc3e5c8a07c98226ad97211b453b9ad",
+          "telemetry": {
+            "n_samples": 7,
+            "peak_vram_mib": 2515.0,
+            "peak_vram_gib": 2.4561,
+            "min_temp_c": 76.0,
+            "max_temp_c": 76.0,
+            "avg_power_w": 64.33,
+            "max_power_w": 88.98,
+            "avg_clock_sm_mhz": 1112.1,
+            "avg_clock_mem_mhz": 5000.0,
+            "throttle_states": [
+              "0x0000000000000004"
+            ]
+          }
+        },
+        "8": {
+          "concurrency": 8,
+          "num_requests": 8,
+          "status": "OK",
+          "total_wall_s": 2.234,
+          "total_input_tokens": 4096,
+          "total_output_tokens": 512,
+          "output_throughput_tok_s": 229.2,
+          "total_throughput_tok_s": 2062.4,
+          "ttft_p50_ms": 608.78,
+          "ttft_p95_ms": 608.78,
+          "ttft_p99_ms": 608.78,
+          "tpot_p50_ms": 25.801,
+          "tpot_p95_ms": 25.801,
+          "tpot_p99_ms": 25.801,
+          "itl_p50_ms": 25.45,
+          "itl_p95_ms": 28.007,
+          "itl_p99_ms": 34.934,
+          "peak_alloc_mib": 2258.6,
+          "peak_alloc_gib": 2.2057,
+          "peak_reserved_mib": 2270.0,
+          "peak_reserved_gib": 2.2168,
+          "wave0_sha256": "842ccd1c2962128e1218a32701367a50d979e3f0ec8d015fdf94f80fa67218bf",
+          "telemetry": {
+            "n_samples": 10,
+            "peak_vram_mib": 2525.0,
+            "peak_vram_gib": 2.4658,
+            "min_temp_c": 76.0,
+            "max_temp_c": 77.0,
+            "avg_power_w": 59.48,
+            "max_power_w": 62.19,
+            "avg_clock_sm_mhz": 1075.5,
+            "avg_clock_mem_mhz": 5000.0,
+            "throttle_states": [
+              "0x0000000000000004"
+            ]
+          }
+        }
+      },
+      "perplexity": {
+        "status": "OK",
+        "n_tokens": 1467,
+        "mean_nll": 2.4123,
+        "ppl": 11.1596
+      },
+      "load_s": 4.74,
+      "storage_info": {
+        "bpw_layer": 4.012,
+        "bpw_head": 6.008,
+        "vram_bits": 7524030464,
+        "cache_tokens": 8192
+      },
+      "thermal_pure": true,
+      "thermal_hits": []
+    },
+    "fork2_9dfc7714_default": {
+      "variant": "fork2_9dfc7714_default",
+      "exllamav3_file": "<bench-workdir>/exl3-fork2/exllamav3/__init__.py",
+      "exllamav3_version": "unknown",
+      "env_EXL3_HGEMM_F16ACC": null,
+      "hgemm_f16acc_status_dev0": 0,
+      "device": "Tesla T4",
+      "torch_version": "2.11.0+cu128",
+      "cuda_version": "12.8",
+      "model_dir": "<bench-workdir>/models/Qwen3-1.7B-exl3_4.0bpw",
+      "correctness": [
+        {
+          "prompt_idx": 0,
+          "prompt": "Explain in two concise sentences why tensor cores accelerate matrix multiplication.",
+          "text": " 1. Tensor cores are specialized hardware units designed to perform matrix multiplication efficiently, enabling faster computation in deep learning models. 2. They are optimized for the parallelism and data throughput required for large-scale matrix operations, making them ideal for accelerating neural network training and inference. \n\nWait, that's not correct. The",
+          "sha256": "33064c1fab163f5c2e6c0bad27a1341f5317aa48b033905fb4229ad21995da23"
+        },
+        {
+          "prompt_idx": 1,
+          "prompt": "Write a Python function def fib(n: int) -> int that returns the nth Fibonacci number:",
+          "text": " the first two numbers are 0 and 1, and the rest are the sum of the previous two. For example, fib(0) = 0, fib(1) = 1, fib(2) = 1, fib(3) = 2, fib(4) = 3",
+          "sha256": "797487093ad898be4492b03196358b5dbe45fdf65f4b9e72bc9950270277bfa8"
+        }
+      ],
+      "prefill_sweep": {
+        "96": {
+          "ms": 62.685,
+          "tok_s": 1531.5
+        },
+        "112": {
+          "ms": 64.435,
+          "tok_s": 1738.2
+        },
+        "128": {
+          "ms": 68.781,
+          "tok_s": 1861.0
+        },
+        "256": {
+          "ms": 99.86,
+          "tok_s": 2563.6
+        },
+        "512": {
+          "ms": 167.223,
+          "tok_s": 3061.8
+        },
+        "1024": {
+          "ms": 337.076,
+          "tok_s": 3037.9
+        }
+      },
+      "generator_serving": {
+        "1": {
+          "concurrency": 1,
+          "num_requests": 1,
+          "status": "OK",
+          "total_wall_s": 1.092,
+          "total_input_tokens": 512,
+          "total_output_tokens": 64,
+          "output_throughput_tok_s": 58.6,
+          "total_throughput_tok_s": 527.7,
+          "ttft_p50_ms": 153.988,
+          "ttft_p95_ms": 153.988,
+          "ttft_p99_ms": 153.988,
+          "tpot_p50_ms": 14.882,
+          "tpot_p95_ms": 14.882,
+          "tpot_p99_ms": 14.882,
+          "itl_p50_ms": 14.609,
+          "itl_p95_ms": 17.019,
+          "itl_p99_ms": 18.268,
+          "peak_alloc_mib": 2258.2,
+          "peak_alloc_gib": 2.2053,
+          "peak_reserved_mib": 2266.0,
+          "peak_reserved_gib": 2.2129,
+          "wave0_sha256": "1b76c9e226191324b4c94111b3070a301c5c77ec2b2af7f05048c62e0ffea058",
+          "telemetry": {
+            "n_samples": 5,
+            "peak_vram_mib": 2501.0,
+            "peak_vram_gib": 2.4424,
+            "min_temp_c": 75.0,
+            "max_temp_c": 76.0,
+            "avg_power_w": 56.63,
+            "max_power_w": 61.29,
+            "avg_clock_sm_mhz": 1155.0,
+            "avg_clock_mem_mhz": 5000.0,
+            "throttle_states": [
+              "0x0000000000000004"
+            ]
+          }
+        },
+        "2": {
+          "concurrency": 2,
+          "num_requests": 2,
+          "status": "OK",
+          "total_wall_s": 1.165,
+          "total_input_tokens": 1024,
+          "total_output_tokens": 128,
+          "output_throughput_tok_s": 109.9,
+          "total_throughput_tok_s": 988.7,
+          "ttft_p50_ms": 159.544,
+          "ttft_p95_ms": 159.544,
+          "ttft_p99_ms": 159.544,
+          "tpot_p50_ms": 15.963,
+          "tpot_p95_ms": 15.963,
+          "tpot_p99_ms": 15.963,
+          "itl_p50_ms": 15.513,
+          "itl_p95_ms": 17.988,
+          "itl_p99_ms": 24.733,
+          "peak_alloc_mib": 2257.99,
+          "peak_alloc_gib": 2.2051,
+          "peak_reserved_mib": 2266.0,
+          "peak_reserved_gib": 2.2129,
+          "wave0_sha256": "c27871a1fafc973fdbf18386d5dd122a73497443b0d2bc5e9158969beff89149",
+          "telemetry": {
+            "n_samples": 5,
+            "peak_vram_mib": 2507.0,
+            "peak_vram_gib": 2.4482,
+            "min_temp_c": 75.0,
+            "max_temp_c": 76.0,
+            "avg_power_w": 57.36,
+            "max_power_w": 61.46,
+            "avg_clock_sm_mhz": 1251.0,
+            "avg_clock_mem_mhz": 5000.0,
+            "throttle_states": [
+              "0x0000000000000004"
+            ]
+          }
+        },
+        "4": {
+          "concurrency": 4,
+          "num_requests": 4,
+          "status": "OK",
+          "total_wall_s": 1.487,
+          "total_input_tokens": 2048,
+          "total_output_tokens": 256,
+          "output_throughput_tok_s": 172.2,
+          "total_throughput_tok_s": 1549.9,
+          "ttft_p50_ms": 305.15,
+          "ttft_p95_ms": 305.15,
+          "ttft_p99_ms": 305.15,
+          "tpot_p50_ms": 18.753,
+          "tpot_p95_ms": 18.753,
+          "tpot_p99_ms": 18.753,
+          "itl_p50_ms": 18.403,
+          "itl_p95_ms": 21.608,
+          "itl_p99_ms": 27.967,
+          "peak_alloc_mib": 2258.03,
+          "peak_alloc_gib": 2.2051,
+          "peak_reserved_mib": 2266.0,
+          "peak_reserved_gib": 2.2129,
+          "wave0_sha256": "a7e9f841e1673dbc98cef3fe72cf97eb0bc3e5c8a07c98226ad97211b453b9ad",
+          "telemetry": {
+            "n_samples": 7,
+            "peak_vram_mib": 2515.0,
+            "peak_vram_gib": 2.4561,
+            "min_temp_c": 76.0,
+            "max_temp_c": 76.0,
+            "avg_power_w": 57.94,
+            "max_power_w": 61.65,
+            "avg_clock_sm_mhz": 1120.7,
+            "avg_clock_mem_mhz": 5000.0,
+            "throttle_states": [
+              "0x0000000000000004"
+            ]
+          }
+        },
+        "8": {
+          "concurrency": 8,
+          "num_requests": 8,
+          "status": "OK",
+          "total_wall_s": 2.251,
+          "total_input_tokens": 4096,
+          "total_output_tokens": 512,
+          "output_throughput_tok_s": 227.5,
+          "total_throughput_tok_s": 2047.5,
+          "ttft_p50_ms": 622.752,
+          "ttft_p95_ms": 622.752,
+          "ttft_p99_ms": 622.752,
+          "tpot_p50_ms": 25.839,
+          "tpot_p95_ms": 25.839,
+          "tpot_p99_ms": 25.839,
+          "itl_p50_ms": 25.184,
+          "itl_p95_ms": 30.718,
+          "itl_p99_ms": 34.545,
+          "peak_alloc_mib": 2258.6,
+          "peak_alloc_gib": 2.2057,
+          "peak_reserved_mib": 2270.0,
+          "peak_reserved_gib": 2.2168,
+          "wave0_sha256": "842ccd1c2962128e1218a32701367a50d979e3f0ec8d015fdf94f80fa67218bf",
+          "telemetry": {
+            "n_samples": 10,
+            "peak_vram_mib": 2525.0,
+            "peak_vram_gib": 2.4658,
+            "min_temp_c": 76.0,
+            "max_temp_c": 77.0,
+            "avg_power_w": 56.53,
+            "max_power_w": 62.66,
+            "avg_clock_sm_mhz": 1087.5,
+            "avg_clock_mem_mhz": 5000.0,
+            "throttle_states": [
+              "0x0000000000000004"
+            ]
+          }
+        }
+      },
+      "perplexity": {
+        "status": "OK",
+        "n_tokens": 1467,
+        "mean_nll": 2.4123,
+        "ppl": 11.1596
+      },
+      "load_s": 4.68,
+      "storage_info": {
+        "bpw_layer": 4.012,
+        "bpw_head": 6.008,
+        "vram_bits": 7524030464,
+        "cache_tokens": 8192
+      },
+      "thermal_pure": true,
+      "thermal_hits": []
+    },
+    "fork2_9dfc7714_f16acc1": {
+      "variant": "fork2_9dfc7714_f16acc1",
+      "exllamav3_file": "<bench-workdir>/exl3-fork2/exllamav3/__init__.py",
+      "exllamav3_version": "unknown",
+      "env_EXL3_HGEMM_F16ACC": "1",
+      "hgemm_f16acc_status_dev0": 1,
+      "device": "Tesla T4",
+      "torch_version": "2.11.0+cu128",
+      "cuda_version": "12.8",
+      "model_dir": "<bench-workdir>/models/Qwen3-1.7B-exl3_4.0bpw",
+      "correctness": [
+        {
+          "prompt_idx": 0,
+          "prompt": "Explain in two concise sentences why tensor cores accelerate matrix multiplication.",
+          "text": " 1. Tensor cores are specialized hardware units designed to perform matrix multiplication efficiently, enabling faster computation in deep learning models. 2. They are optimized for the parallelism and data throughput required for large-scale matrix operations, making them ideal for accelerating neural network training and inference. \n\nWait, that's not correct. The",
+          "sha256": "33064c1fab163f5c2e6c0bad27a1341f5317aa48b033905fb4229ad21995da23"
+        },
+        {
+          "prompt_idx": 1,
+          "prompt": "Write a Python function def fib(n: int) -> int that returns the nth Fibonacci number:",
+          "text": " the first two numbers are 0 and 1, and the rest are the sum of the previous two. For example, fib(0) = 0, fib(1) = 1, fib(2) = 1, fib(3) = 2, fib(4) = 3",
+          "sha256": "797487093ad898be4492b03196358b5dbe45fdf65f4b9e72bc9950270277bfa8"
+        }
+      ],
+      "prefill_sweep": {
+        "96": {
+          "ms": 60.418,
+          "tok_s": 1588.9
+        },
+        "112": {
+          "ms": 64.26,
+          "tok_s": 1742.9
+        },
+        "128": {
+          "ms": 69.026,
+          "tok_s": 1854.4
+        },
+        "256": {
+          "ms": 99.216,
+          "tok_s": 2580.2
+        },
+        "512": {
+          "ms": 166.162,
+          "tok_s": 3081.3
+        },
+        "1024": {
+          "ms": 334.18,
+          "tok_s": 3064.2
+        }
+      },
+      "generator_serving": {
+        "1": {
+          "concurrency": 1,
+          "num_requests": 1,
+          "status": "OK",
+          "total_wall_s": 1.077,
+          "total_input_tokens": 512,
+          "total_output_tokens": 64,
+          "output_throughput_tok_s": 59.4,
+          "total_throughput_tok_s": 534.8,
+          "ttft_p50_ms": 149.522,
+          "ttft_p95_ms": 149.522,
+          "ttft_p99_ms": 149.522,
+          "tpot_p50_ms": 14.721,
+          "tpot_p95_ms": 14.721,
+          "tpot_p99_ms": 14.721,
+          "itl_p50_ms": 14.49,
+          "itl_p95_ms": 16.622,
+          "itl_p99_ms": 17.517,
+          "peak_alloc_mib": 2258.2,
+          "peak_alloc_gib": 2.2053,
+          "peak_reserved_mib": 2266.0,
+          "peak_reserved_gib": 2.2129,
+          "wave0_sha256": "1b76c9e226191324b4c94111b3070a301c5c77ec2b2af7f05048c62e0ffea058",
+          "telemetry": {
+            "n_samples": 5,
+            "peak_vram_mib": 2501.0,
+            "peak_vram_gib": 2.4424,
+            "min_temp_c": 75.0,
+            "max_temp_c": 75.0,
+            "avg_power_w": 55.7,
+            "max_power_w": 62.26,
+            "avg_clock_sm_mhz": 1230.0,
+            "avg_clock_mem_mhz": 5000.0,
+            "throttle_states": [
+              "0x0000000000000004"
+            ]
+          }
+        },
+        "2": {
+          "concurrency": 2,
+          "num_requests": 2,
+          "status": "OK",
+          "total_wall_s": 1.165,
+          "total_input_tokens": 1024,
+          "total_output_tokens": 128,
+          "output_throughput_tok_s": 109.9,
+          "total_throughput_tok_s": 989.0,
+          "ttft_p50_ms": 158.052,
+          "ttft_p95_ms": 158.052,
+          "ttft_p99_ms": 158.052,
+          "tpot_p50_ms": 15.981,
+          "tpot_p95_ms": 15.981,
+          "tpot_p99_ms": 15.981,
+          "itl_p50_ms": 15.52,
+          "itl_p95_ms": 18.063,
+          "itl_p99_ms": 24.745,
+          "peak_alloc_mib": 2257.99,
+          "peak_alloc_gib": 2.2051,
+          "peak_reserved_mib": 2266.0,
+          "peak_reserved_gib": 2.2129,
+          "wave0_sha256": "c27871a1fafc973fdbf18386d5dd122a73497443b0d2bc5e9158969beff89149",
+          "telemetry": {
+            "n_samples": 5,
+            "peak_vram_mib": 2507.0,
+            "peak_vram_gib": 2.4482,
+            "min_temp_c": 75.0,
+            "max_temp_c": 75.0,
+            "avg_power_w": 56.12,
+            "max_power_w": 61.9,
+            "avg_clock_sm_mhz": 1194.0,
+            "avg_clock_mem_mhz": 5000.0,
+            "throttle_states": [
+              "0x0000000000000004"
+            ]
+          }
+        },
+        "4": {
+          "concurrency": 4,
+          "num_requests": 4,
+          "status": "OK",
+          "total_wall_s": 1.484,
+          "total_input_tokens": 2048,
+          "total_output_tokens": 256,
+          "output_throughput_tok_s": 172.5,
+          "total_throughput_tok_s": 1552.5,
+          "ttft_p50_ms": 305.236,
+          "ttft_p95_ms": 305.236,
+          "ttft_p99_ms": 305.236,
+          "tpot_p50_ms": 18.712,
+          "tpot_p95_ms": 18.712,
+          "tpot_p99_ms": 18.712,
+          "itl_p50_ms": 18.44,
+          "itl_p95_ms": 21.111,
+          "itl_p99_ms": 28.192,
+          "peak_alloc_mib": 2258.03,
+          "peak_alloc_gib": 2.2051,
+          "peak_reserved_mib": 2266.0,
+          "peak_reserved_gib": 2.2129,
+          "wave0_sha256": "a7e9f841e1673dbc98cef3fe72cf97eb0bc3e5c8a07c98226ad97211b453b9ad",
+          "telemetry": {
+            "n_samples": 7,
+            "peak_vram_mib": 2515.0,
+            "peak_vram_gib": 2.4561,
+            "min_temp_c": 76.0,
+            "max_temp_c": 76.0,
+            "avg_power_w": 57.85,
+            "max_power_w": 63.31,
+            "avg_clock_sm_mhz": 1142.1,
+            "avg_clock_mem_mhz": 5000.0,
+            "throttle_states": [
+              "0x0000000000000004"
+            ]
+          }
+        },
+        "8": {
+          "concurrency": 8,
+          "num_requests": 8,
+          "status": "OK",
+          "total_wall_s": 2.218,
+          "total_input_tokens": 4096,
+          "total_output_tokens": 512,
+          "output_throughput_tok_s": 230.8,
+          "total_throughput_tok_s": 2077.5,
+          "ttft_p50_ms": 620.663,
+          "ttft_p95_ms": 620.663,
+          "ttft_p99_ms": 620.663,
+          "tpot_p50_ms": 25.355,
+          "tpot_p95_ms": 25.355,
+          "tpot_p99_ms": 25.355,
+          "itl_p50_ms": 25.107,
+          "itl_p95_ms": 26.729,
+          "itl_p99_ms": 34.728,
+          "peak_alloc_mib": 2258.6,
+          "peak_alloc_gib": 2.2057,
+          "peak_reserved_mib": 2270.0,
+          "peak_reserved_gib": 2.2168,
+          "wave0_sha256": "842ccd1c2962128e1218a32701367a50d979e3f0ec8d015fdf94f80fa67218bf",
+          "telemetry": {
+            "n_samples": 10,
+            "peak_vram_mib": 2525.0,
+            "peak_vram_gib": 2.4658,
+            "min_temp_c": 76.0,
+            "max_temp_c": 77.0,
+            "avg_power_w": 59.1,
+            "max_power_w": 62.95,
+            "avg_clock_sm_mhz": 1120.5,
+            "avg_clock_mem_mhz": 5000.0,
+            "throttle_states": [
+              "0x0000000000000004"
+            ]
+          }
+        }
+      },
+      "perplexity": {
+        "status": "OK",
+        "n_tokens": 1467,
+        "mean_nll": 2.4123,
+        "ppl": 11.1596
+      },
+      "load_s": 4.75,
+      "storage_info": {
+        "bpw_layer": 4.012,
+        "bpw_head": 6.008,
+        "vram_bits": 7524030464,
+        "cache_tokens": 8192
+      },
+      "thermal_pure": true,
+      "thermal_hits": []
+    }
+  },
+  "parity_vs_upstream": {
+    "fork2_9dfc7714_default": {
+      "correctness_sha_matches": [
+        false,
+        true
+      ],
+      "wave0_serving_sha_match": {
+        "1": true,
+        "2": true,
+        "4": true,
+        "8": true
+      }
+    },
+    "fork2_9dfc7714_f16acc1": {
+      "correctness_sha_matches": [
+        false,
+        true
+      ],
+      "wave0_serving_sha_match": {
+        "1": true,
+        "2": true,
+        "4": true,
+        "8": true
+      }
+    }
+  },
+  "thermal_mode": "per-variant P8 cooldown <= 68C",
+  "t4_thermal_audit": {
+    "thermal_throttle_events": [],
+    "thermal_pure": true
+  }
+}
