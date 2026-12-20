@@ -1,4 +1,6 @@
-# boylenet-turing
+# Boylenet Turing
+
+*Extending the useful life of Turing GPUs.*
 
 **Turing (`sm_75`) CUDA kernels, 25GbE `RoCEv2` KV-cache transport, upstream PR patches, and honest `NO-GO` proofs — backed by live silicon receipts from Tesla T4, GeForce RTX 2080 Ti, and Intel Arrow Lake Arc Vulkan 1.4.**
 
