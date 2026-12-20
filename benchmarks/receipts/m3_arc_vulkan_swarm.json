@@ -1,0 +1,152 @@
+{
+  "timestamp_utc": "2026-12-20T04:57:47Z",
+  "nodes": [
+    "edge-node-1",
+    "edge-node-2",
+    "edge-node-3"
+  ],
+  "idle_power": {
+    "timestamp_utc": "2026-12-20T04:57:32Z",
+    "cluster_total_watts": 2224.8,
+    "apc_1500_pct": 80.0,
+    "hosts_w": {
+      "edge-node-1": 10.55,
+      "edge-node-2": 10.41,
+      "edge-node-3": 11.09
+    }
+  },
+  "discovered_models": {
+    "edge-node-1": [
+      "local:gemma-4-26b-a4b-it-ultra-uncensored-heretic-q3_k_l:21998d43485e"
+    ],
+    "edge-node-2": [
+      "local:gemma-4-26b-a4b-it-ultra-uncensored-heretic-q3_k_l:21998d43485e"
+    ],
+    "edge-node-3": [
+      "local:gemma-4-26b-a4b-it-ultra-uncensored-heretic-q3_k_l:21998d43485e"
+    ]
+  },
+  "single_node_edge-node-1": [
+    {
+      "label": "Gemma-4-26B-A4B-Q3_K_L",
+      "model_id": "local:gemma-4-26b-a4b-it-ultra-uncensored-heretic-q3_k_l:21998d43485e",
+      "warmup_wall_s": null,
+      "measured": {
+        "wall_s": 195.884,
+        "usage": {
+          "prompt_tokens": 63,
+          "completion_tokens": 160,
+          "total_tokens": 223,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 63,
+          "prompt_ms": 112560.876227,
+          "time_to_first_token_ms": 112566.758036,
+          "prompt_per_token_ms": 1786.680575031746,
+          "prompt_per_second": 0.5596971355566631,
+          "predicted_n": 160,
+          "predicted_ms": 48534.640163,
+          "predicted_per_token_ms": 305.24930920125786,
+          "predicted_per_second": 3.276010689808563,
+          "sampler_ms": 0.0,
+          "parser_ms": 18.094618999999998
+        },
+        "finish_reason": "length",
+        "preview": "Here are 5 concise reasons why this architecture is well-suited for MoE LLM inference:\n\n*   **Elimination of Data Movement Overhead:** Unified memory allows the GPU to access SSD-r",
+        "node": "edge-node-1",
+        "model": "local:gemma-4-26b-a4b-it-ultra-uncensored-heretic-q3_k_l:21998d43485e"
+      },
+      "pp_tok_s": 0.56,
+      "tg_tok_s": 3.28,
+      "avg_watts": 16.15,
+      "peak_watts": 22.94,
+      "tg_per_watt": 0.203
+    }
+  ],
+  "swarm_3node_concurrent": [
+    {
+      "label": "Gemma-4-26B-A4B-Q3_K_L",
+      "nodes": [
+        "edge-node-1",
+        "edge-node-2",
+        "edge-node-3"
+      ],
+      "wall_s": 176.553,
+      "total_completion_tokens": 185,
+      "sum_node_tg_tok_s": 6.86,
+      "aggregate_wall_tg_tok_s": 1.05,
+      "avg_total_watts": 89.34,
+      "peak_total_watts": 113.94,
+      "agg_tok_s_per_watt": 0.012,
+      "per_node": [
+        {
+          "wall_s": 175.703,
+          "usage": {
+            "prompt_tokens": 63,
+            "completion_tokens": 160,
+            "total_tokens": 223,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 63,
+            "prompt_ms": 108299.039668,
+            "time_to_first_token_ms": 109443.71679699999,
+            "prompt_per_token_ms": 1719.0323756825396,
+            "prompt_per_second": 0.5817226098507605,
+            "predicted_n": 160,
+            "predicted_ms": 65635.430167,
+            "predicted_per_token_ms": 412.801447591195,
+            "predicted_per_second": 2.422472125122775,
+            "sampler_ms": 0.0,
+            "parser_ms": 47.308308000000004
+          },
+          "finish_reason": "length",
+          "preview": "Here are 5 concise reasons why this architecture is well-suited for MoE LLM inference:\n\n*   **Elimination of Data Movement Overhead:** Unified memory allows the GPU to access SSD-r",
+          "node": "edge-node-1",
+          "model": "local:gemma-4-26b-a4b-it-ultra-uncensored-heretic-q3_k_l:21998d43485e"
+        },
+        {
+          "wall_s": 26.066,
+          "usage": {
+            "prompt_tokens": 63,
+            "completion_tokens": 25,
+            "total_tokens": 88,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 63,
+            "prompt_ms": 20212.860752,
+            "time_to_first_token_ms": 20215.345693,
+            "prompt_per_token_ms": 320.83905955555554,
+            "prompt_per_second": 3.1168274878540556,
+            "predicted_n": 25,
+            "predicted_ms": 5402.920102,
+            "predicted_per_token_ms": 225.12167091666666,
+            "predicted_per_second": 4.442042367259126,
+            "sampler_ms": 0.0,
+            "parser_ms": 2.25405
+          },
+          "finish_reason": "stop",
+          "preview": "Weightss\u5bfcs\n,,,,,,,,.,.,,,,\u7684,,",
+          "node": "edge-node-2",
+          "model": "local:gemma-4-26b-a4b-it-ultra-uncensored-heretic-q3_k_l:21998d43485e"
+        },
+        {
+          "node": "edge-node-3",
+          "model": "local:gemma-4-26b-a4b-it-ultra-uncensored-heretic-q3_k_l:21998d43485e",
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json, sys, time, urllib.request; url=\"http://127.0.0.1:19280/v1/chat/completions\"; body=sys.stdin.read().encode(); req=urllib.request.Request(url, data=body, headers={\"Content-Type\":\"application/json\"}); t0=time.perf_counter(); resp=urllib.request.urlopen(req, timeout=300); raw=resp.read().decode(); dt=time.perf_c"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "meta": {
+    "device_name": "NVIDIA GeForce RTX 2080 Ti",
+    "compute_capability": "7.5",
+    "sm_count": 68,
+    "total_vram_mib": 11263.6,
+    "torch_version": "2.11.0+cu128",
+    "cuda_version": "12.8",
+    "patch_cubin_disabled": "0",
+    "compiler": "nvrtc",
+    "timestamp_utc": "2026-12-20T04:52:38Z"
+  },
+  "cublas_fp16_4096": [
+    {
+      "shape_m": 1,
+      "time_ms": 0.0761,
+      "memory_gbps": 441.07,
+      "compute_tops": 0.44
+    },
+    {
+      "shape_m": 8,
+      "time_ms": 0.0857,
+      "memory_gbps": 393.27,
+      "compute_tops": 3.13
+    },
+    {
+      "shape_m": 32,
+      "time_ms": 0.0909,
+      "memory_gbps": 374.96,
+      "compute_tops": 11.81
+    },
+    {
+      "shape_m": 128,
+      "time_ms": 0.1515,
+      "memory_gbps": 235.25,
+      "compute_tops": 28.34
+    },
+    {
+      "shape_m": 512,
+      "time_ms": 0.2772,
+      "memory_gbps": 151.3,
+      "compute_tops": 61.97
+    },
+    {
+      "shape_m": 2048,
+      "time_ms": 1.1069,
+      "memory_gbps": 60.63,
+      "compute_tops": 62.08
+    }
+  ],
+  "rungs": {
+    "W8A16_m16n8k8": {
+      "correctness": {
+        "status": "PASS",
+        "cases_passed": 3,
+        "max_rel_error": 0.0
+      },
+      "benchmarks": [
+        {
+          "shape_m": 1,
+          "time_ms": 0.0424,
+          "memory_gbps": 396.91,
+          "compute_tops": 0.79
+        },
+        {
+          "shape_m": 8,
+          "time_ms": 0.0432,
+          "memory_gbps": 392.37,
+          "compute_tops": 6.22
+        },
+        {
+          "shape_m": 32,
+          "time_ms": 0.0437,
+          "memory_gbps": 396.84,
+          "compute_tops": 24.59
+        },
+        {
+          "shape_m": 128,
+          "time_ms": 0.1005,
+          "memory_gbps": 187.97,
+          "compute_tops": 42.71
+        },
+        {
+          "shape_m": 512,
+          "time_ms": 0.3274,
+          "memory_gbps": 76.94,
+          "compute_tops": 52.47
+        },
+        {
+          "shape_m": 2048,
+          "time_ms": 1.3008,
+          "memory_gbps": 38.71,
+          "compute_tops": 52.83
+        }
+      ]
+    },
+    "W4A16_f32acc_m16n8k8": {
+      "correctness": {
+        "status": "PASS",
+        "cases_passed": 3,
+        "max_rel_error": 0.0
+      },
+      "benchmarks": [
+        {
+          "shape_m": 1,
+          "time_ms": 0.0274,
+          "memory_gbps": 316.71,
+          "compute_tops": 1.22
+        },
+        {
+          "shape_m": 8,
+          "time_ms": 0.0282,
+          "memory_gbps": 312.46,
+          "compute_tops": 9.53
+        },
+        {
+          "shape_m": 32,
+          "time_ms": 0.0385,
+          "memory_gbps": 238.98,
+          "compute_tops": 27.91
+        },
+        {
+          "shape_m": 128,
+          "time_ms": 0.0924,
+          "memory_gbps": 116.48,
+          "compute_tops": 46.47
+        },
+        {
+          "shape_m": 512,
+          "time_ms": 0.294,
+          "memory_gbps": 58.01,
+          "compute_tops": 58.43
+        },
+        {
+          "shape_m": 2048,
+          "time_ms": 1.2897,
+          "memory_gbps": 32.74,
+          "compute_tops": 53.28
+        }
+      ]
+    },
+    "W4A16_f16acc_m16n8k8": {
+      "correctness": {
+        "status": "PASS",
+        "cases_passed": 3,
+        "max_rel_error": 0.0
+      },
+      "benchmarks": [
+        {
+          "shape_m": 1,
+          "time_ms": 0.027,
+          "memory_gbps": 321.95,
+          "compute_tops": 1.24
+        },
+        {
+          "shape_m": 8,
+          "time_ms": 0.0279,
+          "memory_gbps": 315.79,
+          "compute_tops": 9.63
+        },
+        {
+          "shape_m": 32,
+          "time_ms": 0.0327,
+          "memory_gbps": 281.54,
+          "compute_tops": 32.89
+        },
+        {
+          "shape_m": 128,
+          "time_ms": 0.063,
+          "memory_gbps": 170.98,
+          "compute_tops": 68.21
+        },
+        {
+          "shape_m": 512,
+          "time_ms": 0.1797,
+          "memory_gbps": 94.93,
+          "compute_tops": 95.61
+        },
+        {
+          "shape_m": 2048,
+          "time_ms": 0.8696,
+          "memory_gbps": 48.56,
+          "compute_tops": 79.03
+        }
+      ]
+    },
+    "MXFP4xFP16_m16n8k8": {
+      "correctness": {
+        "status": "PASS",
+        "cases_passed": 3,
+        "max_rel_error": 0.0
+      },
+      "benchmarks": [
+        {
+          "shape_m": 1,
+          "error": "NONFINITE_OUTPUT"
+        },
+        {
+          "shape_m": 8,
+          "error": "NONFINITE_OUTPUT"
+        },
+        {
+          "shape_m": 32,
+          "error": "NONFINITE_OUTPUT"
+        },
+        {
+          "shape_m": 128,
+          "error": "NONFINITE_OUTPUT"
+        },
+        {
+          "shape_m": 512,
+          "error": "NONFINITE_OUTPUT"
+        },
+        {
+          "shape_m": 2048,
+          "error": "NONFINITE_OUTPUT"
+        }
+      ]
+    },
+    "W8A8_m8n8k16": {
+      "correctness": {
+        "status": "PASS",
+        "cases_passed": 3,
+        "max_rel_error": 0.0
+      },
+      "benchmarks": [
+        {
+          "shape_m": 1,
+          "time_ms": 0.042,
+          "memory_gbps": 400.03,
+          "compute_tops": 0.8
+        },
+        {
+          "shape_m": 8,
+          "time_ms": 0.0421,
+          "memory_gbps": 401.14,
+          "compute_tops": 6.37
+        },
+        {
+          "shape_m": 32,
+          "time_ms": 0.0432,
+          "memory_gbps": 398.32,
+          "compute_tops": 24.87
+        },
+        {
+          "shape_m": 128,
+          "time_ms": 0.0583,
+          "memory_gbps": 314.96,
+          "compute_tops": 73.61
+        },
+        {
+          "shape_m": 512,
+          "time_ms": 0.1613,
+          "memory_gbps": 143.17,
+          "compute_tops": 106.49
+        },
+        {
+          "shape_m": 2048,
+          "time_ms": 0.5891,
+          "memory_gbps": 71.25,
+          "compute_tops": 116.65
+        }
+      ]
+    },
+    "W4A8_m8n8k16": {
+      "correctness": {
+        "status": "PASS",
+        "cases_passed": 3,
+        "max_rel_error": 0.0
+      },
+      "benchmarks": [
+        {
+          "shape_m": 1,
+          "time_ms": 0.6273,
+          "memory_gbps": 13.84,
+          "compute_tops": 0.05
+        },
+        {
+          "shape_m": 8,
+          "time_ms": 0.4569,
+          "memory_gbps": 19.19,
+          "compute_tops": 0.59
+        },
+        {
+          "shape_m": 32,
+          "time_ms": 0.0383,
+          "memory_gbps": 236.33,
+          "compute_tops": 28.0
+        },
+        {
+          "shape_m": 128,
+          "time_ms": 0.0828,
+          "memory_gbps": 123.74,
+          "compute_tops": 51.89
+        },
+        {
+          "shape_m": 512,
+          "time_ms": 0.1627,
+          "memory_gbps": 91.97,
+          "compute_tops": 105.6
+        },
+        {
+          "shape_m": 2048,
+          "time_ms": 0.5424,
+          "memory_gbps": 62.39,
+          "compute_tops": 126.69
+        }
+      ]
+    },
+    "W4A4_m8n8k32": {
+      "error": "RuntimeError: check_curesult, <humming-repo>/humming/csrc/launcher/././utils.h:25, cuFuncSetAttribute failed with error: CUDA_ERROR_INVALID_VALUE (invalid argument)",
+      "traceback": "<humming-repo>/humming/layer.py\", line 703, in forward\n    return humming_forward(\n           ^^^^^^^^^^^^^^^^\n  File \"<humming-repo>/humming/forward.py\", line 193, in humming_forward\n    return ops.humming_gemm(\n           ^^^^^^^^^^^^^^^^^\n  File \"<humming-repo>/humming/ops/gemm.py\", line 82, in humming_gemm\n    return launch_kernel(\n           ^^^^^^^^^^^^^^\n  File \"<humming-repo>/humming/ops/launcher.py\", line 81, in launch_kernel\n    return torch.ops.humming.launch_kernel.default(*launch_args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<venv>/lib/python3.12/site-packages/torch/_ops.py\", line 865, in __call__\n    return self._op(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: check_curesult, <humming-repo>/humming/csrc/launcher/././utils.h:25, cuFuncSetAttribute failed with error: CUDA_ERROR_INVALID_VALUE (invalid argument)\n"
+    },
+    "MoE_W4A16_64E_top8": {
+      "correctness": {
+        "status": "PASS",
+        "cases_passed": 3,
+        "max_rel_error": 0.0
+      },
+      "benchmarks": [
+        {
+          "shape_m": 1,
+          "time_ms": 0.0776,
+          "memory_gbps": 446.66,
+          "compute_tops": 1.73
+        },
+        {
+          "shape_m": 8,
+          "time_ms": 0.4983,
+          "memory_gbps": 556.2,
+          "compute_tops": 2.15
+        },
+        {
+          "shape_m": 32,
+          "time_ms": 0.5021,
+          "memory_gbps": 553.93,
+          "compute_tops": 8.55
+        },
+        {
+          "shape_m": 128,
+          "time_ms": 0.5325,
+          "memory_gbps": 529.74,
+          "compute_tops": 32.26
+        },
+        {
+          "shape_m": 512,
+          "time_ms": 1.4879,
+          "memory_gbps": 200.16,
+          "compute_tops": 46.19
+        }
+      ]
+    }
+  }
+}

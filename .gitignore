@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Rust
+target/
+
+# OS / Editor
+.DS_Store
+*.swp
+*~

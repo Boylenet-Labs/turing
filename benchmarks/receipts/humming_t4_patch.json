@@ -1,0 +1,354 @@
+{
+  "meta": {
+    "device_name": "Tesla T4",
+    "compute_capability": "7.5",
+    "sm_count": 40,
+    "total_vram_mib": 15095.1,
+    "torch_version": "2.11.0+cu128",
+    "cuda_version": "12.8",
+    "patch_cubin_disabled": "0",
+    "compiler": "nvrtc",
+    "timestamp_utc": "2026-12-20T04:50:31Z"
+  },
+  "cublas_fp16_4096": [
+    {
+      "shape_m": 1,
+      "time_ms": 0.1822,
+      "memory_gbps": 184.29,
+      "compute_tops": 0.18
+    },
+    {
+      "shape_m": 8,
+      "time_ms": 0.202,
+      "memory_gbps": 166.79,
+      "compute_tops": 1.33
+    },
+    {
+      "shape_m": 32,
+      "time_ms": 0.153,
+      "memory_gbps": 222.8,
+      "compute_tops": 7.02
+    },
+    {
+      "shape_m": 128,
+      "time_ms": 0.1963,
+      "memory_gbps": 181.6,
+      "compute_tops": 21.88
+    },
+    {
+      "shape_m": 512,
+      "time_ms": 0.6552,
+      "memory_gbps": 64.01,
+      "compute_tops": 26.22
+    },
+    {
+      "shape_m": 2048,
+      "time_ms": 3.4706,
+      "memory_gbps": 19.34,
+      "compute_tops": 19.8
+    }
+  ],
+  "rungs": {
+    "W8A16_m16n8k8": {
+      "correctness": {
+        "status": "PASS",
+        "cases_passed": 3,
+        "max_rel_error": 0.0
+      },
+      "benchmarks": [
+        {
+          "shape_m": 1,
+          "time_ms": 0.0806,
+          "memory_gbps": 208.67,
+          "compute_tops": 0.42
+        },
+        {
+          "shape_m": 8,
+          "time_ms": 0.0819,
+          "memory_gbps": 206.72,
+          "compute_tops": 3.28
+        },
+        {
+          "shape_m": 32,
+          "time_ms": 0.094,
+          "memory_gbps": 184.18,
+          "compute_tops": 11.42
+        },
+        {
+          "shape_m": 128,
+          "time_ms": 0.2032,
+          "memory_gbps": 92.99,
+          "compute_tops": 21.14
+        },
+        {
+          "shape_m": 512,
+          "time_ms": 0.6732,
+          "memory_gbps": 37.41,
+          "compute_tops": 25.52
+        },
+        {
+          "shape_m": 2048,
+          "time_ms": 3.6051,
+          "memory_gbps": 13.97,
+          "compute_tops": 19.06
+        }
+      ]
+    },
+    "W4A16_f32acc_m16n8k8": {
+      "correctness": {
+        "status": "PASS",
+        "cases_passed": 3,
+        "max_rel_error": 0.0
+      },
+      "benchmarks": [
+        {
+          "shape_m": 1,
+          "time_ms": 0.0523,
+          "memory_gbps": 165.88,
+          "compute_tops": 0.64
+        },
+        {
+          "shape_m": 8,
+          "time_ms": 0.0542,
+          "memory_gbps": 162.12,
+          "compute_tops": 4.95
+        },
+        {
+          "shape_m": 32,
+          "time_ms": 0.0621,
+          "memory_gbps": 147.91,
+          "compute_tops": 17.29
+        },
+        {
+          "shape_m": 128,
+          "time_ms": 0.1512,
+          "memory_gbps": 71.16,
+          "compute_tops": 28.41
+        },
+        {
+          "shape_m": 512,
+          "time_ms": 0.7066,
+          "memory_gbps": 24.13,
+          "compute_tops": 24.31
+        },
+        {
+          "shape_m": 2048,
+          "time_ms": 3.5465,
+          "memory_gbps": 11.9,
+          "compute_tops": 19.38
+        }
+      ]
+    },
+    "W4A16_f16acc_m16n8k8": {
+      "correctness": {
+        "status": "PASS",
+        "cases_passed": 3,
+        "max_rel_error": 0.0
+      },
+      "benchmarks": [
+        {
+          "shape_m": 1,
+          "time_ms": 0.0517,
+          "memory_gbps": 167.97,
+          "compute_tops": 0.65
+        },
+        {
+          "shape_m": 8,
+          "time_ms": 0.0527,
+          "memory_gbps": 166.8,
+          "compute_tops": 5.09
+        },
+        {
+          "shape_m": 32,
+          "time_ms": 0.0609,
+          "memory_gbps": 150.76,
+          "compute_tops": 17.62
+        },
+        {
+          "shape_m": 128,
+          "time_ms": 0.1473,
+          "memory_gbps": 73.03,
+          "compute_tops": 29.16
+        },
+        {
+          "shape_m": 512,
+          "time_ms": 0.6795,
+          "memory_gbps": 25.09,
+          "compute_tops": 25.28
+        },
+        {
+          "shape_m": 2048,
+          "time_ms": 3.3484,
+          "memory_gbps": 12.61,
+          "compute_tops": 20.52
+        }
+      ]
+    },
+    "MXFP4xFP16_m16n8k8": {
+      "correctness": {
+        "status": "PASS",
+        "cases_passed": 3,
+        "max_rel_error": 0.0
+      },
+      "benchmarks": [
+        {
+          "shape_m": 1,
+          "error": "NONFINITE_OUTPUT"
+        },
+        {
+          "shape_m": 8,
+          "error": "NONFINITE_OUTPUT"
+        },
+        {
+          "shape_m": 32,
+          "error": "NONFINITE_OUTPUT"
+        },
+        {
+          "shape_m": 128,
+          "error": "NONFINITE_OUTPUT"
+        },
+        {
+          "shape_m": 512,
+          "error": "NONFINITE_OUTPUT"
+        },
+        {
+          "shape_m": 2048,
+          "error": "NONFINITE_OUTPUT"
+        }
+      ]
+    },
+    "W8A8_m8n8k16": {
+      "correctness": {
+        "status": "PASS",
+        "cases_passed": 3,
+        "max_rel_error": 0.0
+      },
+      "benchmarks": [
+        {
+          "shape_m": 1,
+          "time_ms": 0.0794,
+          "memory_gbps": 211.8,
+          "compute_tops": 0.42
+        },
+        {
+          "shape_m": 8,
+          "time_ms": 0.0805,
+          "memory_gbps": 209.75,
+          "compute_tops": 3.33
+        },
+        {
+          "shape_m": 32,
+          "time_ms": 0.0847,
+          "memory_gbps": 203.04,
+          "compute_tops": 12.68
+        },
+        {
+          "shape_m": 128,
+          "time_ms": 0.1165,
+          "memory_gbps": 157.71,
+          "compute_tops": 36.88
+        },
+        {
+          "shape_m": 512,
+          "time_ms": 0.436,
+          "memory_gbps": 52.96,
+          "compute_tops": 39.41
+        },
+        {
+          "shape_m": 2048,
+          "time_ms": 1.7957,
+          "memory_gbps": 23.37,
+          "compute_tops": 38.27
+        }
+      ]
+    },
+    "W4A8_m8n8k16": {
+      "correctness": {
+        "status": "PASS",
+        "cases_passed": 3,
+        "max_rel_error": 0.0
+      },
+      "benchmarks": [
+        {
+          "shape_m": 1,
+          "time_ms": 0.0785,
+          "memory_gbps": 110.54,
+          "compute_tops": 0.43
+        },
+        {
+          "shape_m": 8,
+          "time_ms": 0.0746,
+          "memory_gbps": 117.38,
+          "compute_tops": 3.6
+        },
+        {
+          "shape_m": 32,
+          "time_ms": 0.0636,
+          "memory_gbps": 142.31,
+          "compute_tops": 16.88
+        },
+        {
+          "shape_m": 128,
+          "time_ms": 0.1265,
+          "memory_gbps": 80.87,
+          "compute_tops": 33.94
+        },
+        {
+          "shape_m": 512,
+          "time_ms": 0.3934,
+          "memory_gbps": 38.01,
+          "compute_tops": 43.67
+        },
+        {
+          "shape_m": 2048,
+          "time_ms": 1.9132,
+          "memory_gbps": 17.68,
+          "compute_tops": 35.92
+        }
+      ]
+    },
+    "W4A4_m8n8k32": {
+      "error": "RuntimeError: check_curesult, <humming-repo>/humming/csrc/launcher/././utils.h:25, cuFuncSetAttribute failed with error: CUDA_ERROR_INVALID_VALUE (invalid argument)",
+      "traceback": "<humming-repo>/humming/layer.py\", line 703, in forward\n    return humming_forward(\n           ^^^^^^^^^^^^^^^^\n  File \"<humming-repo>/humming/forward.py\", line 193, in humming_forward\n    return ops.humming_gemm(\n           ^^^^^^^^^^^^^^^^^\n  File \"<humming-repo>/humming/ops/gemm.py\", line 82, in humming_gemm\n    return launch_kernel(\n           ^^^^^^^^^^^^^^\n  File \"<humming-repo>/humming/ops/launcher.py\", line 81, in launch_kernel\n    return torch.ops.humming.launch_kernel.default(*launch_args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<venv>/lib/python3.12/site-packages/torch/_ops.py\", line 865, in __call__\n    return self._op(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: check_curesult, <humming-repo>/humming/csrc/launcher/././utils.h:25, cuFuncSetAttribute failed with error: CUDA_ERROR_INVALID_VALUE (invalid argument)\n"
+    },
+    "MoE_W4A16_64E_top8": {
+      "correctness": {
+        "status": "PASS",
+        "cases_passed": 3,
+        "max_rel_error": 0.0
+      },
+      "benchmarks": [
+        {
+          "shape_m": 1,
+          "time_ms": 0.1538,
+          "memory_gbps": 225.2,
+          "compute_tops": 0.87
+        },
+        {
+          "shape_m": 8,
+          "time_ms": 1.2157,
+          "memory_gbps": 227.98,
+          "compute_tops": 0.88
+        },
+        {
+          "shape_m": 32,
+          "time_ms": 1.337,
+          "memory_gbps": 208.04,
+          "compute_tops": 3.21
+        },
+        {
+          "shape_m": 128,
+          "time_ms": 1.7348,
+          "memory_gbps": 162.6,
+          "compute_tops": 9.9
+        },
+        {
+          "shape_m": 512,
+          "time_ms": 4.9622,
+          "memory_gbps": 60.01,
+          "compute_tops": 13.85
+        }
+      ]
+    }
+  }
+}

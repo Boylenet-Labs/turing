@@ -1,0 +1,37 @@
+gpu NVIDIA GeForce RTX 2080 Ti
+
+qwen3.5-35B (bf16, 2 banks, L=40 E=256 k=8) ensure_experts + copy_missing | cache_slots=256 (1.5 GiB) | expert_bytes=6.00 MiB
+bs active miss_rate misses time_ms copy_MiB bw_GBps tok_ms
+-- ------ --------- ------ ------- -------- ------- ------
+ 1      8      0.00      0   0.012      0.0     0.0   0.47
+ 1      8      0.25      2   0.965     12.0    13.0  38.59
+ 1      8      0.50      4   1.914     24.0    13.1  76.57
+ 1      8      1.00      8   3.819     48.0    13.2 152.77
+ 4     32      0.00      0   0.009      0.0     0.0   0.36
+ 4     32      0.25      8   3.819     48.0    13.2 152.75
+ 4     32      0.50     16   7.625     96.0    13.2 304.99
+ 4     32      1.00     32  15.240    192.0    13.2 609.59
+16    128      0.00      0   0.027      0.0     0.0   1.06
+16    128      0.25     32  15.261    192.0    13.2 610.45
+16    128      0.50     64  30.493    384.0    13.2 1219.71
+16    128      1.00    128  60.962    768.0    13.2 2438.47
+32    256      0.00      0   0.058      0.0     0.0   2.31
+32    256      0.25     64  30.532    384.0    13.2 1221.26
+32    256      0.50    128  61.000    768.0    13.2 2439.98
+32    256      1.00    256 122.019   1536.0    13.2 4880.77
+
+qwen3.5-35B (bf16, 2 banks, L=40 E=256 k=8) ensure_experts + copy_missing | cache_slots=4096 (24.0 GiB) | expert_bytes=6.00 MiB
+bs active miss_rate misses time_ms copy_MiB bw_GBps tok_ms
+-- ------ --------- ------ ------- -------- ------- ------
+Traceback (most recent call last):
+  File "<freetoken-bench>/benchmarks/bench_offload_cache_copy.py", line 248, in <module>
+    main()
+  File "<freetoken-bench>/benchmarks/bench_offload_cache_copy.py", line 242, in main
+    print_table(
+  File "<freetoken-bench>/benchmarks/bench_offload_cache_copy.py", line 210, in print_table
+    cache = make_cache(profile, cache_slots, device)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<freetoken-bench>/benchmarks/bench_offload_cache_copy.py", line 113, in make_cache
+    slot_cache = torch.empty(cache_slots, elems, dtype=dtype, device=device)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 11.00 GiB of which 0 bytes is free. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. Of the allocated memory 16.00 GiB is allocated by PyTorch, and 1.75 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

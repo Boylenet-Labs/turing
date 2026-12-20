@@ -1,0 +1,112 @@
+{
+  "device": "NVIDIA GeForce RTX 2080 Ti",
+  "wsl2_native_lcuda_fix": true,
+  "rungs": {
+    "W4A4_gs128_m8n8k32": {
+      "correctness": "PASS",
+      "cases": 3,
+      "benchmarks": [
+        {
+          "shape_m": 1,
+          "time_ms": 0.0288,
+          "compute_tops": 1.16
+        },
+        {
+          "shape_m": 8,
+          "time_ms": 0.0291,
+          "compute_tops": 9.24
+        },
+        {
+          "shape_m": 32,
+          "time_ms": 0.0285,
+          "compute_tops": 37.62
+        },
+        {
+          "shape_m": 128,
+          "time_ms": 0.0468,
+          "compute_tops": 91.68
+        },
+        {
+          "shape_m": 512,
+          "time_ms": 0.1381,
+          "compute_tops": 124.36
+        },
+        {
+          "shape_m": 2048,
+          "time_ms": 0.5004,
+          "compute_tops": 137.34
+        }
+      ]
+    },
+    "W4A4_gs0_m8n8k32": {
+      "correctness": "PASS",
+      "cases": 3,
+      "benchmarks": [
+        {
+          "shape_m": 1,
+          "time_ms": 0.6099,
+          "compute_tops": 0.06
+        },
+        {
+          "shape_m": 8,
+          "time_ms": 0.0286,
+          "compute_tops": 9.38
+        },
+        {
+          "shape_m": 32,
+          "time_ms": 0.0298,
+          "compute_tops": 35.98
+        },
+        {
+          "shape_m": 128,
+          "time_ms": 0.0558,
+          "compute_tops": 77.02
+        },
+        {
+          "shape_m": 512,
+          "time_ms": 0.1322,
+          "compute_tops": 129.97
+        },
+        {
+          "shape_m": 2048,
+          "time_ms": 0.4409,
+          "compute_tops": 155.86
+        }
+      ]
+    },
+    "W8A8_MoE_64E_top8": {
+      "correctness": "PASS",
+      "cases": 3,
+      "benchmarks": [
+        {
+          "shape_m": 1,
+          "time_ms": 1.2813,
+          "compute_tops": 0.1
+        },
+        {
+          "shape_m": 8,
+          "time_ms": 9.3904,
+          "compute_tops": 0.11
+        },
+        {
+          "shape_m": 32,
+          "time_ms": 0.9593,
+          "compute_tops": 4.48
+        },
+        {
+          "shape_m": 128,
+          "time_ms": 0.9746,
+          "compute_tops": 17.63
+        },
+        {
+          "shape_m": 512,
+          "time_ms": 1.0306,
+          "compute_tops": 66.68
+        }
+      ]
+    },
+    "MXFP4xFP16_valid": {
+      "error": "AssertionError: NONFINITE"
+    }
+  }
+}

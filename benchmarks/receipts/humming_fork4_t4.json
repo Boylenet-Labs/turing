@@ -1,0 +1,18 @@
+{
+  "device": "Tesla T4",
+  "fork": "mcboyle/humming@31523f2d",
+  "rungs": {
+    "W4A4_gs128_m8n8k32": {
+      "correctness": "ERR",
+      "err": "TypeError(\"LayerConfig.__init__() got an unexpected keyword argument 'group_size'\")"
+    },
+    "W4A4_gs0_m8n8k32": {
+      "correctness": "ERR",
+      "err": "TypeError(\"LayerConfig.__init__() got an unexpected keyword argument 'group_size'\")"
+    },
+    "W8A8_MoE_64E_top8": {
+      "correctness": "ERR",
+      "err": "TypeError(\"LayerConfig.__init__() got an unexpected keyword argument 'group_size'\")"
+    }
+  }
+}
