@@ -1,0 +1,215 @@
+{
+  "device": "Tesla T4",
+  "compute_capability": "7.5",
+  "torch_version": "2.11.0+cu128",
+  "cuda_version": "12.8",
+  "pre_telem": {
+    "temp_c": 72.0,
+    "power_w": 12.52,
+    "mem_mib": 3.0
+  },
+  "qwen3_1_7b_e2e": {
+    "model": "Qwen/Qwen3-1.7B",
+    "dtype": "float16",
+    "prefill": [
+      {
+        "seq_len": 1024,
+        "sdpa_status": "PASS",
+        "sdpa_ms": 402.95,
+        "sdpa_pp_tok_s": 2541.3,
+        "sdpa_vram_mib": 3573.1,
+        "fa_turing_status": "PASS",
+        "fa_turing_ms": 260.39,
+        "fa_turing_pp_tok_s": 3932.6,
+        "fa_turing_vram_mib": 3417.1,
+        "speedup_x": 1.547,
+        "vram_saved_mib": 156.0,
+        "top1_match": true,
+        "fa_calls_per_fwd": 28
+      },
+      {
+        "seq_len": 2048,
+        "sdpa_status": "PASS",
+        "sdpa_ms": 1195.5,
+        "sdpa_pp_tok_s": 1713.1,
+        "sdpa_vram_mib": 4004.3,
+        "fa_turing_status": "PASS",
+        "fa_turing_ms": 564.09,
+        "fa_turing_pp_tok_s": 3630.6,
+        "fa_turing_vram_mib": 3396.3,
+        "speedup_x": 2.119,
+        "vram_saved_mib": 608.0,
+        "top1_match": true,
+        "fa_calls_per_fwd": 28
+      },
+      {
+        "seq_len": 4096,
+        "sdpa_status": "PASS",
+        "sdpa_ms": 4004.31,
+        "sdpa_pp_tok_s": 1022.9,
+        "sdpa_vram_mib": 5901.4,
+        "fa_turing_status": "PASS",
+        "fa_turing_ms": 1178.86,
+        "fa_turing_pp_tok_s": 3474.5,
+        "fa_turing_vram_mib": 3501.3,
+        "speedup_x": 3.397,
+        "vram_saved_mib": 2400.1,
+        "top1_match": true,
+        "fa_calls_per_fwd": 28
+      },
+      {
+        "seq_len": 8192,
+        "sdpa_status": "SKIPPED_THERMAL",
+        "sdpa_ms": null,
+        "sdpa_pp_tok_s": null,
+        "sdpa_vram_mib": null,
+        "fa_turing_status": "PASS",
+        "fa_turing_ms": 5796.42,
+        "fa_turing_pp_tok_s": 1413.3,
+        "fa_turing_vram_mib": 3711.4,
+        "speedup_x": null,
+        "vram_saved_mib": null,
+        "top1_match": null,
+        "fa_calls_per_fwd": 28
+      }
+    ],
+    "decode": {
+      "sdpa": {
+        "prompt_tokens": 1024,
+        "new_tokens": 128,
+        "total_wall_s": 7.854,
+        "est_decode_tok_s": 17.18,
+        "peak_vram_mib": 3607.5,
+        "generated_preview": " and RoCEv2 KV cache handoff:  In heterogeneous Turing sm_75 GPU clusters, shared memory is strictly capped at 64 KiB per SM, requiring fused warp-level m",
+        "first_16_ids": [
+          323,
+          11830,
+          2104,
+          85,
+          17,
+          84648,
+          6500,
+          1424,
+          1847,
+          25,
+          220,
+          758,
+          97782,
+          94430,
+          1525,
+          62
+        ],
+        "telem": {
+          "temp_c": 81.0,
+          "power_w": 47.89,
+          "mem_mib": 6143.0
+        }
+      },
+      "flash_attn_turing": {
+        "prompt_tokens": 1024,
+        "new_tokens": 128,
+        "total_wall_s": 15.873,
+        "est_decode_tok_s": 8.2,
+        "peak_vram_mib": 3455.5,
+        "generated_preview": " and RoCEv2 KV cache handoff:  In heterogeneous Turing sm_75 GPU clusters, shared memory is strictly capped at 64 KiB per SM, requiring fused warp-level m",
+        "first_16_ids": [
+          323,
+          11830,
+          2104,
+          85,
+          17,
+          84648,
+          6500,
+          1424,
+          1847,
+          25,
+          220,
+          758,
+          97782,
+          94430,
+          1525,
+          62
+        ],
+        "telem": {
+          "temp_c": 85.0,
+          "power_w": 48.56,
+          "mem_mib": 3981.0
+        }
+      },
+      "first_16_ids_exact_match": true
+    }
+  },
+  "sparse_qsa_28layer_e2e": {
+    "arch": "28L_hidden2048_Hq16_Hkv2_D256_SwiGLU6144",
+    "rows": [
+      {
+        "seq_len": 1024,
+        "layers": 28,
+        "head_dim": 256,
+        "max_selected_pages": 16,
+        "triton_total_28L_ms": 5999.78,
+        "triton_attn_28L_ms": 5372.42,
+        "triton_pp_tok_s": 170.7,
+        "qsa_tc_total_28L_ms": 929.46,
+        "qsa_tc_attn_28L_ms": 188.55,
+        "qsa_tc_pp_tok_s": 1101.7,
+        "e2e_whole_model_speedup_x": 6.46,
+        "attn_only_speedup_x": 28.49,
+        "attn_share_triton_pct": 89.5,
+        "attn_share_qsa_tc_pct": 20.3,
+        "telem": {
+          "temp_c": 84.0,
+          "power_w": 37.6,
+          "mem_mib": 405.0
+        }
+      },
+      {
+        "seq_len": 2048,
+        "layers": 28,
+        "head_dim": 256,
+        "max_selected_pages": 32,
+        "triton_total_28L_ms": 15473.86,
+        "triton_attn_28L_ms": 14656.74,
+        "triton_pp_tok_s": 132.4,
+        "qsa_tc_total_28L_ms": 2053.12,
+        "qsa_tc_attn_28L_ms": 658.64,
+        "qsa_tc_pp_tok_s": 997.5,
+        "e2e_whole_model_speedup_x": 7.54,
+        "attn_only_speedup_x": 22.25,
+        "attn_share_triton_pct": 94.7,
+        "attn_share_qsa_tc_pct": 32.1,
+        "telem": {
+          "temp_c": 84.0,
+          "power_w": 34.95,
+          "mem_mib": 541.0
+        }
+      },
+      {
+        "seq_len": 4096,
+        "layers": 28,
+        "head_dim": 256,
+        "max_selected_pages": 32,
+        "triton_total_28L_ms": 27240.84,
+        "triton_attn_28L_ms": 25801.87,
+        "triton_pp_tok_s": 150.4,
+        "qsa_tc_total_28L_ms": 4062.43,
+        "qsa_tc_attn_28L_ms": 1269.18,
+        "qsa_tc_pp_tok_s": 1008.3,
+        "e2e_whole_model_speedup_x": 6.71,
+        "attn_only_speedup_x": 20.33,
+        "attn_share_triton_pct": 94.7,
+        "attn_share_qsa_tc_pct": 31.2,
+        "telem": {
+          "temp_c": 84.0,
+          "power_w": 37.05,
+          "mem_mib": 925.0
+        }
+      }
+    ]
+  },
+  "post_telem": {
+    "temp_c": 84.0,
+    "power_w": 37.05,
+    "mem_mib": 925.0
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "device": "NVIDIA GeForce RTX 2080 Ti",
+  "compute_capability": "7.5",
+  "torch_version": "2.11.0+cu128",
+  "cuda_version": "12.8",
+  "pre_telem": {
+    "temp_c": 39.0,
+    "power_w": 21.94,
+    "mem_mib": 488.0
+  },
+  "qwen3_1_7b_e2e": {
+    "model": "Qwen/Qwen3-1.7B",
+    "dtype": "float16",
+    "prefill": [
+      {
+        "seq_len": 1024,
+        "sdpa_status": "PASS",
+        "sdpa_ms": 142.66,
+        "sdpa_pp_tok_s": 7177.8,
+        "sdpa_vram_mib": 3573.1,
+        "fa_turing_status": "PASS",
+        "fa_turing_ms": 98.69,
+        "fa_turing_pp_tok_s": 10375.6,
+        "fa_turing_vram_mib": 3417.1,
+        "speedup_x": 1.446,
+        "vram_saved_mib": 156.0,
+        "top1_match": true,
+        "fa_calls_per_fwd": 28
+      },
+      {
+        "seq_len": 2048,
+        "sdpa_status": "PASS",
+        "sdpa_ms": 385.78,
+        "sdpa_pp_tok_s": 5308.7,
+        "sdpa_vram_mib": 4004.3,
+        "fa_turing_status": "PASS",
+        "fa_turing_ms": 163.94,
+        "fa_turing_pp_tok_s": 12492.6,
+        "fa_turing_vram_mib": 3396.3,
+        "speedup_x": 2.353,
+        "vram_saved_mib": 608.0,
+        "top1_match": true,
+        "fa_calls_per_fwd": 28
+      },
+      {
+        "seq_len": 4096,
+        "sdpa_status": "PASS",
+        "sdpa_ms": 1215.42,
+        "sdpa_pp_tok_s": 3370.0,
+        "sdpa_vram_mib": 5901.4,
+        "fa_turing_status": "PASS",
+        "fa_turing_ms": 337.53,
+        "fa_turing_pp_tok_s": 12135.2,
+        "fa_turing_vram_mib": 3501.3,
+        "speedup_x": 3.601,
+        "vram_saved_mib": 2400.1,
+        "top1_match": true,
+        "fa_calls_per_fwd": 28
+      },
+      {
+        "seq_len": 8192,
+        "sdpa_status": "SKIPPED_VRAM_SPILL",
+        "sdpa_ms": null,
+        "sdpa_pp_tok_s": null,
+        "sdpa_vram_mib": null,
+        "fa_turing_status": "PASS",
+        "fa_turing_ms": 749.81,
+        "fa_turing_pp_tok_s": 10925.4,
+        "fa_turing_vram_mib": 3711.4,
+        "speedup_x": null,
+        "vram_saved_mib": null,
+        "top1_match": null,
+        "fa_calls_per_fwd": 28
+      }
+    ],
+    "decode": {
+      "sdpa": {
+        "prompt_tokens": 1024,
+        "new_tokens": 128,
+        "total_wall_s": 9.399,
+        "est_decode_tok_s": 13.83,
+        "peak_vram_mib": 3607.5,
+        "generated_preview": " and RoCEv2 KV cache handoff:  In heterogeneous Turing sm_75 GPU clusters, shared memory is strictly capped at 64 KiB per SM, requiring fused warp-level m",
+        "first_16_ids": [
+          323,
+          11830,
+          2104,
+          85,
+          17,
+          84648,
+          6500,
+          1424,
+          1847,
+          25,
+          220,
+          758,
+          97782,
+          94430,
+          1525,
+          62
+        ],
+        "telem": {
+          "temp_c": 43.0,
+          "power_w": 87.71,
+          "mem_mib": 6691.0
+        }
+      },
+      "flash_attn_turing": {
+        "prompt_tokens": 1024,
+        "new_tokens": 128,
+        "total_wall_s": 9.225,
+        "est_decode_tok_s": 14.03,
+        "peak_vram_mib": 3455.5,
+        "generated_preview": " and RoCEv2 KV cache handoff:  In heterogeneous Turing sm_75 GPU clusters, shared memory is strictly capped at 64 KiB per SM, requiring fused warp-level m",
+        "first_16_ids": [
+          323,
+          11830,
+          2104,
+          85,
+          17,
+          84648,
+          6500,
+          1424,
+          1847,
+          25,
+          220,
+          758,
+          97782,
+          94430,
+          1525,
+          62
+        ],
+        "telem": {
+          "temp_c": 43.0,
+          "power_w": 73.75,
+          "mem_mib": 4559.0
+        }
+      },
+      "first_16_ids_exact_match": true
+    }
+  },
+  "sparse_qsa_28layer_e2e": {
+    "arch": "28L_hidden2048_Hq16_Hkv2_D256_SwiGLU6144",
+    "rows": [
+      {
+        "seq_len": 1024,
+        "layers": 28,
+        "head_dim": 256,
+        "max_selected_pages": 16,
+        "triton_total_28L_ms": 396.04,
+        "triton_attn_28L_ms": 301.64,
+        "triton_pp_tok_s": 2585.6,
+        "qsa_tc_total_28L_ms": 97.82,
+        "qsa_tc_attn_28L_ms": 10.53,
+        "qsa_tc_pp_tok_s": 10468.7,
+        "e2e_whole_model_speedup_x": 4.05,
+        "attn_only_speedup_x": 28.64,
+        "attn_share_triton_pct": 76.2,
+        "attn_share_qsa_tc_pct": 10.8,
+        "telem": {
+          "temp_c": 47.0,
+          "power_w": 185.48,
+          "mem_mib": 949.0
+        }
+      },
+      {
+        "seq_len": 2048,
+        "layers": 28,
+        "head_dim": 256,
+        "max_selected_pages": 32,
+        "triton_total_28L_ms": 1341.96,
+        "triton_attn_28L_ms": 1192.56,
+        "triton_pp_tok_s": 1526.1,
+        "qsa_tc_total_28L_ms": 189.5,
+        "qsa_tc_attn_28L_ms": 41.49,
+        "qsa_tc_pp_tok_s": 10807.7,
+        "e2e_whole_model_speedup_x": 7.08,
+        "attn_only_speedup_x": 28.74,
+        "attn_share_triton_pct": 88.9,
+        "attn_share_qsa_tc_pct": 21.9,
+        "telem": {
+          "temp_c": 48.0,
+          "power_w": 177.69,
+          "mem_mib": 1085.0
+        }
+      },
+      {
+        "seq_len": 4096,
+        "layers": 28,
+        "head_dim": 256,
+        "max_selected_pages": 32,
+        "triton_total_28L_ms": 2619.38,
+        "triton_attn_28L_ms": 2352.31,
+        "triton_pp_tok_s": 1563.7,
+        "qsa_tc_total_28L_ms": 369.67,
+        "qsa_tc_attn_28L_ms": 83.23,
+        "qsa_tc_pp_tok_s": 11080.1,
+        "e2e_whole_model_speedup_x": 7.09,
+        "attn_only_speedup_x": 28.26,
+        "attn_share_triton_pct": 89.8,
+        "attn_share_qsa_tc_pct": 22.5,
+        "telem": {
+          "temp_c": 50.0,
+          "power_w": 202.6,
+          "mem_mib": 1469.0
+        }
+      }
+    ]
+  },
+  "post_telem": {
+    "temp_c": 50.0,
+    "power_w": 162.68,
+    "mem_mib": 1469.0
+  }
+}

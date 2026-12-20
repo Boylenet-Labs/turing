@@ -1,0 +1,71 @@
+{
+  "device": "NVIDIA GeForce RTX 2080 Ti",
+  "hgemm_f16acc_status_auto": 1,
+  "rows": [
+    {
+      "m": 128,
+      "n": 4096,
+      "k": 4096,
+      "cublas_fp32acc_ms": 0.2068,
+      "cublas_fp32acc_tf": 20.77,
+      "cublas_fp16acc_ms": 0.2053,
+      "cublas_fp16acc_tf": 20.92,
+      "exl3_hgemm_f16acc_ms": 0.16,
+      "exl3_hgemm_f16acc_tf": 26.84,
+      "exl3_vs_fp32acc_x": 1.292,
+      "exl3_vs_fp16acc_x": 1.283
+    },
+    {
+      "m": 512,
+      "n": 4096,
+      "k": 4096,
+      "cublas_fp32acc_ms": 0.4077,
+      "cublas_fp32acc_tf": 42.14,
+      "cublas_fp16acc_ms": 0.405,
+      "cublas_fp16acc_tf": 42.42,
+      "exl3_hgemm_f16acc_ms": 0.6193,
+      "exl3_hgemm_f16acc_tf": 27.74,
+      "exl3_vs_fp32acc_x": 0.658,
+      "exl3_vs_fp16acc_x": 0.654
+    },
+    {
+      "m": 2048,
+      "n": 4096,
+      "k": 4096,
+      "cublas_fp32acc_ms": 1.4058,
+      "cublas_fp32acc_tf": 48.88,
+      "cublas_fp16acc_ms": 1.1741,
+      "cublas_fp16acc_tf": 58.53,
+      "exl3_hgemm_f16acc_ms": 1.872,
+      "exl3_hgemm_f16acc_tf": 36.71,
+      "exl3_vs_fp32acc_x": 0.751,
+      "exl3_vs_fp16acc_x": 0.627
+    },
+    {
+      "m": 4096,
+      "n": 4096,
+      "k": 4096,
+      "cublas_fp32acc_ms": 2.3354,
+      "cublas_fp32acc_tf": 58.85,
+      "cublas_fp16acc_ms": 2.3724,
+      "cublas_fp16acc_tf": 57.93,
+      "exl3_hgemm_f16acc_ms": 3.641,
+      "exl3_hgemm_f16acc_tf": 37.75,
+      "exl3_vs_fp32acc_x": 0.641,
+      "exl3_vs_fp16acc_x": 0.652
+    },
+    {
+      "m": 1024,
+      "n": 4096,
+      "k": 11008,
+      "cublas_fp32acc_ms": 1.5732,
+      "cublas_fp32acc_tf": 58.7,
+      "cublas_fp16acc_ms": 1.5832,
+      "cublas_fp16acc_tf": 58.33,
+      "exl3_hgemm_f16acc_ms": 2.4595,
+      "exl3_hgemm_f16acc_tf": 37.55,
+      "exl3_vs_fp32acc_x": 0.64,
+      "exl3_vs_fp16acc_x": 0.644
+    }
+  ]
+}

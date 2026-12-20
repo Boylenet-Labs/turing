@@ -60,22 +60,31 @@ Note: `Config<64, true>` also avoids bank conflicts via XOR swizzling, overlaps 
 - `BSZ1=true`: `dp4a_smem_a_bytes <= 38,400 B` for `Hi <= 8192`; `2*Hi + 5,632 B` for `Hi > 8192` (capped at `64,512 B` on `sm_75`, so `Hi > 29440` at `K=3.5` cleanly declines instead of failing launch). `dp4a_smem_b_bytes <= 42,496 B` (drops to `<= 9,728 B` when `I > 8192`).
 - `BSZ1=false`: `a <= 19,968 B`, `b <= 24,064 B`.
 
-## Live Silicon Verification (Tesla T4 `sm_75`, CUDA 12.4 + PyTorch 2.11)
+## Live Silicon Verification (Tesla T4 & GeForce RTX 2080 Ti `sm_75`)
 
-Compiled full `exllamav3_ext` (`TORCH_CUDA_ARCH_LIST="7.5"`, `-gencode=arch=compute_75,code=sm_75`) cleanly with zero errors on physical **NVIDIA Tesla T4 (`sm_75`)**:
+Compiled full `exllamav3_ext` (`TORCH_CUDA_ARCH_LIST="7.5"`, `-gencode=arch=compute_75,code=sm_75`) cleanly with zero errors and verified on BOTH datacenter and GeForce Turing silicon:
 
-- **Unit & Kernel Pytest Suite:**
-  - `pytest -v tests/model_setup/test_sm75_config_and_guards.py tests/kernels/gemm/test_hgemm_f16acc.py` → **`48 passed, 2 skipped in 2.74s`** (the 2 skipped cases are Blackwell-only `test_f16acc_dispatch_and_graph`).
-- **Tesla T4 `hgemm_f16acc` vs `cuBLAS` FP32-Acc Benchmark (`exl3_fork2_t4.json`):**
-  - `128×4096×4096`: `hgemm_f16acc` `0.682 ms` (`6.29 TFLOPS`, `max_abs_err=0.00195`) vs `cuBLAS` `0.287 ms` (`14.98 TFLOPS`)
-  - `2048×4096×4096`: `hgemm_f16acc` `7.027 ms` (`9.78 TFLOPS`, `max_abs_err=0.00195`) vs `cuBLAS` `3.730 ms` (`18.42 TFLOPS`)
-  - `1024×4096×11008`: `hgemm_f16acc` `8.623 ms` (`10.71 TFLOPS`, `max_abs_err=0.00391`) vs `cuBLAS` `5.828 ms` (`15.84 TFLOPS`)
-  - **Empirical confirmation of runtime `rate_kernel` gating:** Datacenter Turing (Tesla T4) runs 1× FP16-acc rate, so leaving `hgemm_f16acc` disabled by default on T4 (and gated on `rate_kernel` `t32 / t16 >= 1.5f` for 2× GeForce Turing or explicit `EXL3_HGEMM_F16ACC=1`) avoids regressing T4 while keeping the path verified and available.
+### 1. Datacenter Turing — NVIDIA Tesla T4 (`sm_75`, 1× FP16-acc rate)
+- **Pytest:** `pytest -v tests/model_setup/test_sm75_config_and_guards.py tests/kernels/gemm/test_hgemm_f16acc.py` → **`48 passed, 2 skipped in 2.74s`** (Blackwell-only graph tests skipped); runtime `hgemm_f16acc_status_auto = 0` (correctly declined).
+- **Forced-on A/B (`exl3_fork2_t4.json`):** `128×4096×4096` `6.29` vs `14.98 TFLOPS`; `2048×4096×4096` `9.78` vs `18.42 TFLOPS`; `1024×4096×11008` `10.71` vs `15.84 TFLOPS` (`max_abs_err <= 0.00391`). Confirms leaving T4 on `cuBLAS` by default is optimal.
+
+### 2. GeForce Turing — NVIDIA GeForce RTX 2080 Ti (`sm_75`, 2× FP16-acc rate)
+- **Pytest:** **`48 passed, 2 skipped in 2.39s`**; runtime `hgemm_f16acc_status_auto = 1` (rate probe passed `>= 1.5x`).
+- **Apples-to-Apples A/B (`benchmarks/receipts/exl3_fork2_2080ti.json`):**
+
+| Shape `(M, N, K)` | `cuBLAS` FP32-acc | `cuBLAS` FP16-acc | `exl3_hgemm_f16acc` (`Config<64,true>`) | Speedup vs FP32-acc | Speedup vs FP16-acc |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `128 × 4096 × 4096` | `0.207 ms` (`20.77 TF`) | `0.205 ms` (`20.92 TF`) | **`0.160 ms` (`26.84 TF`)** | **`1.29x`** | **`1.28x`** |
+| `512 × 4096 × 4096` | `0.408 ms` (`42.14 TF`) | `0.405 ms` (`42.42 TF`) | `0.619 ms` (`27.74 TF`) | `0.66x` | `0.65x` |
+| `2048 × 4096 × 4096` | `1.406 ms` (`48.88 TF`) | `1.174 ms` (`58.53 TF`) | `1.872 ms` (`36.71 TF`) | `0.75x` | `0.63x` |
+| `4096 × 4096 × 4096` | `2.335 ms` (`58.85 TF`) | `2.372 ms` (`57.93 TF`) | `3.641 ms` (`37.75 TF`) | **`0.64x`** | `0.65x` |
+| `1024 × 4096 × 11008` | `1.573 ms` (`58.70 TF`) | `1.583 ms` (`58.33 TF`) | `2.460 ms` (`37.55 TF`) | **`0.64x`** | `0.64x` |
+
+- **Critical Pre-Upstream Engineering Catch:** On GeForce Turing (`RTX 2080 Ti`), `Config<64, true>` (`tile_n=64`, synchronous `uint4` without `cp.async`) beats `cuBLAS` by **`1.28x–1.29x` at small `M=128`** (small-batch / short-prefill regime), but peaks at `37.75 TFLOPS` vs `cuBLAS`'s `58.85 TFLOPS` (`0.64x`) at `M >= 512`. **Before opening an upstream PR, `hgemm_f16acc` on `sm_75` MUST either be gated to `M <= 256` (small-M win window) or kept opt-in (`EXL3_HGEMM_F16ACC=1`), rather than auto-enabled for large-`M` prefill.**
 
 ## Checklist
 - [x] Minimal, scoped diff on dedicated branch (`fix/turing-sm75-f16acc-dp4a-smem`)
 - [x] Static PTX & SMEM proof documented
-- [x] Compiled & verified on physical NVIDIA Tesla T4 (`48 passed, 2 skipped`)
+- [x] Live `nvcc` build + `sm_75` pytest on BOTH Tesla T4 (`48 passed, 2 skipped`) & GeForce RTX 2080 Ti (`48 passed, 2 skipped`)
+- [x] Before/after throughput benchmarks on BOTH Tesla T4 & GeForce RTX 2080 Ti (including `M>=512` `Config<64,true>` regression guard finding)
 - [x] Zero hardcoded credentials, hostnames, or internal paths
-- [ ] Live `nvcc` build + `sm_75` pytest (datacenter T4 & GeForce RTX 2080 Ti)
-- [ ] Before/after throughput benchmarks (T4 & RTX 2080 Ti)
