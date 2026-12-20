@@ -1,0 +1,36 @@
+{
+  "title": "Boylenet Turing: sm_75 CUDA Kernels, 4-Engine LLM Serving, Synthetic 25GbE RoCEv2 KV Transport, and Verified Failure Proofs",
+  "upload_type": "software",
+  "publication_date": "2026-12-20",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "creators": [
+    {
+      "name": "Boyle, Matthew",
+      "affiliation": "Boylenet Labs"
+    }
+  ],
+  "description": "Reproducible benchmark archive, inline-PTX sm_75 Tensor Core sparse attention kernels (qsa_sm75_tc), Rust/libibverbs KV-slab transport (MAGKV01), upstream patch descriptions, and 52 SHA-256-verified strict JSON receipts (plus 1 text receipt) measured across NVIDIA Tesla T4, GeForce RTX 2080 Ti, and Intel Arrow Lake Arc Vulkan 1.4 systems. Covers FlashAttention-Turing 3-way attribution, 4-engine Qwen3-1.7B serving (FreeToken, vLLM 0.35.0, ExLlamaV3, FlashAttention-Turing), ExLlamaV3 hgemm_f16acc M=1..4096 72-shape crossover (7/72 wins on RTX 2080 Ti; 71/72 losing on Tesla T4), Humming W4A4 precision ladder, SageAttention NO-GO roofline audit, and synchronized dual-pair 25GbE RoCEv2 synthetic KV-slab benchmarks (49.705 Gbps peak ib_write_bw). Explicitly preserves skipped runs, regressions, thermal caveats, and client timer artifacts.",
+  "keywords": [
+    "NVIDIA Turing",
+    "sm_75",
+    "CUDA",
+    "Triton",
+    "LLM inference",
+    "FlashAttention",
+    "ExLlamaV3",
+    "RoCEv2",
+    "reproducible benchmarks",
+    "Boylenet Labs"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Boylenet-Labs/turing",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "Zenodo archival metadata for Boylenet-Labs/turing release v1.0.0 (transferred and renamed from mcboyle/boylenet-turing; includes PR #4 repository maturity pack from 7bacec804802da121fc24d3f87fcd4bcf1a59059 on top of 34358e5615598cd656ec23644a4ec391612fdafb; 52/52 JSON receipt SHA-256s verified plus freetoken_offload_2080ti.txt)."
+}
