@@ -1,0 +1,1102 @@
+{
+  "experiment": "ctranslate2_2064_whisper_align_cuda_bisect_tesla_t4",
+  "upstream_refs": {
+    "issue": "https://github.com/OpenNMT/CTranslate2/issues/2064",
+    "cccl_pr": "https://github.com/OpenNMT/CTranslate2/pull/2062",
+    "thread_pool_pr": "https://github.com/OpenNMT/CTranslate2/pull/2053",
+    "median_filter_pr": "https://github.com/OpenNMT/CTranslate2/pull/2065"
+  },
+  "environment": {
+    "device_name": "Tesla T4",
+    "pci_device_id": "0x1EB810DE",
+    "compute_capability": "7.5",
+    "driver_version": "595.112.07",
+    "python": "3.12.15",
+    "faster_whisper": "1.2.0",
+    "whisper_model": "medium",
+    "compute_type": "float16",
+    "system_cuda_nvcc": "12.4.131",
+    "system_cuda_12_4_libs": {
+      "libcudart.so.12": "libcudart.so.12.4.127",
+      "libcublas.so.12": "libcublas.so.12.4.5+b8",
+      "cudnn_from_pip": "nvidia-cudnn-cu12==9.19.0+b56"
+    },
+    "pip_cuda_12_8_libs": {
+      "nvidia-cuda-runtime-cu12": "12.8.90",
+      "nvidia-cublas-cu12": "12.8.4+b1",
+      "nvidia-cudnn-cu12": "9.19.0+b56"
+    },
+    "peak_temp_c": 71,
+    "vram_headroom_medium_fp16_mib_free": 1173,
+    "transcribe_input_note": "Passed 30s 16kHz float32 numpy waveform directly to WhisperModel.transcribe(..., word_timestamps=True) to bypass an unrelated PyAV 19.1.0 metadata_errors API break in faster-whisper 1.2.0.",
+    "pure_wheel_smoke_4_8_0_without_ld_library_path": {
+      "ct2": "4.8.0",
+      "model_name": "medium",
+      "ld_library_path": null,
+      "status": "PASS"
+    }
+  },
+  "cuda_stacks": {
+    "system_cuda_12_4": {
+      "4.7.0": {
+        "main_suite": {
+          "timestamp_utc": "2026-12-20T14:02:05Z",
+          "ctranslate2": "4.7.0",
+          "faster_whisper": "1.2.0",
+          "python": "3.12.15",
+          "model_name": "medium",
+          "cuda_device_count": 1,
+          "cuda_visible_devices": "0",
+          "supported_compute_types_cuda": [
+            "float16",
+            "float32",
+            "int8",
+            "int8_float16",
+            "int8_float32"
+          ],
+          "cases": [
+            {
+              "case": "single_thread_direct_align_zeros",
+              "status": "PASS",
+              "elapsed_s": 1.44,
+              "detail": {
+                "align_lens": [
+                  [
+                    789
+                  ],
+                  [
+                    789
+                  ],
+                  [
+                    789
+                  ],
+                  [
+                    789
+                  ],
+                  [
+                    789
+                  ]
+                ]
+              }
+            },
+            {
+              "case": "single_thread_direct_align_nonzero_41tok_1500f",
+              "status": "PASS",
+              "elapsed_s": 0.122,
+              "detail": {
+                "align_lens": [
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ]
+                ]
+              }
+            },
+            {
+              "case": "single_thread_direct_align_nonzero_41tok_3000f",
+              "status": "PASS",
+              "elapsed_s": 0.268,
+              "detail": {
+                "align_lens": [
+                  [
+                    1537
+                  ],
+                  [
+                    1537
+                  ],
+                  [
+                    1537
+                  ]
+                ]
+              }
+            },
+            {
+              "case": "single_thread_encode_then_align_batch2",
+              "status": "PASS",
+              "elapsed_s": 0.421,
+              "detail": {
+                "batch": 2,
+                "lens": [
+                  791,
+                  491
+                ]
+              }
+            },
+            {
+              "case": "single_thread_transcribe_word_ts",
+              "status": "PASS",
+              "elapsed_s": 1.4,
+              "detail": {
+                "language": "nn",
+                "duration": 30.0,
+                "num_segments": 1
+              }
+            },
+            {
+              "case": "fresh_python_thread_direct_align",
+              "status": "PASS",
+              "elapsed_s": 0.175,
+              "detail": {
+                "align_lens": [
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ]
+                ]
+              }
+            },
+            {
+              "case": "concurrent_4thread_numworkers2_align",
+              "status": "PASS",
+              "elapsed_s": 0.269,
+              "detail": {
+                "workers": 4,
+                "sample": {
+                  "align_lens": [
+                    [
+                      791
+                    ],
+                    [
+                      791
+                    ],
+                    [
+                      791
+                    ]
+                  ]
+                }
+              }
+            },
+            {
+              "case": "concurrent_2thread_numworkers2_transcribe_word_ts",
+              "status": "PASS",
+              "elapsed_s": 1.219,
+              "detail": {
+                "seg_counts": [
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        "extra_and_posctrl": {
+          "ct2": "4.7.0",
+          "cuda_visible_devices": null,
+          "model_name": "medium",
+          "tests": [
+            {
+              "case": "unset_cvd_440tok_3000f",
+              "status": "PASS",
+              "lens": 1940
+            },
+            {
+              "case": "posctrl_device_index_1",
+              "status": "EXPECTED_FAIL",
+              "error": "CUDA failed with error invalid device ordinal"
+            }
+          ]
+        }
+      },
+      "4.8.0": {
+        "main_suite": {
+          "timestamp_utc": "2026-12-20T14:02:33Z",
+          "ctranslate2": "4.8.0",
+          "faster_whisper": "1.2.0",
+          "python": "3.12.15",
+          "model_name": "medium",
+          "cuda_device_count": 1,
+          "cuda_visible_devices": "0",
+          "supported_compute_types_cuda": [
+            "float16",
+            "float32",
+            "int8",
+            "int8_float16",
+            "int8_float32"
+          ],
+          "cases": [
+            {
+              "case": "single_thread_direct_align_zeros",
+              "status": "PASS",
+              "elapsed_s": 0.499,
+              "detail": {
+                "align_lens": [
+                  [
+                    789
+                  ],
+                  [
+                    789
+                  ],
+                  [
+                    789
+                  ],
+                  [
+                    789
+                  ],
+                  [
+                    789
+                  ]
+                ]
+              }
+            },
+            {
+              "case": "single_thread_direct_align_nonzero_41tok_1500f",
+              "status": "PASS",
+              "elapsed_s": 0.126,
+              "detail": {
+                "align_lens": [
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ]
+                ]
+              }
+            },
+            {
+              "case": "single_thread_direct_align_nonzero_41tok_3000f",
+              "status": "PASS",
+              "elapsed_s": 0.279,
+              "detail": {
+                "align_lens": [
+                  [
+                    1537
+                  ],
+                  [
+                    1537
+                  ],
+                  [
+                    1537
+                  ]
+                ]
+              }
+            },
+            {
+              "case": "single_thread_encode_then_align_batch2",
+              "status": "PASS",
+              "elapsed_s": 0.451,
+              "detail": {
+                "batch": 2,
+                "lens": [
+                  791,
+                  491
+                ]
+              }
+            },
+            {
+              "case": "single_thread_transcribe_word_ts",
+              "status": "PASS",
+              "elapsed_s": 1.152,
+              "detail": {
+                "language": "nn",
+                "duration": 30.0,
+                "num_segments": 1
+              }
+            },
+            {
+              "case": "fresh_python_thread_direct_align",
+              "status": "PASS",
+              "elapsed_s": 0.171,
+              "detail": {
+                "align_lens": [
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ]
+                ]
+              }
+            },
+            {
+              "case": "concurrent_4thread_numworkers2_align",
+              "status": "PASS",
+              "elapsed_s": 0.284,
+              "detail": {
+                "workers": 4,
+                "sample": {
+                  "align_lens": [
+                    [
+                      791
+                    ],
+                    [
+                      791
+                    ],
+                    [
+                      791
+                    ]
+                  ]
+                }
+              }
+            },
+            {
+              "case": "concurrent_2thread_numworkers2_transcribe_word_ts",
+              "status": "PASS",
+              "elapsed_s": 1.289,
+              "detail": {
+                "seg_counts": [
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        "extra_and_posctrl": {
+          "ct2": "4.8.0",
+          "cuda_visible_devices": null,
+          "model_name": "medium",
+          "tests": [
+            {
+              "case": "unset_cvd_440tok_3000f",
+              "status": "PASS",
+              "lens": 1940
+            },
+            {
+              "case": "posctrl_device_index_1",
+              "status": "EXPECTED_FAIL",
+              "error": "CUDA failed with error invalid device ordinal"
+            }
+          ]
+        }
+      },
+      "4.9.4": {
+        "main_suite": {
+          "timestamp_utc": "2026-12-20T14:03:00Z",
+          "ctranslate2": "4.9.4",
+          "faster_whisper": "1.2.0",
+          "python": "3.12.15",
+          "model_name": "medium",
+          "cuda_device_count": 1,
+          "cuda_visible_devices": "0",
+          "supported_compute_types_cuda": [
+            "float16",
+            "float32",
+            "int8",
+            "int8_float16",
+            "int8_float32"
+          ],
+          "cases": [
+            {
+              "case": "single_thread_direct_align_zeros",
+              "status": "PASS",
+              "elapsed_s": 0.504,
+              "detail": {
+                "align_lens": [
+                  [
+                    789
+                  ],
+                  [
+                    789
+                  ],
+                  [
+                    789
+                  ],
+                  [
+                    789
+                  ],
+                  [
+                    789
+                  ]
+                ]
+              }
+            },
+            {
+              "case": "single_thread_direct_align_nonzero_41tok_1500f",
+              "status": "PASS",
+              "elapsed_s": 0.131,
+              "detail": {
+                "align_lens": [
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ]
+                ]
+              }
+            },
+            {
+              "case": "single_thread_direct_align_nonzero_41tok_3000f",
+              "status": "PASS",
+              "elapsed_s": 0.272,
+              "detail": {
+                "align_lens": [
+                  [
+                    1537
+                  ],
+                  [
+                    1537
+                  ],
+                  [
+                    1537
+                  ]
+                ]
+              }
+            },
+            {
+              "case": "single_thread_encode_then_align_batch2",
+              "status": "PASS",
+              "elapsed_s": 0.432,
+              "detail": {
+                "batch": 2,
+                "lens": [
+                  791,
+                  491
+                ]
+              }
+            },
+            {
+              "case": "single_thread_transcribe_word_ts",
+              "status": "PASS",
+              "elapsed_s": 1.15,
+              "detail": {
+                "language": "nn",
+                "duration": 30.0,
+                "num_segments": 1
+              }
+            },
+            {
+              "case": "fresh_python_thread_direct_align",
+              "status": "PASS",
+              "elapsed_s": 0.185,
+              "detail": {
+                "align_lens": [
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ]
+                ]
+              }
+            },
+            {
+              "case": "concurrent_4thread_numworkers2_align",
+              "status": "PASS",
+              "elapsed_s": 0.299,
+              "detail": {
+                "workers": 4,
+                "sample": {
+                  "align_lens": [
+                    [
+                      791
+                    ],
+                    [
+                      791
+                    ],
+                    [
+                      791
+                    ]
+                  ]
+                }
+              }
+            },
+            {
+              "case": "concurrent_2thread_numworkers2_transcribe_word_ts",
+              "status": "PASS",
+              "elapsed_s": 1.218,
+              "detail": {
+                "seg_counts": [
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        "extra_and_posctrl": {
+          "ct2": "4.9.4",
+          "cuda_visible_devices": null,
+          "model_name": "medium",
+          "tests": [
+            {
+              "case": "unset_cvd_440tok_3000f",
+              "status": "PASS",
+              "lens": 1940
+            },
+            {
+              "case": "posctrl_device_index_1",
+              "status": "EXPECTED_FAIL",
+              "error": "CUDA failed with error invalid device ordinal"
+            }
+          ]
+        }
+      }
+    },
+    "pip_cuda_12_8": {
+      "4.7.0": {
+        "main_suite": {
+          "timestamp_utc": "2026-12-20T14:02:19Z",
+          "ctranslate2": "4.7.0",
+          "faster_whisper": "1.2.0",
+          "python": "3.12.15",
+          "model_name": "medium",
+          "cuda_device_count": 1,
+          "cuda_visible_devices": "0",
+          "supported_compute_types_cuda": [
+            "float16",
+            "float32",
+            "int8",
+            "int8_float16",
+            "int8_float32"
+          ],
+          "cases": [
+            {
+              "case": "single_thread_direct_align_zeros",
+              "status": "PASS",
+              "elapsed_s": 1.335,
+              "detail": {
+                "align_lens": [
+                  [
+                    789
+                  ],
+                  [
+                    789
+                  ],
+                  [
+                    789
+                  ],
+                  [
+                    789
+                  ],
+                  [
+                    789
+                  ]
+                ]
+              }
+            },
+            {
+              "case": "single_thread_direct_align_nonzero_41tok_1500f",
+              "status": "PASS",
+              "elapsed_s": 0.125,
+              "detail": {
+                "align_lens": [
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ]
+                ]
+              }
+            },
+            {
+              "case": "single_thread_direct_align_nonzero_41tok_3000f",
+              "status": "PASS",
+              "elapsed_s": 0.276,
+              "detail": {
+                "align_lens": [
+                  [
+                    1537
+                  ],
+                  [
+                    1537
+                  ],
+                  [
+                    1537
+                  ]
+                ]
+              }
+            },
+            {
+              "case": "single_thread_encode_then_align_batch2",
+              "status": "PASS",
+              "elapsed_s": 0.435,
+              "detail": {
+                "batch": 2,
+                "lens": [
+                  791,
+                  491
+                ]
+              }
+            },
+            {
+              "case": "single_thread_transcribe_word_ts",
+              "status": "PASS",
+              "elapsed_s": 1.289,
+              "detail": {
+                "language": "nn",
+                "duration": 30.0,
+                "num_segments": 1
+              }
+            },
+            {
+              "case": "fresh_python_thread_direct_align",
+              "status": "PASS",
+              "elapsed_s": 0.179,
+              "detail": {
+                "align_lens": [
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ]
+                ]
+              }
+            },
+            {
+              "case": "concurrent_4thread_numworkers2_align",
+              "status": "PASS",
+              "elapsed_s": 0.278,
+              "detail": {
+                "workers": 4,
+                "sample": {
+                  "align_lens": [
+                    [
+                      791
+                    ],
+                    [
+                      791
+                    ],
+                    [
+                      791
+                    ]
+                  ]
+                }
+              }
+            },
+            {
+              "case": "concurrent_2thread_numworkers2_transcribe_word_ts",
+              "status": "PASS",
+              "elapsed_s": 1.249,
+              "detail": {
+                "seg_counts": [
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        "extra_and_posctrl": {
+          "ct2": "4.7.0",
+          "cuda_visible_devices": null,
+          "model_name": "medium",
+          "tests": [
+            {
+              "case": "unset_cvd_440tok_3000f",
+              "status": "PASS",
+              "lens": 1940
+            },
+            {
+              "case": "posctrl_device_index_1",
+              "status": "EXPECTED_FAIL",
+              "error": "CUDA failed with error invalid device ordinal"
+            }
+          ]
+        }
+      },
+      "4.8.0": {
+        "main_suite": {
+          "timestamp_utc": "2026-12-20T14:02:45Z",
+          "ctranslate2": "4.8.0",
+          "faster_whisper": "1.2.0",
+          "python": "3.12.15",
+          "model_name": "medium",
+          "cuda_device_count": 1,
+          "cuda_visible_devices": "0",
+          "supported_compute_types_cuda": [
+            "float16",
+            "float32",
+            "int8",
+            "int8_float16",
+            "int8_float32"
+          ],
+          "cases": [
+            {
+              "case": "single_thread_direct_align_zeros",
+              "status": "PASS",
+              "elapsed_s": 1.306,
+              "detail": {
+                "align_lens": [
+                  [
+                    789
+                  ],
+                  [
+                    789
+                  ],
+                  [
+                    789
+                  ],
+                  [
+                    789
+                  ],
+                  [
+                    789
+                  ]
+                ]
+              }
+            },
+            {
+              "case": "single_thread_direct_align_nonzero_41tok_1500f",
+              "status": "PASS",
+              "elapsed_s": 0.127,
+              "detail": {
+                "align_lens": [
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ]
+                ]
+              }
+            },
+            {
+              "case": "single_thread_direct_align_nonzero_41tok_3000f",
+              "status": "PASS",
+              "elapsed_s": 0.272,
+              "detail": {
+                "align_lens": [
+                  [
+                    1537
+                  ],
+                  [
+                    1537
+                  ],
+                  [
+                    1537
+                  ]
+                ]
+              }
+            },
+            {
+              "case": "single_thread_encode_then_align_batch2",
+              "status": "PASS",
+              "elapsed_s": 0.439,
+              "detail": {
+                "batch": 2,
+                "lens": [
+                  791,
+                  491
+                ]
+              }
+            },
+            {
+              "case": "single_thread_transcribe_word_ts",
+              "status": "PASS",
+              "elapsed_s": 1.351,
+              "detail": {
+                "language": "nn",
+                "duration": 30.0,
+                "num_segments": 1
+              }
+            },
+            {
+              "case": "fresh_python_thread_direct_align",
+              "status": "PASS",
+              "elapsed_s": 0.178,
+              "detail": {
+                "align_lens": [
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ]
+                ]
+              }
+            },
+            {
+              "case": "concurrent_4thread_numworkers2_align",
+              "status": "PASS",
+              "elapsed_s": 0.286,
+              "detail": {
+                "workers": 4,
+                "sample": {
+                  "align_lens": [
+                    [
+                      791
+                    ],
+                    [
+                      791
+                    ],
+                    [
+                      791
+                    ]
+                  ]
+                }
+              }
+            },
+            {
+              "case": "concurrent_2thread_numworkers2_transcribe_word_ts",
+              "status": "PASS",
+              "elapsed_s": 1.281,
+              "detail": {
+                "seg_counts": [
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        "extra_and_posctrl": {
+          "ct2": "4.8.0",
+          "cuda_visible_devices": null,
+          "model_name": "medium",
+          "tests": [
+            {
+              "case": "unset_cvd_440tok_3000f",
+              "status": "PASS",
+              "lens": 1940
+            },
+            {
+              "case": "posctrl_device_index_1",
+              "status": "EXPECTED_FAIL",
+              "error": "CUDA failed with error invalid device ordinal"
+            }
+          ]
+        }
+      },
+      "4.9.4": {
+        "main_suite": {
+          "timestamp_utc": "2026-12-20T14:03:13Z",
+          "ctranslate2": "4.9.4",
+          "faster_whisper": "1.2.0",
+          "python": "3.12.15",
+          "model_name": "medium",
+          "cuda_device_count": 1,
+          "cuda_visible_devices": "0",
+          "supported_compute_types_cuda": [
+            "float16",
+            "float32",
+            "int8",
+            "int8_float16",
+            "int8_float32"
+          ],
+          "cases": [
+            {
+              "case": "single_thread_direct_align_zeros",
+              "status": "PASS",
+              "elapsed_s": 1.211,
+              "detail": {
+                "align_lens": [
+                  [
+                    789
+                  ],
+                  [
+                    789
+                  ],
+                  [
+                    789
+                  ],
+                  [
+                    789
+                  ],
+                  [
+                    789
+                  ]
+                ]
+              }
+            },
+            {
+              "case": "single_thread_direct_align_nonzero_41tok_1500f",
+              "status": "PASS",
+              "elapsed_s": 0.131,
+              "detail": {
+                "align_lens": [
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ]
+                ]
+              }
+            },
+            {
+              "case": "single_thread_direct_align_nonzero_41tok_3000f",
+              "status": "PASS",
+              "elapsed_s": 0.277,
+              "detail": {
+                "align_lens": [
+                  [
+                    1537
+                  ],
+                  [
+                    1537
+                  ],
+                  [
+                    1537
+                  ]
+                ]
+              }
+            },
+            {
+              "case": "single_thread_encode_then_align_batch2",
+              "status": "PASS",
+              "elapsed_s": 0.433,
+              "detail": {
+                "batch": 2,
+                "lens": [
+                  791,
+                  491
+                ]
+              }
+            },
+            {
+              "case": "single_thread_transcribe_word_ts",
+              "status": "PASS",
+              "elapsed_s": 1.278,
+              "detail": {
+                "language": "nn",
+                "duration": 30.0,
+                "num_segments": 1
+              }
+            },
+            {
+              "case": "fresh_python_thread_direct_align",
+              "status": "PASS",
+              "elapsed_s": 0.181,
+              "detail": {
+                "align_lens": [
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ],
+                  [
+                    791
+                  ]
+                ]
+              }
+            },
+            {
+              "case": "concurrent_4thread_numworkers2_align",
+              "status": "PASS",
+              "elapsed_s": 0.29,
+              "detail": {
+                "workers": 4,
+                "sample": {
+                  "align_lens": [
+                    [
+                      791
+                    ],
+                    [
+                      791
+                    ],
+                    [
+                      791
+                    ]
+                  ]
+                }
+              }
+            },
+            {
+              "case": "concurrent_2thread_numworkers2_transcribe_word_ts",
+              "status": "PASS",
+              "elapsed_s": 1.24,
+              "detail": {
+                "seg_counts": [
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        "extra_and_posctrl": {
+          "ct2": "4.9.4",
+          "cuda_visible_devices": null,
+          "model_name": "medium",
+          "tests": [
+            {
+              "case": "unset_cvd_440tok_3000f",
+              "status": "PASS",
+              "lens": 1940
+            },
+            {
+              "case": "posctrl_device_index_1",
+              "status": "EXPECTED_FAIL",
+              "error": "CUDA failed with error invalid device ordinal"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "verdict": "NOT_REPRODUCED",
+  "counts": {
+    "pass": 54,
+    "total": 54,
+    "posctrl_expected_fail": "6/6"
+  },
+  "summary": "54/54 align and transcribe(word_timestamps=True) cases PASSED on physical Tesla T4 (0x1EB810DE, driver 595.112.07) across ctranslate2 4.7.0, 4.8.0, and 4.9.4 under BOTH system CUDA 12.4 (libcudart 12.4.127, libcublas 12.4.5+b8 + cudnn 9.19.0+b56) and pip CUDA 12.8 libs (zero cudaErrorInvalidDevice). Positive control (device_index=1): 6/6 raised expected invalid device ordinal error."
+}

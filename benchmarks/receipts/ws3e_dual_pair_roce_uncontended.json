@@ -1,0 +1,158 @@
+{
+  "schema": "boylenet.turing.dual_pair_roce_uncontended.v1",
+  "timestamp_utc": "2026-12-20T13:23:35Z",
+  "pre_power": {
+    "cluster_w": 2079.5,
+    "ups_15a_load_pct": 74.0
+  },
+  "post_power": {
+    "cluster_w": 2081.1,
+    "ups_15a_load_pct": 71.0
+  },
+  "dual_pair_roce": {
+    "peak_aggregate_sender_wire_gbps": 46.498,
+    "peak_aggregate_receiver_wire_gbps": 46.49,
+    "rounds": [
+      {
+        "round": 0,
+        "phase": "warmup",
+        "pair1": {
+          "label": "pair1_host_a_to_host_b",
+          "ok": true,
+          "wall_s": 0.925,
+          "sender_wire_gbps": 24.329,
+          "sender_rdma_gbps": 24.399,
+          "receiver_wire_gbps": 24.331,
+          "receiver_rdma_gbps": 24.337,
+          "crc32c_match": true,
+          "sender_rc": 0,
+          "receiver_rc": 0,
+          "sender_err": "",
+          "receiver_err": ""
+        },
+        "pair2": {
+          "label": "pair2_host_c_to_host_d",
+          "ok": true,
+          "wall_s": 1.285,
+          "sender_wire_gbps": 21.721,
+          "sender_rdma_gbps": 21.779,
+          "receiver_wire_gbps": 21.711,
+          "receiver_rdma_gbps": 21.736,
+          "crc32c_match": true,
+          "sender_rc": 0,
+          "receiver_rc": 0,
+          "sender_err": "",
+          "receiver_err": ""
+        },
+        "aggregate_sender_wire_gbps": 46.05,
+        "aggregate_receiver_wire_gbps": 46.042,
+        "both_ok": true
+      },
+      {
+        "round": 1,
+        "phase": "measured",
+        "pair1": {
+          "label": "pair1_host_a_to_host_b",
+          "ok": true,
+          "wall_s": 0.892,
+          "sender_wire_gbps": 24.297,
+          "sender_rdma_gbps": 24.372,
+          "receiver_wire_gbps": 24.298,
+          "receiver_rdma_gbps": 24.305,
+          "crc32c_match": true,
+          "sender_rc": 0,
+          "receiver_rc": 0,
+          "sender_err": "",
+          "receiver_err": ""
+        },
+        "pair2": {
+          "label": "pair2_host_c_to_host_d",
+          "ok": true,
+          "wall_s": 1.27,
+          "sender_wire_gbps": 21.952,
+          "sender_rdma_gbps": 22.012,
+          "receiver_wire_gbps": 21.951,
+          "receiver_rdma_gbps": 21.963,
+          "crc32c_match": true,
+          "sender_rc": 0,
+          "receiver_rc": 0,
+          "sender_err": "",
+          "receiver_err": ""
+        },
+        "aggregate_sender_wire_gbps": 46.249,
+        "aggregate_receiver_wire_gbps": 46.249,
+        "both_ok": true
+      },
+      {
+        "round": 2,
+        "phase": "measured",
+        "pair1": {
+          "label": "pair1_host_a_to_host_b",
+          "ok": true,
+          "wall_s": 0.881,
+          "sender_wire_gbps": 24.327,
+          "sender_rdma_gbps": 24.395,
+          "receiver_wire_gbps": 24.333,
+          "receiver_rdma_gbps": 24.339,
+          "crc32c_match": true,
+          "sender_rc": 0,
+          "receiver_rc": 0,
+          "sender_err": "",
+          "receiver_err": ""
+        },
+        "pair2": {
+          "label": "pair2_host_c_to_host_d",
+          "ok": true,
+          "wall_s": 1.25,
+          "sender_wire_gbps": 21.991,
+          "sender_rdma_gbps": 22.057,
+          "receiver_wire_gbps": 21.97,
+          "receiver_rdma_gbps": 22.009,
+          "crc32c_match": true,
+          "sender_rc": 0,
+          "receiver_rc": 0,
+          "sender_err": "",
+          "receiver_err": ""
+        },
+        "aggregate_sender_wire_gbps": 46.318,
+        "aggregate_receiver_wire_gbps": 46.303,
+        "both_ok": true
+      },
+      {
+        "round": 3,
+        "phase": "measured",
+        "pair1": {
+          "label": "pair1_host_a_to_host_b",
+          "ok": true,
+          "wall_s": 0.868,
+          "sender_wire_gbps": 24.319,
+          "sender_rdma_gbps": 24.39,
+          "receiver_wire_gbps": 24.32,
+          "receiver_rdma_gbps": 24.326,
+          "crc32c_match": true,
+          "sender_rc": 0,
+          "receiver_rc": 0,
+          "sender_err": "",
+          "receiver_err": ""
+        },
+        "pair2": {
+          "label": "pair2_host_c_to_host_d",
+          "ok": true,
+          "wall_s": 1.257,
+          "sender_wire_gbps": 22.179,
+          "sender_rdma_gbps": 22.266,
+          "receiver_wire_gbps": 22.17,
+          "receiver_rdma_gbps": 22.186,
+          "crc32c_match": true,
+          "sender_rc": 0,
+          "receiver_rc": 0,
+          "sender_err": "",
+          "receiver_err": ""
+        },
+        "aggregate_sender_wire_gbps": 46.498,
+        "aggregate_receiver_wire_gbps": 46.49,
+        "both_ok": true
+      }
+    ]
+  }
+}

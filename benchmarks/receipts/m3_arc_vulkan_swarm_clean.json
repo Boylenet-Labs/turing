@@ -1,0 +1,113 @@
+{
+  "schema": "boylenet.m3.arc_vulkan_3node_clean.v2",
+  "timestamp_utc": "2026-12-20T13:59:09Z",
+  "engine": "ollama-vulkan (libggml-vulkan.so, OLLAMA_VULKAN=1 OLLAMA_IGPU_ENABLE=1)",
+  "model": "Gemma-4-26B-A4B-Q3_K_L (26B MoE / 4B active, 13 GiB GGUF)",
+  "nodes": [
+    "edge-node-1",
+    "edge-node-2",
+    "edge-node-3"
+  ],
+  "idle_power": {
+    "timestamp_utc": "2026-12-20T13:58:56Z",
+    "cluster_total_watts": 2053.6,
+    "hosts_w": {
+      "edge-node-1": 10.66,
+      "edge-node-2": 10.35,
+      "edge-node-3": 11.19
+    },
+    "ups_15a_load_pct": 74.0
+  },
+  "magnitude_0_3_43_root_cause": "magnitude-inference 0.3.43 allocated 19.86 GB against 18.50 GB UMA budget (whole_bank_short=1.37 GB) on 32 GiB Arrow Lake nodes, triggering kernel i915 'Fence expiration time out' and VK_ERROR_DEVICE_LOST on edge-node-2 and edge-node-3 (and 0.56 pp / 3.28 tg tok/s on edge-node-1).",
+  "node_setup": [
+    {
+      "node": "edge-node-1",
+      "ollama_version": "ollama version is 0.40.18",
+      "gpu_detect_log": "time=2026-12-20T13:59:09.963Z level=INFO source=types.go:32 msg=\"inference compute\" id=0 filter_id=0 library=Vulkan compute=0.0 name=Vulkan0 description=\"Intel(R) Graphics (ARL)\" libdirs=ollama,vulkan driver=0.0 pci_id=0000:00:02.0 type=iGPU total=\"22.6 GiB\" available=\"18.8 GiB\"\ntime=2026-12-20T13:59:09.963Z level=INFO source=routes.go:2596 msg=\"vram-based default context\" total_vram=\"22.6 GiB\" default_num_ctx=4096"
+    },
+    {
+      "node": "edge-node-2",
+      "ollama_version": "ollama version is 0.40.12",
+      "gpu_detect_log": "time=2026-12-20T13:59:10.002Z level=INFO source=types.go:32 msg=\"inference compute\" id=0 filter_id=0 library=Vulkan compute=0.0 name=Vulkan0 description=\"Intel(R) Graphics (ARL)\" libdirs=ollama,vulkan driver=0.0 pci_id=0000:00:02.0 type=iGPU total=\"22.6 GiB\" available=\"20.3 GiB\"\ntime=2026-12-20T13:59:10.002Z level=INFO source=routes.go:2583 msg=\"vram-based default context\" total_vram=\"22.6 GiB\" default_num_ctx=4096"
+    },
+    {
+      "node": "edge-node-3",
+      "ollama_version": "ollama version is 0.40.18",
+      "gpu_detect_log": "time=2026-12-20T13:59:09.943Z level=INFO source=types.go:32 msg=\"inference compute\" id=0 filter_id=0 library=Vulkan compute=0.0 name=Vulkan0 description=\"Intel(R) Graphics (ARL)\" libdirs=ollama,vulkan driver=0.0 pci_id=0000:00:02.0 type=iGPU total=\"22.6 GiB\" available=\"20.3 GiB\"\ntime=2026-12-20T13:59:09.943Z level=INFO source=routes.go:2596 msg=\"vram-based default context\" total_vram=\"22.6 GiB\" default_num_ctx=4096"
+    }
+  ],
+  "swarm_3node_concurrent": {
+    "clean_nodes": 3,
+    "total_nodes": 3,
+    "wall_s": 30.084,
+    "total_completion_tokens": 480,
+    "sum_node_tg_tok_s": 16.51,
+    "aggregate_wall_tg_tok_s": 15.96,
+    "scaling_vs_1node_x": 2.996,
+    "scaling_efficiency_pct": 99.9,
+    "avg_total_watts": 53.95,
+    "peak_total_watts": 65.14,
+    "sum_tg_per_watt": 0.306,
+    "wall_tg_per_watt": 0.2958,
+    "joules_per_token_sum": 3.27,
+    "per_node": [
+      {
+        "wall_s": 29.552,
+        "load_s": 0.001,
+        "prompt_tokens": 69,
+        "completion_tokens": 160,
+        "pp_tok_s": 131.57,
+        "tg_tok_s": 5.54,
+        "done_reason": "length",
+        "response_len": 714,
+        "thinking_len": 0,
+        "preview": "To explain how Vulken 1.4-compliant integrated GPUs (iGPUs) optimize the decoding phase of a Mixture-of-Experts (MoE) Large Language Model (LLM), we must look at the intersection o",
+        "node": "edge-node-1"
+      },
+      {
+        "wall_s": 29.824,
+        "load_s": 0.001,
+        "prompt_tokens": 69,
+        "completion_tokens": 160,
+        "pp_tok_s": 137.2,
+        "tg_tok_s": 5.46,
+        "done_reason": "length",
+        "response_len": 725,
+        "thinking_len": 0,
+        "preview": "To explain how Vulken 1.4-compliant integrated GPUs (iGPUs) optimize the decoding phase of a Mixture-of-Experts (MoE) Large Language Model (LLM), we must look at the intersection o",
+        "node": "edge-node-2"
+      },
+      {
+        "wall_s": 29.562,
+        "load_s": 0.001,
+        "prompt_tokens": 69,
+        "completion_tokens": 160,
+        "pp_tok_s": 141.23,
+        "tg_tok_s": 5.51,
+        "done_reason": "length",
+        "response_len": 714,
+        "thinking_len": 0,
+        "preview": "To explain how Vulken 1.4-compliant integrated GPUs (iGPUs) optimize the decoding phase of a Mixture-of-Experts (MoE) Large Language Model (LLM), we must look at the intersection o",
+        "node": "edge-node-3"
+      }
+    ]
+  },
+  "single_node_baseline": {
+    "wall_s": 29.575,
+    "load_s": 0.003,
+    "prompt_tokens": 69,
+    "completion_tokens": 160,
+    "pp_tok_s": 126.92,
+    "tg_tok_s": 5.51,
+    "done_reason": "length",
+    "response_len": 714,
+    "thinking_len": 0,
+    "preview": "To explain how Vulken 1.4-compliant integrated GPUs (iGPUs) optimize the decoding phase of a Mixture-of-Experts (MoE) Large Language Model (LLM), we must look at the intersection o",
+    "node": "edge-node-1",
+    "measured_wall_s": 30.089,
+    "avg_watts": 15.99,
+    "peak_watts": 21.13,
+    "tg_per_watt": 0.3446,
+    "joules_per_token": 2.9
+  }
+}
