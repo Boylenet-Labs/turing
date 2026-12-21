@@ -66,7 +66,7 @@
       {"prompt_id": "exp_reason_1", "tokens": 128, "tok_s": 4.031055, "predicted_ms": 31753.473, "prompt_ms": 3007.043}
     ],
     "deferred_aborts": [
-      {"attempt": "att1", "reason": "UPS_15A_DRAW_INVALID:None"},
+      {"attempt": "att1", "reason": "UPS_DRAW_INVALID:None"},
       {"attempt": "att2", "reason": "UPS_LOAD_BREACH:92.00%>=90.00%"},
       {"attempt": "postmove_preflight", "lease_acquired": false, "reason": "UPS_PREFLIGHT_ABOVE_85PCT_START_CAP:88.0%"}
     ],

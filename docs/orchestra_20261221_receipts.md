@@ -8,7 +8,7 @@ All internal addresses, hostnames, UPS unit identifiers, and local filesystem pa
 
 ## 1. Div 8 Gen 3 Fused `sm_75` Triton Kernels on Tesla T4 (`H3C`, `BOARD`)
 
-- **Device:** Tesla T4 (`sm_75`, 320 GB/s theoretical HBM/GDDR6 peak, 40 SMs, 4 MiB L2).
+- **Device:** Tesla T4 (`sm_75`, 320 GB/s theoretical GDDR6 peak, 40 SMs, 4 MiB L2).
 - **Reference comparison (`F59`):** Paired 1:1 against Workstation RTX 2080 Ti (`sm_75`, 616 GB/s peak, 68 SMs, 5.5 MiB L2; receipt SHA-256 prefix `6d358d482f76`).
 - **Raw T4 receipt SHA-256 prefix:** `d1021609891d`.
 - **Verification totals:**
@@ -62,7 +62,7 @@ Theoretical hardware ratios (`T4 / 2080 Ti`): DRAM peak `0.5195`, SM count `0.58
   - `exp_code_1`: **`4.0323 tok/s`** (`31,743.932 ms` decode, `2,245.529 ms` prompt eval).
   - `exp_reason_1`: **`4.0311 tok/s`** (`31,753.473 ms` decode, `3,007.043 ms` prompt eval).
 - **Honest fail-closed UPS guard aborts (full `K=0, 4, 8` sweep deferred):**
-  - Attempt 1 (`5f0f8f9e6b78`): aborted fail-closed on missing UPS draw reading (`UPS_15A_DRAW_INVALID: None`).
+  - Attempt 1 (`5f0f8f9e6b78`): aborted fail-closed on missing UPS draw reading (`UPS_DRAW_INVALID: None`).
   - Attempt 2 (`ef021b29228b`): aborted fail-closed mid-baseline at **`92.00% >= 90.00%`** external UPS load cap (`exp_summ_1`).
   - Post-move preflight (`24f6b5f470c0`): aborted before lease acquisition (`lease_acquired=false`) at **`88.0% > 85.0%`** preflight start cap (observed `82% → 80% → 87% → 88% → 88%` across distinct idle scrapes).
 - **Note:** No speculative speedup or lossless acceptance claim is made until the full `K=0, 4, 8` matrix completes under sustained UPS headroom.
