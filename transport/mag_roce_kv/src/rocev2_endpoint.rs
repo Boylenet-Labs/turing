@@ -417,6 +417,7 @@ pub struct OobHandshake {
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 struct TransferReceipt {
     status: String,
     iter: u32,
@@ -426,6 +427,44 @@ struct TransferReceipt {
     wall_ms: f64,
     throughput_gbps: f64,
     error: Option<String>,
+}
+
+fn parse_transfer_receipt(raw: &[u8]) -> Result<TransferReceipt, EndpointError> {
+    if raw.is_empty() || raw.len() > MAX_RECEIPT_BYTES {
+        return Err(EndpointError::InvalidFrame(format!(
+            "invalid receipt frame length {} (max {MAX_RECEIPT_BYTES})",
+            raw.len()
+        )));
+    }
+    let text = std::str::from_utf8(raw)
+        .map_err(|err| EndpointError::InvalidFrame(format!("receipt is not valid UTF-8: {err}")))?;
+    let receipt: TransferReceipt = serde_json::from_str(text)?;
+    if receipt.status != "OK" && receipt.status != "FAIL" {
+        return Err(EndpointError::InvalidFrame(format!(
+            "unexpected receipt status: '{}'",
+            receipt.status
+        )));
+    }
+    if !receipt.frame_sha256.is_empty() {
+        check_hex_lower(&receipt.frame_sha256, 64, "receipt frame_sha256")?;
+    }
+    if !receipt.header_sha256.is_empty() {
+        check_hex_lower(&receipt.header_sha256, 64, "receipt header_sha256")?;
+    }
+    if !receipt.wall_ms.is_finite() || receipt.wall_ms < 0.0 {
+        return Err(EndpointError::InvalidFrame("invalid receipt wall_ms".into()));
+    }
+    if !receipt.throughput_gbps.is_finite() || receipt.throughput_gbps < 0.0 {
+        return Err(EndpointError::InvalidFrame(
+            "invalid receipt throughput_gbps".into(),
+        ));
+    }
+    if receipt.error.as_deref().is_some_and(|s| s.len() > 1024) {
+        return Err(EndpointError::InvalidFrame(
+            "receipt error message exceeds limit".into(),
+        ));
+    }
+    Ok(receipt)
 }
 
 fn check_token(val: &str, label: &str, max_len: usize) -> Result<(), EndpointError> {
@@ -803,7 +842,7 @@ impl KvSnapshotTransport for TcpFallbackTransport {
 
         let receipt_raw = recv_len_prefixed(&mut self.stream, MAX_RECEIPT_BYTES)?;
         let wall_ms = t0.elapsed().as_secs_f64() * 1000.0;
-        let receipt: TransferReceipt = serde_json::from_slice(&receipt_raw)?;
+        let receipt = parse_transfer_receipt(&receipt_raw)?;
         if receipt.status != "OK" {
             return Err(EndpointError::RemoteFailure(
                 receipt
@@ -1387,7 +1426,7 @@ impl KvSnapshotTransport for RdmaRoceV2Transport {
         }
 
         let receipt_raw = recv_len_prefixed(&mut self.oob, MAX_RECEIPT_BYTES)?;
-        let receipt: TransferReceipt = serde_json::from_slice(&receipt_raw)?;
+        let receipt = parse_transfer_receipt(&receipt_raw)?;
         if receipt.status != "OK" {
             return Err(EndpointError::RemoteFailure(
                 receipt
@@ -1580,5 +1619,113 @@ impl KvSnapshotTransport for RdmaRoceV2Transport {
                 mr_reused: stats.mr_reused != 0,
             },
         ))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn valid_hex(ch: char) -> String {
+        std::iter::repeat_n(ch, 64).collect()
+    }
+
+    #[test]
+    fn parse_transfer_receipt_accepts_valid_ok_and_fail() {
+        let ok_receipt = TransferReceipt {
+            status: "OK".into(),
+            iter: 1,
+            bytes: 1024,
+            frame_sha256: valid_hex('a'),
+            header_sha256: valid_hex('b'),
+            wall_ms: 1.5,
+            throughput_gbps: 5.4,
+            error: None,
+        };
+        let ok_bytes = serde_json::to_vec(&ok_receipt).unwrap();
+        let parsed = parse_transfer_receipt(&ok_bytes).unwrap();
+        assert_eq!(parsed.status, "OK");
+        assert_eq!(parsed.bytes, 1024);
+
+        let fail_receipt = TransferReceipt {
+            status: "FAIL".into(),
+            iter: 0,
+            bytes: 512,
+            frame_sha256: valid_hex('c'),
+            header_sha256: String::new(),
+            wall_ms: 0.25,
+            throughput_gbps: 0.0,
+            error: Some("raw frame SHA-256 mismatch".into()),
+        };
+        let fail_bytes = serde_json::to_vec(&fail_receipt).unwrap();
+        let parsed_fail = parse_transfer_receipt(&fail_bytes).unwrap();
+        assert_eq!(parsed_fail.status, "FAIL");
+        assert!(parsed_fail.header_sha256.is_empty());
+    }
+
+    #[test]
+    fn parse_transfer_receipt_rejects_oversized_and_malformed_inputs() {
+        assert!(matches!(
+            parse_transfer_receipt(b""),
+            Err(EndpointError::InvalidFrame(_))
+        ));
+        let oversized = vec![b' '; MAX_RECEIPT_BYTES + 1];
+        assert!(matches!(
+            parse_transfer_receipt(&oversized),
+            Err(EndpointError::InvalidFrame(_))
+        ));
+        assert!(matches!(
+            parse_transfer_receipt(&[0xff, 0xfe]),
+            Err(EndpointError::InvalidFrame(_))
+        ));
+
+        let unknown_field = format!(
+            r#"{{"status":"OK","iter":0,"bytes":1,"frame_sha256":"{}","header_sha256":"{}","wall_ms":1.0,"throughput_gbps":1.0,"error":null,"extra":1}}"#,
+            valid_hex('a'),
+            valid_hex('b')
+        );
+        assert!(matches!(
+            parse_transfer_receipt(unknown_field.as_bytes()),
+            Err(EndpointError::Json(_))
+        ));
+
+        let bad_status = format!(
+            r#"{{"status":"MAYBE","iter":0,"bytes":1,"frame_sha256":"{}","header_sha256":"{}","wall_ms":1.0,"throughput_gbps":1.0,"error":null}}"#,
+            valid_hex('a'),
+            valid_hex('b')
+        );
+        assert!(matches!(
+            parse_transfer_receipt(bad_status.as_bytes()),
+            Err(EndpointError::InvalidFrame(_))
+        ));
+
+        let bad_hex = format!(
+            r#"{{"status":"OK","iter":0,"bytes":1,"frame_sha256":"NOT_HEX","header_sha256":"{}","wall_ms":1.0,"throughput_gbps":1.0,"error":null}}"#,
+            valid_hex('b')
+        );
+        assert!(matches!(
+            parse_transfer_receipt(bad_hex.as_bytes()),
+            Err(EndpointError::InvalidHandshake(_))
+        ));
+
+        let neg_wall = format!(
+            r#"{{"status":"OK","iter":0,"bytes":1,"frame_sha256":"{}","header_sha256":"{}","wall_ms":-1.0,"throughput_gbps":1.0,"error":null}}"#,
+            valid_hex('a'),
+            valid_hex('b')
+        );
+        assert!(matches!(
+            parse_transfer_receipt(neg_wall.as_bytes()),
+            Err(EndpointError::InvalidFrame(_))
+        ));
+
+        let huge_error = format!(
+            r#"{{"status":"FAIL","iter":0,"bytes":1,"frame_sha256":"{}","header_sha256":"","wall_ms":0.1,"throughput_gbps":0.0,"error":"{}"}}"#,
+            valid_hex('a'),
+            "x".repeat(1025)
+        );
+        assert!(matches!(
+            parse_transfer_receipt(huge_error.as_bytes()),
+            Err(EndpointError::InvalidFrame(_))
+        ));
     }
 }

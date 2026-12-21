@@ -11,8 +11,8 @@ Reproducible offline verification of all receipts, charts, consistency checks, a
 ## 1. Clone & Install Verification Tools
 
 ```bash
-git clone https://github.com/mcboyle/boylenet-turing.git
-cd boylenet-turing
+git clone https://github.com/Boylenet-Labs/turing.git
+cd turing
 python3 -m venv .venv
 .venv/bin/python -m pip install pytest ruff matplotlib
 ```

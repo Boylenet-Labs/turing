@@ -8,7 +8,7 @@ use mag_roce_kv::rocev2_endpoint::{
     format_oob_handshake, parse_oob_handshake, probe_roce_rdma, BackendKind, EndpointError,
     HostStagedEndpoint, KvSnapshotTransport, MemoryHostStagedBridge, OobHandshake,
     RoceV2HostStagedEndpoint, TcpFallbackTransport, TransportKind, DEFAULT_MAX_SNAPSHOT_BYTES,
-    TCP_MAGIC,
+    MAX_RECEIPT_BYTES, TCP_MAGIC,
 };
 use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
@@ -432,12 +432,37 @@ fn loopback_tcp_rejects_corrupted_payload() {
     client.flush().unwrap();
 
     // Server sends a FAIL receipt and returns Sha256Mismatch.
-    let mut rlen = [0u8; 4];
-    client.read_exact(&mut rlen).unwrap();
-    let mut rbuf = vec![0u8; u32::from_be_bytes(rlen) as usize];
+    let mut rlen_be = [0u8; 4];
+    client.read_exact(&mut rlen_be).unwrap();
+    let rlen = u32::from_be_bytes(rlen_be) as usize;
+    assert!(
+        (1..=MAX_RECEIPT_BYTES).contains(&rlen),
+        "unexpected receipt frame length: {rlen}"
+    );
+    let mut rbuf = vec![0u8; rlen];
     client.read_exact(&mut rbuf).unwrap();
-    let receipt: serde_json::Value = serde_json::from_slice(&rbuf).unwrap();
-    assert_eq!(receipt["status"], "FAIL");
+    let rtext = std::str::from_utf8(&rbuf).expect("receipt must be valid UTF-8");
+    #[derive(serde::Deserialize)]
+    #[serde(deny_unknown_fields)]
+    struct ReceiptView {
+        status: String,
+        #[allow(dead_code)]
+        iter: u32,
+        #[allow(dead_code)]
+        bytes: u64,
+        #[allow(dead_code)]
+        frame_sha256: String,
+        #[allow(dead_code)]
+        header_sha256: String,
+        #[allow(dead_code)]
+        wall_ms: f64,
+        #[allow(dead_code)]
+        throughput_gbps: f64,
+        #[allow(dead_code)]
+        error: Option<String>,
+    }
+    let receipt: ReceiptView = serde_json::from_str(rtext).unwrap();
+    assert_eq!(receipt.status, "FAIL");
 
     let srv_res = server.join().unwrap();
     assert!(matches!(srv_res, Err(EndpointError::Sha256Mismatch { .. })));

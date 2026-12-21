@@ -624,7 +624,7 @@
   "direct_hd256_zero_check_t4": {
     "B_upstream_fwd_hd256_o_all_zero": true,
     "B_upstream_fwd_hd256_l_all_zero": true,
-    "note": "Verified separately on .228 because raw_ext.fwd returns a Python list [o, l], not a tuple (in the guard script, raised=False still confirmed silent non-raise)."
+    "note": "Verified separately on node-b because raw_ext.fwd returns a Python list [o, l], not a tuple (in the guard script, raised=False still confirmed silent non-raise)."
   },
   "hosts": {
     "rtx_2080_ti": {

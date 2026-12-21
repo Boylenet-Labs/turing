@@ -22,4 +22,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Standardized Boylenet project names and added the Boylenet Turing tagline in `README.md` (PR #3, `34358e5`).
 - Added CI and Apache-2.0 license badges alongside documentation navigation links in `README.md`.
 
-[Unreleased]: https://github.com/mcboyle/boylenet-turing/compare/main...HEAD
+[Unreleased]: https://github.com/Boylenet-Labs/turing/compare/main...HEAD

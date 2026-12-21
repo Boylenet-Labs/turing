@@ -2,7 +2,7 @@
 
 *Extending the useful life of Turing GPUs.*
 
-[![CI](https://github.com/mcboyle/boylenet-turing/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mcboyle/boylenet-turing/actions/workflows/ci.yml)
+[![CI](https://github.com/Boylenet-Labs/turing/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Boylenet-Labs/turing/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 **Turing (`sm_75`) CUDA kernels, 25GbE `RoCEv2` KV-cache transport, upstream PR patches, and honest `NO-GO` proofs — backed by live silicon receipts from Tesla T4, GeForce RTX 2080 Ti, and Intel Arrow Lake Arc Vulkan 1.4.**
@@ -120,9 +120,9 @@ All Marathon V2 tracks (`P0-A` 3-way dual-GPU with `residual_ge80c_or_throttled_
 
 ## Related Public Boylenet Repositories
 
-- [`mcboyle/boylenet-usbc-net`](https://github.com/mcboyle/boylenet-usbc-net) — High-throughput Linux xHCI Debug Capability (DbC) USB-C networking drivers, XDP forwarding, and 2-node bringup.
-- [`mcboyle/boylenet-multipath`](https://github.com/mcboyle/boylenet-multipath) — Asymmetric USB-C + Ethernet multipath MPTCP scheduler (`usbc_blest`), eBPF transparent upgrade, FRR OSPF/BFD templates, and `netns` harness.
-- [`mcboyle/boylenet-security-showcase`](https://github.com/mcboyle/boylenet-security-showcase) — Runtime DLP, AppArmor/bubblewrap containment, SHA-bound CI provenance gates, and upstream Linux `xhci_dbc` RCA (`Bugzilla #222348`).
+- [`Boylenet-Labs/usbc-net`](https://github.com/Boylenet-Labs/usbc-net) — High-throughput Linux xHCI Debug Capability (DbC) USB-C networking drivers, XDP forwarding, and 2-node bringup.
+- [`Boylenet-Labs/multipath`](https://github.com/Boylenet-Labs/multipath) — Asymmetric USB-C + Ethernet multipath MPTCP scheduler (`usbc_blest`), eBPF transparent upgrade, FRR OSPF/BFD templates, and `netns` harness.
+- [`Boylenet-Labs/security-showcase`](https://github.com/Boylenet-Labs/security-showcase) — Runtime DLP, AppArmor/bubblewrap containment, SHA-bound CI provenance gates, and upstream Linux `xhci_dbc` RCA (`Bugzilla #222348`).
 
 ## Documentation & Governance
 
