@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "collection": "orchestra_20261221",
+  "repo": "Boylenet-Labs/turing",
+  "opsec_sanitized": true,
+  "h3c_div8_gen3_triton_sm75": {
+    "evidence_class": "VERIFICATION",
+    "audit_verdict": "BOARD",
+    "device": "Tesla T4 (sm_75, 320 GB/s theoretical DRAM)",
+    "reference_device": "Workstation RTX 2080 Ti (sm_75, 616 GB/s theoretical DRAM)",
+    "source_receipt_sha256_prefixes": {
+      "t4": "d1021609891d",
+      "rtx2080ti": "6d358d482f76"
+    },
+    "paired_cells_total": 160,
+    "paired_cells_recomputed_mismatches": 0,
+    "t4_strict_parity": "153/160",
+    "rtx2080ti_strict_parity": "158/160",
+    "builtin_bench_pass": "78/78",
+    "ptxas_unique_kernels_checked": 20,
+    "ptxas_max_spill_stores": 0,
+    "ptxas_max_spill_loads": 0,
+    "families_t4": {
+      "rmsnorm_fp16": {"passed": "30/30", "graph_speedup_x": [3.5955, 12.0622], "dram_gbps": [198.96, 237.3], "dram_pct320": [62.17, 74.16], "peak_including_l2_gbps": 679.14},
+      "rmsnorm_int8_per_row": {"passed": "30/30", "graph_speedup_x": [5.618, 16.337], "dram_gbps": [180.62, 244.5], "dram_pct320": [56.44, 76.41]},
+      "rmsnorm_int8_static": {"passed": "30/30", "graph_speedup_x": [4.4792, 12.7226], "dram_gbps": [198.22, 248.2]},
+      "rope_kv_fp16": {"passed": "25/25", "graph_speedup_x": [9.151, 24.9751], "decode_s1_us": [4.854, 5.005]},
+      "rope_kv_k8v4_div_rn_all": {"passed": "20/25", "v4_byte_exact": "25/25", "graph_speedup_x": [9.9225, 43.7713]},
+      "rope_kv_k8v4_div_rn_decode_s1": {"passed": "10/10", "graph_speedup_x": [35.2716, 43.7713], "decode_s1_us": [5.121, 8.602]},
+      "rope_kv_k8v4_fast_mul": {"passed": "2/4", "min_cos_v": 0.99976091, "default_retained": "div_rn"},
+      "moe_fp16_negative_result": {"passed": "8/8", "eager_speedup_vs_cublas_x": [0.0953, 0.4563], "graph_speedup_vs_cublas_x": [0.0558, 0.1457], "graph_gbps": [6.4, 26.13], "slower_graph_cells": "8/8"},
+      "moe_w4a16_negative_result": {"passed": "8/8", "graph_speedup_vs_unfused_x": [0.557, 2.7643], "vs_preunpacked_fp16_cublas_graph_x": [0.0476, 0.1383], "graph_gbps": [1.91, 6.74], "slower_vs_unfused_cells": "1/8"}
+    },
+    "f59_ratios_t4_over_2080ti": {
+      "theoretical": {"dram_ceiling": 0.5195, "sm_count": 0.5882, "l2_cache": 0.7273},
+      "rmsnorm_dram_bound_gbps_median": 0.4635,
+      "rmsnorm_dram_bound_latency_median": 2.1574,
+      "rmsnorm_all_90_latency_median": 1.9353,
+      "rope_kv_all_54_latency_median": 1.6441,
+      "rope_kv_bt_ge32_gbps_median": 0.5763,
+      "moe_all_16_latency_median": 2.1679,
+      "moe_12_matched_routing_latency_median": 2.1344,
+      "moe_all_16_gbps_median": 0.4669
+    },
+    "disclosures": [
+      "Receipt stitches 3 cached stages (true elapsed sum 284.9s; reported 84.914s is final stage plus cache load).",
+      "UPS watchdog samples (48, peak 84%) cover final stage only.",
+      "478 thermal samples peaked at 81C with 0 hardware/software thermal slowdowns (80C flag tripped on final MoE cell).",
+      "Four E=128 MoE cells routed different active-expert counts between GPUs."
+    ]
+  },
+  "h3b_cross_silicon_spec_swarm": {
+    "evidence_class": "INFRASTRUCTURE_CHECK_AND_PARTIAL_BASELINE",
+    "audit_verdict": "BOARD",
+    "source_receipt_sha256_prefixes": {
+      "rpc_compat": "b759f06c41a9",
+      "aborted_att1": "5f0f8f9e6b78",
+      "aborted_att2": "ef021b29228b",
+      "postmove_preflight": "24f6b5f470c0"
+    },
+    "topology": "Dual-Socket Xeon Skylake-SP llama-server (-t 8) <-> Tesla T4 ggml-rpc-server",
+    "rpc_compat_ok_count": 3,
+    "lossless_claim_allowed": false,
+    "baseline_k0_14b_completed_prompts": [
+      {"prompt_id": "exp_code_1", "tokens": 128, "tok_s": 4.032267, "predicted_ms": 31743.932, "prompt_ms": 2245.529},
+      {"prompt_id": "exp_reason_1", "tokens": 128, "tok_s": 4.031055, "predicted_ms": 31753.473, "prompt_ms": 3007.043}
+    ],
+    "deferred_aborts": [
+      {"attempt": "att1", "reason": "UPS_DRAW_INVALID:None"},
+      {"attempt": "att2", "reason": "UPS_LOAD_BREACH:92.00%>=90.00%"},
+      {"attempt": "postmove_preflight", "lease_acquired": false, "reason": "UPS_PREFLIGHT_ABOVE_85PCT_START_CAP:88.0%"}
+    ],
+    "speculative_speedup_claim": null
+  }
+}

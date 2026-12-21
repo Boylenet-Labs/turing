@@ -118,6 +118,15 @@ All Marathon V2 tracks (`P0-A` 3-way dual-GPU with `residual_ge80c_or_throttled_
 - [`tests/test_repo_integrity.py`](tests/test_repo_integrity.py) & [`tests/test_readme_receipt_consistency.py`](tests/test_readme_receipt_consistency.py) — Integrity, finite-JSON, binary-GiB, hype, link, OPSEC, arithmetic-recalculation, and `cargo test` suites.
 - [`reproducers/triton_sm75_tl_dot/`](reproducers/triton_sm75_tl_dot/) — Minimal 25-line PTX reproducer proving Triton 3.x `sm_75` scalar-FMA lowering (`0` `mma` instructions).
 
+## Orchestra Multi-System Receipts (2026-12-21)
+
+Sanitized, hash-verified multi-system follow-up results are documented in [`docs/orchestra_20261221_receipts.md`](docs/orchestra_20261221_receipts.md) with machine-readable summary [`benchmarks/receipts/orchestra_20261221_summary.json`](benchmarks/receipts/orchestra_20261221_summary.json):
+
+- **Div 8 Gen 3 Fused `sm_75` Triton Kernels on Tesla T4 (`H3C`, `BOARD`):** `160/160` paired cells recomputed (`0` mismatches), `153/160` strict parity (`RMSNorm 90/90`, `RoPE/KV 47/54`, `MoE 16/16`), `78/78` built-in `--bench` PASS, `20/20` unique PTX kernels `0` register spills, and `F59` cross-device replication vs Workstation RTX 2080 Ti (including honest negative result where persistent Triton MoE `fp16` trailed per-expert cuBLAS on `8/8` graph cells at `0.056–0.146×`).
+- **Cross-Silicon Speculative Swarm Infrastructure (`H3B`, `BOARD`):** Live `RPC_COMPAT_OK` ×3 between Dual-Socket Xeon Skylake-SP `llama-server` (`-t 8`) and Tesla T4 `ggml-rpc-server`, Skylake-SP 14B `K=0` baseline (`4.0323` / `4.0311 tok/s`, `n=2` prompts), and fail-closed UPS guard aborts (`92.00%` active / `88.0%` preflight) deferring the full `K=0, 4, 8` sweep.
+
+---
+
 ## Related Public Boylenet Repositories
 
 - [`Boylenet-Labs/usbc-net`](https://github.com/Boylenet-Labs/usbc-net) — High-throughput Linux xHCI Debug Capability (DbC) USB-C networking drivers, XDP forwarding, and 2-node bringup.
