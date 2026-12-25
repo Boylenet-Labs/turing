@@ -107,6 +107,7 @@ All Marathon V2 tracks (`P0-A` 3-way dual-GPU with `residual_ge80c_or_throttled_
 ## Repository Map
 
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — Turing `sm_75` microarchitectural constraints, MMA matrix, PCIe 3.0 / 25GbE ceilings, and placement rules.
+- [`analyzers/sm75_32k_dual_regime.py`](analyzers/sm75_32k_dual_regime.py) & [`tests/test_sm75_32k_dual_regime.py`](tests/test_sm75_32k_dual_regime.py) — Standalone pure-stdlib Turing `sm_75` 64 KiB SMEM/register occupancy calculator, exhaustive 32-lane XOR-swizzle (`phys_col16 = col16 ^ (r & 7) ^ (col16 >> 3)`) bank-conflict prover for `STS.128` & `ldmatrix`, bit-exact `0x6400` unpack verifier, and analytical E35 vs shared-FP16 32K KV-amplification crossover analyzer over dense `M=1..16` (equal-BW byte parity at `M=5`, dense window `(4, 5)`; optimistic `0.85/0.80` 2x-occ edge dense window `(8, 9)` / powers-of-two `(8, 16)`).
 - [`kernels/qsa_sm75_tc/`](kernels/qsa_sm75_tc/) — Standalone Apache-2.0 inline-PTX `sm_75` Tensor Core sparse QSA prefill extension (`FP16` + fused `K8V5`).
 - [`transport/mag_roce_kv/`](transport/mag_roce_kv/) — Standalone Apache-2.0 Rust + C/`libibverbs` 25GbE `RoCEv2` KV-snapshot codec and transport (`MAGKV01\0`).
 - [`writeups/`](writeups/) — Three deep-dives grounded in measured receipts:
