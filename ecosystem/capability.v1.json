@@ -1,0 +1,27 @@
+{
+  "schema_version": "boylenet.ecosystem.capability.v1",
+  "project_id": "boylenet-turing",
+  "version": "1.0.0",
+  "role": "workload_runtime",
+  "execution_mode": "live_optional",
+  "side_effects": {
+    "network_egress": false,
+    "live_hardware_mutation": false,
+    "subprocess_execution": true
+  },
+  "consumes_schemas": [],
+  "produces_schemas": [
+    "boylenet.turing.v1",
+    "p0c_crossover_v1",
+    "p0c_occupancy_ptxas_v1",
+    "boylenet.m3.arc_vulkan_3node_clean.v2"
+  ],
+  "power_meter_sources": [
+    "nvml_board",
+    "rapl_pkg",
+    "rapl_psys"
+  ],
+  "legacy_adapted": false,
+  "source_schema": "boylenet.turing.v1",
+  "notes": "Turing (sm_75) CUDA kernels, 25GbE RoCEv2 KV-cache transport prototypes, and silicon benchmark receipts (RTX 2080 Ti, Tesla T4, Arrow Lake Arc Vulkan 1.4). Offline verification requires no sibling repos or GPU; live kernel/transport runs are optional. Produces boylenet.turing.v1, p0c_crossover_v1, p0c_occupancy_ptxas_v1, and boylenet.m3.arc_vulkan_3node_clean.v2; older unversioned receipts remain untouched."
+}
