@@ -23,11 +23,12 @@ long-context GQA inference:
    L2-MMSE scaling, and fails closed with ``ValueError`` on degenerate zero,
    non-positive inner-product, or non-finite inputs.
 3. Bit-exact Turing ``sm_75`` self-consistent reference ``uint32`` word and
-   byte pack/unpack layouts for all five zero-shuffle bitplane formats at
+   byte pack/unpack layouts for all six zero-shuffle bitplane formats at
    ``D=128``:
    - ``K4V6``: 168 B/kv (42 ``uint32``: 16 K4 + 16 V6_hi4 + 8 V6_lo2 + 2 FP32 scales)
    - ``K4V4``: 132 B/kv (33 ``uint32``: 16 K4 + 16 V4 + 1 ``half2`` FP16 scales)
    - ``K2V3``: 84 B/kv  (21 ``uint32``: 8 K2 + 8 V3_hi2 + 4 V3_lo1 + 1 ``half2`` FP16 scales)
+   - ``K3V2``: 84 B/kv  (21 ``uint32``: 8 K3_lo2 + 4 K3_hi1 + 8 V2 + 1 ``half2`` FP16 scales)
    - ``K2V2``: 68 B/kv  (17 ``uint32``: 8 K2 + 8 V2 + 1 ``half2`` FP16 scales)
    - ``K1V1``: 36 B/kv  (9 ``uint32``: 4 K1 + 4 V1 + 1 ``half2`` FP16 scales)
 4. Exact GQA KV-cache VRAM and GDDR6 bandwidth-ceiling planner supporting
@@ -38,9 +39,16 @@ long-context GQA inference:
    ``sm75_32k_dual_regime.py`` alongside ``15,360.0 MiB`` reported capacity)
    plus custom model configurations across ``L in {32K, 64K, 128K, 256K, 512K, 1M}``.
 
+``K3V2`` and ``K2V3`` are byte-identical in size. ``K3V2`` spends the third
+bitplane on keys (softmax exponentiates key-logit error) with unbiased-IP key
+scales and L2-MMSE value scales; ``K2V3`` keeps more value precision. Neither
+dominates end to end; see ``docs/sm75_kv_scale_estimators.md``.
+
 Prior-art note: The rotated unbiased inner-product scaling estimator builds on
-EDEN (ICML 2022), RaBitQ (SIGMOD 2024), RaBitQCache, and TurboQuant; this
-module is a pure-stdlib Turing ``sm_75`` bitplane codec and capacity analyzer.
+EDEN (ICML 2022, arXiv:2108.08842), RaBitQ (SIGMOD 2024, arXiv:2405.12497),
+RaBitQCache (ICML 2026, arXiv:2606.31519), and TurboQuant (arXiv:2504.19874);
+this module is a pure-stdlib Turing ``sm_75`` bitplane codec and capacity
+analyzer.
 """
 
 from __future__ import annotations
@@ -121,11 +129,12 @@ def _is_exact_int(value: object) -> TypeGuard[int]:
 
 
 def _is_finite_real(value: object) -> TypeGuard[int | float]:
-    return (
-        isinstance(value, (int, float))
-        and not isinstance(value, bool)
-        and math.isfinite(value)
-    )
+    if not isinstance(value, (int, float)) or isinstance(value, bool):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:  # int too large for binary64
+        return False
 
 
 def _require_exact_int(value: object, name: str) -> int:
@@ -277,12 +286,13 @@ class ScaleMode(str, Enum):
 
 
 class KvCodecFormat(str, Enum):
-    """Turing (sm_75) KV-cache formats (FP16 baseline + 5 bitplane codecs)."""
+    """Turing (sm_75) KV-cache formats (FP16 baseline + 6 bitplane codecs)."""
 
     FP16 = "fp16"
     K4V6 = "k4v6"
     K4V4 = "k4v4"
     K2V3 = "k2v3"
+    K3V2 = "k3v2"
     K2V2 = "k2v2"
     K1V1 = "k1v1"
 
@@ -291,6 +301,7 @@ QUANTIZED_KV_FORMATS: Final[tuple[KvCodecFormat, ...]] = (
     KvCodecFormat.K4V6,
     KvCodecFormat.K4V4,
     KvCodecFormat.K2V3,
+    KvCodecFormat.K3V2,
     KvCodecFormat.K2V2,
     KvCodecFormat.K1V1,
 )
@@ -300,6 +311,7 @@ ALL_PLANNER_KV_FORMATS: Final[tuple[KvCodecFormat, ...]] = (
     KvCodecFormat.K4V6,
     KvCodecFormat.K4V4,
     KvCodecFormat.K2V3,
+    KvCodecFormat.K3V2,
     KvCodecFormat.K2V2,
     KvCodecFormat.K1V1,
 )
@@ -412,6 +424,15 @@ KV_CODEC_LAYOUTS: Final[dict[KvCodecFormat, KvCodecLayoutSpec]] = {
         v_bits=3,
         k_plane_bits=(2,),
         v_plane_bits=(2, 1),
+        scale_words=1,
+        scale_dtype="fp16_half2",
+    ),
+    KvCodecFormat.K3V2: _build_layout_spec(
+        KvCodecFormat.K3V2,
+        k_bits=3,
+        v_bits=2,
+        k_plane_bits=(2, 1),
+        v_plane_bits=(2,),
         scale_words=1,
         scale_dtype="fp16_half2",
     ),
@@ -1240,7 +1261,7 @@ def _require_quantized_format(fmt: KvCodecFormat) -> KvCodecLayoutSpec:
     if fmt == KvCodecFormat.FP16:
         raise ValueError(
             "Bitplane pack/unpack codecs only accept quantized formats "
-            "(K4V6, K4V4, K2V3, K2V2, K1V1), not FP16"
+            "(K4V6, K4V4, K2V3, K3V2, K2V2, K1V1), not FP16"
         )
     return spec
 
@@ -1303,8 +1324,14 @@ def pack_kv_words(
             )
 
     words: list[int] = []
-    # Key bitplane (1, 2, or 4 bits -> single zero-shuffle plane).
-    words.extend(_pack_bitplane_u32(checked_k, spec.k_bits, f"{fmt.value}.k"))
+    # Key bitplanes (single plane for 1/2/4-bit, zero-shuffle lo2+hi1 for K3V2).
+    if fmt == KvCodecFormat.K3V2:
+        k_lo2 = [c & 0x3 for c in checked_k]
+        k_hi1 = [(c >> 2) & 0x1 for c in checked_k]
+        words.extend(_pack_bitplane_u32(k_lo2, 2, "k3v2.k_lo2"))
+        words.extend(_pack_bitplane_u32(k_hi1, 1, "k3v2.k_hi1"))
+    else:
+        words.extend(_pack_bitplane_u32(checked_k, spec.k_bits, f"{fmt.value}.k"))
 
     # Value bitplanes (single plane for 1/2/4-bit, zero-shuffle hi+lo planes for 3/6-bit).
     if fmt == KvCodecFormat.K4V6:
@@ -1349,7 +1376,12 @@ def unpack_kv_words(
     offset = 0
     k_words = words[offset : offset + spec.k_words]
     offset += spec.k_words
-    k_codes = _unpack_bitplane_u32(k_words, spec.k_bits, f"{fmt.value}.k")
+    if fmt == KvCodecFormat.K3V2:
+        k_lo2 = _unpack_bitplane_u32(k_words[:8], 2, "k3v2.k_lo2")
+        k_hi1 = _unpack_bitplane_u32(k_words[8:], 1, "k3v2.k_hi1")
+        k_codes = tuple((hi << 2) | lo for hi, lo in zip(k_hi1, k_lo2))
+    else:
+        k_codes = _unpack_bitplane_u32(k_words, spec.k_bits, f"{fmt.value}.k")
 
     if fmt == KvCodecFormat.K4V6:
         v_hi4 = _unpack_bitplane_u32(words[offset : offset + 16], 4, "k4v6.v_hi4")
@@ -1429,11 +1461,22 @@ def encode_kv_pair(
     *,
     transform: SignFWHT128 | None = None,
     scale_mode: ScaleMode = ScaleMode.UNBIASED_IP,
+    v_scale_mode: ScaleMode | None = None,
 ) -> bytes:
-    """Rotate (optional ``SignFWHT128``), quantize, and pack a ``D=128`` (K, V) pair."""
+    """Rotate (optional ``SignFWHT128``), quantize, and pack a ``D=128`` (K, V) pair.
+
+    ``scale_mode`` sets the key scale. ``v_scale_mode`` sets the value scale;
+    when omitted it is ``L2_MMSE`` for ``K3V2`` (values enter the output
+    linearly, so 2-bit reconstruction error matters more than self inner
+    product) and ``scale_mode`` for every other format.
+    """
     spec = _require_quantized_format(fmt)
     k_vec = _validate_finite_vector(k, "k", expected_len=HEAD_DIM_128)
     v_vec = _validate_finite_vector(v, "v", expected_len=HEAD_DIM_128)
+    if v_scale_mode is None:
+        v_scale_mode = (
+            ScaleMode.L2_MMSE if fmt == KvCodecFormat.K3V2 else scale_mode
+        )
     k_work = transform.forward(k_vec) if transform is not None else k_vec
     v_work = transform.forward(v_vec) if transform is not None else v_vec
     qk = quantize_symmetric_odd(k_work, spec.k_bits)
@@ -1443,7 +1486,7 @@ def encode_kv_pair(
         qk.codes,
         qv.codes,
         qk.scale_for(scale_mode),
-        qv.scale_for(scale_mode),
+        qv.scale_for(v_scale_mode),
     )
 
 
@@ -1846,7 +1889,8 @@ def build_kv_regime_plan(
         )
 
     # Highest-fidelity codec fitting target VRAM at each context length
-    # (ranked by bytes_per_kv_head descending).
+    # (ranked by bytes_per_kv_head descending; byte-size ties such as
+    # k2v3/k3v2 resolve to whichever comes first in ``active_formats``).
     recommended: dict[int, str | None] = {}
     for ctx in checked_contexts:
         candidates = [r for r in rows_by_ctx[ctx] if r.fits_target_vram]
@@ -1856,7 +1900,7 @@ def build_kv_regime_plan(
             best = max(candidates, key=lambda r: r.bytes_per_kv_head)
             recommended[ctx] = best.fmt.value
 
-    notes = (
+    notes: tuple[str, ...] = (
         config.weight_budget_note,
         (
             f"Tesla T4 default --vram-mib and fits_16gb_t4 judge against usable "
@@ -1865,6 +1909,15 @@ def build_kv_regime_plan(
             f"{TESLA_T4_REPORTED_VRAM_MIB:.1f} MiB reported VRAM."
         ),
     )
+
+    if {KvCodecFormat.K2V3, KvCodecFormat.K3V2} <= set(active_formats):
+        tradeoff_note = (
+            "k2v3 and k3v2 are byte-identical in size (84 B/kv at D=128). k3v2 "
+            "favours key precision, k2v3 value precision; neither dominates end "
+            "to end, and equal-size ties in recommended_by_context follow "
+            "format order."
+        )
+        notes += (tradeoff_note,)
 
     report = KvRegimePlanReport(
         schema_version="boylenet.turing.sm75_unbiased_kv_codec_planner.v1",

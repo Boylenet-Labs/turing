@@ -5,7 +5,7 @@
 //! Layout (all integers little-endian, header 192 bytes = 3 x 64-byte cache lines):
 //! - `0..8`:     Magic bytes (`b"MAGKV01\0"`)
 //! - `8..12`:    Schema version (`u32`, currently `1`)
-//! - `12..16`:   KV encoding enum (`u32`: `0=DenseFp16`, `1=AffineK8V4`, `2=RotatedK4V4`)
+//! - `12..16`:   KV encoding enum (`u32`: `0=DenseFp16`, `1=AffineK8V4`, `2=RotatedK4V4`, `3=RotatedK3V2`)
 //! - `16..48`:   Model fingerprint SHA-256 (`[u8; 32]`)
 //! - `48..52`:   Layer count (`u32`)
 //! - `52..56`:   KV head count (`u32`)
@@ -18,7 +18,7 @@
 //! - `96..104`:  Metadata slab byte offset (`u64`, 64-byte aligned)
 //! - `104..112`: Metadata slab byte length (`u64`; `0` for `DenseFp16`)
 //! - `112..120`: Total encoded frame length (`u64`)
-//! - `120..124`: Quantization group size (`u32`: `0` dense, `32` affine K8V4, `head_dim` rotated K4V4)
+//! - `120..124`: Quantization group size (`u32`: `0` dense, `32` affine K8V4, `head_dim` rotated K4V4/K3V2)
 //! - `124..128`: Flags (`u32`, must be `0` in schema v1)
 //! - `128..160`: Streaming SHA-256 over `header[0..128] || header[160..192] || frame[192..total_frame_len]`
 //! - `160..192`: Reserved (`[u8; 32]`, must be all zeroes in schema v1)
@@ -67,6 +67,9 @@ pub enum KvEncoding {
     DenseFp16 = 0,
     AffineK8V4 = 1,
     RotatedK4V4 = 2,
+    /// 3-bit rotated keys, 2-bit values: 84 B per vector pair at `head_dim` 128.
+    /// Decoders that predate this id reject it as `UnknownEncoding`.
+    RotatedK3V2 = 3,
 }
 
 impl KvEncoding {
@@ -79,6 +82,7 @@ impl KvEncoding {
             0 => Ok(Self::DenseFp16),
             1 => Ok(Self::AffineK8V4),
             2 => Ok(Self::RotatedK4V4),
+            3 => Ok(Self::RotatedK3V2),
             other => Err(CodecError::UnknownEncoding(other)),
         }
     }
@@ -88,15 +92,18 @@ impl KvEncoding {
             Self::DenseFp16 => "fp16",
             Self::AffineK8V4 => "k8v4",
             Self::RotatedK4V4 => "k4v4",
+            Self::RotatedK3V2 => "k3v2",
         }
     }
 
     /// Canonical policy identity string matching Magnitude's `KvCodec::identity`.
+    /// `RotatedK3V2` has no Magnitude counterpart; its identity is local.
     pub const fn magnitude_identity(self) -> &'static str {
         match self {
             Self::DenseFp16 => "dense",
             Self::AffineK8V4 => "affine_k8_uniform_v4",
             Self::RotatedK4V4 => "rotated_k4_uniform_v4",
+            Self::RotatedK3V2 => "rotated_k3_uniform_v2",
         }
     }
 
@@ -105,6 +112,7 @@ impl KvEncoding {
             Self::DenseFp16 => 16,
             Self::AffineK8V4 => 8,
             Self::RotatedK4V4 => 4,
+            Self::RotatedK3V2 => 3,
         }
     }
 
@@ -113,6 +121,7 @@ impl KvEncoding {
             Self::DenseFp16 => 16,
             Self::AffineK8V4 => 4,
             Self::RotatedK4V4 => 4,
+            Self::RotatedK3V2 => 2,
         }
     }
 
@@ -120,7 +129,7 @@ impl KvEncoding {
         match self {
             Self::DenseFp16 => 0,
             Self::AffineK8V4 => AFFINE_GROUP_SIZE as u32,
-            Self::RotatedK4V4 => head_dim,
+            Self::RotatedK4V4 | Self::RotatedK3V2 => head_dim,
         }
     }
 }
@@ -139,6 +148,7 @@ impl FromStr for KvEncoding {
             "fp16" | "dense" | "dense-fp16" | "dense_fp16" => Ok(Self::DenseFp16),
             "k8v4" | "affine-k8v4" | "affine_k8v4" => Ok(Self::AffineK8V4),
             "k4v4" | "rotated-k4v4" | "rotated_k4v4" => Ok(Self::RotatedK4V4),
+            "k3v2" | "rotated-k3v2" | "rotated_k3v2" => Ok(Self::RotatedK3V2),
             _ => Err(CodecError::InvalidEncodingName(s.to_string())),
         }
     }
@@ -250,7 +260,7 @@ pub enum CodecError {
     UnsupportedVersion(u32),
     #[error("unknown KV encoding id: {0}")]
     UnknownEncoding(u32),
-    #[error("invalid KV encoding name: '{0}' (expected fp16, k8v4, or k4v4)")]
+    #[error("invalid KV encoding name: '{0}' (expected fp16, k8v4, k4v4, or k3v2)")]
     InvalidEncodingName(String),
     #[error("invalid KV shape: {0}")]
     InvalidShape(String),
@@ -320,6 +330,15 @@ impl KvShape {
                 }
                 Ok(())
             }
+            KvEncoding::RotatedK3V2 => {
+                if !self.head_dim.is_multiple_of(32) {
+                    return Err(CodecError::InvalidShape(format!(
+                        "RotatedK3V2 requires head_dim divisible by 32 for u32 bitplanes, got {}",
+                        self.head_dim
+                    )));
+                }
+                Ok(())
+            }
         }
     }
 
@@ -360,6 +379,17 @@ impl KvShape {
                 let value_len = key_len;
                 // K: f16 L2 norm (2 B/vec) + V: affine (scale, zero) f16 pair (4 B/vec).
                 let meta_len = vecs.checked_mul(6).ok_or(CodecError::SizeOverflow)?;
+                Ok((key_len, value_len, meta_len))
+            }
+            KvEncoding::RotatedK3V2 => {
+                let key_len = vecs
+                    .checked_mul(head_dim / 8 * 3)
+                    .ok_or(CodecError::SizeOverflow)?;
+                let value_len = vecs
+                    .checked_mul(head_dim / 4)
+                    .ok_or(CodecError::SizeOverflow)?;
+                // One FP16 scale each for K and V (4 B/vec).
+                let meta_len = vecs.checked_mul(4).ok_or(CodecError::SizeOverflow)?;
                 Ok((key_len, value_len, meta_len))
             }
         }
