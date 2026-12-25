@@ -7,9 +7,11 @@ KV-cache snapshot transfer (`KvSnapshotCodec` + `RoceV2HostStagedEndpoint`).
 
 - **`src/kv_snapshot_codec.rs`**: Binary `MAGKV01\0` wire format (192-byte
   cacheline-aligned header, `DenseFp16` / `AffineK8V4` / `RotatedK4V4` encodings
-  matching Magnitude's `KvCodec` geometry, 64-byte aligned K/V/metadata slabs,
+  matching Magnitude's `KvCodec` geometry plus a local `RotatedK3V2` encoding, 64-byte aligned K/V/metadata slabs,
   zero-copy `KvSnapshotView`, streaming SHA-256 verification, and deterministic
   synthetic KV slab generator matching Llama-8B / Qwen4-32B / Gemma4-27B shapes).
+- **`src/k3v2_bitplane.rs`**: Bit-exact 84-byte `K3V2` record packer at
+  `head_dim` 128, byte-identical to the Python reference codec.
 - **`csrc/roce_rdma_xfer.{h,c}`**: Native x86-64 Linux `libibverbs` RC-QP
   `RDMA_WRITE_WITH_IMM` transport shim with credit-based flow control and
   persistent PD/MR reuse. Defaults to `dlopen("libibverbs.so.1")` (using

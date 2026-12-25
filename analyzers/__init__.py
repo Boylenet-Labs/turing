@@ -1,6 +1,22 @@
 # SPDX-License-Identifier: Apache-2.0
 """Standalone microarchitectural analyzers and provers for Turing (sm_75)."""
 
+from analyzers.sm75_1bit_scale_estimators import (
+    ADVISORY_MAX_SIGMA_PERP,
+    ADVISORY_MIN_HEAD_DIM,
+    ADVISORY_MIN_KV_HEADS,
+    AMGM_NORM_RATIO_BOUND,
+    DAMPED_GAIN_MODES,
+    RHO_THEORY_1BIT,
+    OneBitFeasibilityReport,
+    architectural_1bit_feasibility,
+    estimate_orthogonal_logit_noise,
+    mean_center_keys,
+    one_bit_sign_levels,
+    scale_uip_cn,
+    scale_uip_damped,
+    scale_uip_eb50,
+)
 from analyzers.sm75_32k_dual_regime import (
     RTX_2080_TI_SM75,
     TESLA_T4_SM75,
@@ -93,7 +109,12 @@ from analyzers.sm75_unbiased_kv_codec import (
 )
 
 __all__ = [
+    "ADVISORY_MAX_SIGMA_PERP",
+    "ADVISORY_MIN_HEAD_DIM",
+    "ADVISORY_MIN_KV_HEADS",
     "ALL_PLANNER_KV_FORMATS",
+    "AMGM_NORM_RATIO_BOUND",
+    "DAMPED_GAIN_MODES",
     "DEFAULT_CONTEXT_LENGTHS",
     "DEFAULT_RUNTIME_OVERHEAD_MIB",
     "DEFAULT_SIGN_SEED",
@@ -104,6 +125,7 @@ __all__ = [
     "LLAMA3_8B_W4A16_WEIGHT_BUDGET_MIB",
     "LLAMA3_8B_W4A16_WEIGHT_BUDGET_NOTE",
     "QUANTIZED_KV_FORMATS",
+    "RHO_THEORY_1BIT",
     "RTX_2080_TI_SM75",
     "SUPPORTED_QUANT_BITS",
     "TESLA_T4_COPY_TO_PEAK_BW_RATIO",
@@ -130,6 +152,7 @@ __all__ = [
     "ModelKvConfig",
     "NeedleSoftmaxComparison",
     "OccupancyReport",
+    "OneBitFeasibilityReport",
     "QuantizationScaleSolution",
     "QuantizedVector",
     "ScaleMode",
@@ -145,6 +168,7 @@ __all__ = [
     "analyze_kv_reread_amplification",
     "analyze_sm75_occupancy",
     "analyze_warp_16b_transaction",
+    "architectural_1bit_feasibility",
     "build_full_analysis_report",
     "build_kv_regime_plan",
     "codec_bytes_per_kv_head",
@@ -155,10 +179,13 @@ __all__ = [
     "compute_qsa_sm75_tc_smem_breakdown",
     "decode_kv_pair",
     "encode_kv_pair",
+    "estimate_orthogonal_logit_noise",
     "evaluate_needle_softmax_accuracy",
     "fwht128_normalized",
     "get_codec_layout",
+    "mean_center_keys",
     "odd_levels_to_codes",
+    "one_bit_sign_levels",
     "pack_kv_bytes",
     "pack_kv_words",
     "plan_kv_regime_row",
@@ -170,6 +197,9 @@ __all__ = [
     "rademacher_signs_128",
     "recommend_dual_regime_dispatch",
     "run_codec_selftest",
+    "scale_uip_cn",
+    "scale_uip_damped",
+    "scale_uip_eb50",
     "solve_quantization_scales",
     "swizzle_col16",
     "symmetric_odd_grid",

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `K3V2` KV codec profile (3-bit keys, 2-bit values, 84 B/kv at `D=128`) in the Python codec and 32K-1M planner, plus `RotatedK3V2` wire encoding and a bit-exact record packer in `mag-roce-kv`.
+- 1-bit key scale estimators (AM-GM bounded empirical-Bayes, constant-norm, damped-gain), softmax-invariant key mean-centering, and an orthogonal logit-noise estimate with a heuristic advisory (`docs/sm75_kv_scale_estimators.md`).
 - Reproducible quick-start guide (`docs/QUICKSTART.md`), receipt-grounded hardware compatibility matrix (`docs/HARDWARE_COMPATIBILITY.md`), benchmark verification script (`scripts/verify_benchmarks.py`) with SHA-256 manifest (`benchmarks/receipts/SHA256SUMS`), and `.github/workflows/benchmark-verify.yml`.
 - Repository-local governance and metadata pack: `CITATION.cff`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, YAML GitHub issue forms (`.github/ISSUE_TEMPLATE/`), and `.github/PULL_REQUEST_TEMPLATE.md`.
 - Initial showcase scaffold (`287a06d`) with `sm_75` CUDA kernels (`qsa_sm75_tc`), `mag-roce-kv` Rust/C transport prototype, technical writeups, charts, and preserved `NO-GO` proofs.

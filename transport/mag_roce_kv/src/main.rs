@@ -88,7 +88,7 @@ Options:
   --gid-idx <0..255>              Explicit RoCE v2 GID table index (optional)
   --bind <ip:port>                Server TCP OOB / data bind address
   --connect <ip:port>             Client target TCP OOB / data address
-  --encoding fp16|k8v4|k4v4       KV wire encoding (default: fp16)
+  --encoding fp16|k8v4|k4v4|k3v2      KV wire encoding (default: fp16)
   --profile <name>                llama-8b | qwen4-32b | gemma4-27b | tiny (default: qwen4-32b)
   --layers <n>                    Override profile layer count
   --kv-heads <n>                  Override profile KV head count

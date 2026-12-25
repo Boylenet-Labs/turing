@@ -356,6 +356,7 @@ def test_needle_softmax_large_gains_at_1bit_and_2bit() -> None:
         (KvCodecFormat.K4V6, 168, 42, (4,), (4, 2), "fp32_float2"),
         (KvCodecFormat.K4V4, 132, 33, (4,), (4,), "fp16_half2"),
         (KvCodecFormat.K2V3, 84, 21, (2,), (2, 1), "fp16_half2"),
+        (KvCodecFormat.K3V2, 84, 21, (2, 1), (2,), "fp16_half2"),
         (KvCodecFormat.K2V2, 68, 17, (2,), (2,), "fp16_half2"),
         (KvCodecFormat.K1V1, 36, 9, (1,), (1,), "fp16_half2"),
     ],
@@ -518,7 +519,11 @@ def test_encode_decode_kv_pair_end_to_end_preserves_self_ip(fmt: KvCodecFormat) 
     # Because SignFWHT128 is orthogonal, <k_hat, k> == ||k||_2^2 up to stored scale precision.
     tol = 1e-6 if fmt == KvCodecFormat.K4V6 else 1e-3
     assert math.isclose(vector_dot(k_hat, k), vector_dot(k, k), rel_tol=tol)
-    assert math.isclose(vector_dot(v_hat, v), vector_dot(v, v), rel_tol=tol)
+    if fmt == KvCodecFormat.K3V2:
+        # K3V2 values default to L2-MMSE, which shrinks self inner product.
+        assert vector_dot(v_hat, v) < vector_dot(v, v) * (1.0 - tol)
+    else:
+        assert math.isclose(vector_dot(v_hat, v), vector_dot(v, v), rel_tol=tol)
 
 
 # ---------------------------------------------------------------------------
@@ -531,6 +536,7 @@ def test_encode_decode_kv_pair_end_to_end_preserves_self_ip(fmt: KvCodecFormat) 
         (KvCodecFormat.K4V6, 43_008),
         (KvCodecFormat.K4V4, 33_792),
         (KvCodecFormat.K2V3, 21_504),
+        (KvCodecFormat.K3V2, 21_504),
         (KvCodecFormat.K2V2, 17_408),
         (KvCodecFormat.K1V1, 9_216),
     ],
@@ -547,7 +553,7 @@ def test_llama3_8b_full_vram_and_bandwidth_plan_32k_to_1m() -> None:
     assert plan.provenance == "analytical_sm75_model"
     assert plan.context_lengths == DEFAULT_CONTEXT_LENGTHS
     assert plan.formats == ALL_PLANNER_KV_FORMATS
-    assert len(plan.rows) == 6 * 6
+    assert len(plan.rows) == 7 * 6
 
     by_key = {(r.fmt, r.context_length): r for r in plan.rows}
 
@@ -973,7 +979,7 @@ def test_run_codec_selftest_api() -> None:
     assert res["sign_fwht128"]["all_passed"] is True
     assert len(res["quantizers"]) == 5
     assert len(res["needle_softmax"]) == 5
-    assert len(res["bitplane_codecs"]) == 5
+    assert len(res["bitplane_codecs"]) == 6
     assert res["bitplane_codecs"]["k4v4"]["bytes_per_kv"] == 132
     assert res["bitplane_codecs"]["k4v6"]["bytes_per_kv"] == 168
     assert res["bitplane_codecs"]["k2v3"]["bytes_per_kv"] == 84
@@ -1030,7 +1036,7 @@ def test_cli_isolated_optimized_selftest_and_plan_json(tmp_path: Path) -> None:
         plan_payload["schema_version"]
         == "boylenet.turing.sm75_unbiased_kv_codec_planner.v1"
     )
-    assert len(plan_payload["rows"]) == 36
+    assert len(plan_payload["rows"]) == 42
     assert plan_payload["recommended_by_context"]["524288"] == "k2v2"
     assert plan_payload["recommended_by_context"]["1048576"] == "k1v1"
 
@@ -1070,7 +1076,7 @@ def test_cli_isolated_optimized_selftest_and_plan_json(tmp_path: Path) -> None:
     both_payload = json.loads(proc_both.stdout, parse_constant=_reject_json_constant)
     assert both_payload["codec_selftest"]["all_passed"] is True
     assert both_payload["plan"]["config"]["model_name"] == "Custom-7B"
-    assert len(both_payload["plan"]["rows"]) == 12
+    assert len(both_payload["plan"]["rows"]) == 14
 
 
 def test_cli_markdown_output_and_fail_closed_arguments(tmp_path: Path) -> None:
@@ -1486,7 +1492,7 @@ def test_cli_nonblocking_4kib_pipe_emits_complete_valid_json(tmp_path: Path) -> 
     assert (
         payload["schema_version"] == "boylenet.turing.sm75_unbiased_kv_codec_planner.v1"
     )
-    assert len(payload["rows"]) == 36
+    assert len(payload["rows"]) == 42
 
 
 def test_safe_write_stdout_nonblocking_timeout_fails_closed(
