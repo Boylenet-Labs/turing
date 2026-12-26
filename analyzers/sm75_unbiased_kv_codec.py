@@ -66,7 +66,8 @@ import time
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import asdict, dataclass
 from enum import Enum
-from typing import Any, Final, TypeGuard
+from types import MappingProxyType
+from typing import Any, Final, TypeGuard, TypeVar
 
 # ---------------------------------------------------------------------------
 # Architectural & codec constants
@@ -118,23 +119,52 @@ _SPLITMIX64_GAMMA: Final[int] = 0x9E3779B97F4A7C15
 _SPLITMIX64_MUL1: Final[int] = 0xBF58476D1CE4E5B9
 _SPLITMIX64_MUL2: Final[int] = 0x94D049BB133111EB
 _INV_SQRT_128: Final[float] = 1.0 / math.sqrt(float(HEAD_DIM_128))
+_SQRT_HALF_PI: Final[float] = math.sqrt(math.pi / 2.0)
 _INV_2POW53: Final[float] = 1.0 / float(1 << 53)
 
 
 # ---------------------------------------------------------------------------
 # Strict fail-closed validation helpers (zero bare assert statements)
 # ---------------------------------------------------------------------------
+_T = TypeVar("_T")
+
+
 def _is_exact_int(value: object) -> TypeGuard[int]:
-    return isinstance(value, int) and not isinstance(value, bool)
+    return type(value) is int
 
 
 def _is_finite_real(value: object) -> TypeGuard[int | float]:
-    if not isinstance(value, (int, float)) or isinstance(value, bool):
+    if type(value) not in (int, float) or not isinstance(value, (int, float)):
         return False
     try:
         return math.isfinite(value)
     except OverflowError:  # int too large for binary64
         return False
+
+
+def _require_exact_instance(value: object, expected: type[_T], name: str) -> _T:
+    if type(value) is not expected or not isinstance(value, expected):
+        raise ValueError(
+            f"{name} must be an exact {expected.__name__}, got {type(value).__name__}"
+        )
+    return value
+
+
+def _require_exact_bool(value: object, name: str) -> bool:
+    return _require_exact_instance(value, bool, name)
+
+
+def _require_exact_non_empty_str(value: object, name: str) -> str:
+    val = _require_exact_instance(value, str, name)
+    if not val.strip():
+        raise ValueError(f"{name} must be a non-empty string")
+    return val
+
+
+def _require_exact_tuple(value: object, name: str) -> tuple[object, ...]:
+    if type(value) is not tuple or not isinstance(value, tuple):
+        raise ValueError(f"{name} must be an exact tuple, got {type(value).__name__}")
+    return value
 
 
 def _require_exact_int(value: object, name: str) -> int:
@@ -286,7 +316,7 @@ class ScaleMode(str, Enum):
 
 
 class KvCodecFormat(str, Enum):
-    """Turing (sm_75) KV-cache formats (FP16 baseline + 6 bitplane codecs)."""
+    """Turing (sm_75) KV-cache formats (FP16 baseline + bitplane codecs)."""
 
     FP16 = "fp16"
     K4V6 = "k4v6"
@@ -294,6 +324,7 @@ class KvCodecFormat(str, Enum):
     K2V3 = "k2v3"
     K3V2 = "k3v2"
     K2V2 = "k2v2"
+    K1V2_CN = "k1v2_cn"
     K1V1 = "k1v1"
 
 
@@ -335,6 +366,62 @@ class KvCodecLayoutSpec:
     bytes_per_kv: int
     zero_shuffle_bitplanes: bool
     compression_vs_fp16_x: float
+
+    def __post_init__(self) -> None:
+        _require_exact_instance(self.fmt, KvCodecFormat, "fmt")
+        k_bits = _require_positive_int(self.k_bits, "k_bits")
+        v_bits = _require_positive_int(self.v_bits, "v_bits")
+        head_dim = _require_positive_int(self.head_dim, "head_dim")
+        raw_k_planes = _require_exact_tuple(self.k_plane_bits, "k_plane_bits")
+        raw_v_planes = _require_exact_tuple(self.v_plane_bits, "v_plane_bits")
+        if len(raw_k_planes) == 0 or len(raw_v_planes) == 0:
+            raise ValueError("k_plane_bits and v_plane_bits must be non-empty tuples")
+        k_planes = tuple(
+            _require_positive_int(b, f"k_plane_bits[{i}]")
+            for i, b in enumerate(raw_k_planes)
+        )
+        v_planes = tuple(
+            _require_positive_int(b, f"v_plane_bits[{i}]")
+            for i, b in enumerate(raw_v_planes)
+        )
+        if sum(k_planes) != k_bits or sum(v_planes) != v_bits:
+            raise ValueError(
+                "k_plane_bits/v_plane_bits sums must match k_bits/v_bits"
+            )
+        k_words = _require_positive_int(self.k_words, "k_words")
+        v_words = _require_positive_int(self.v_words, "v_words")
+        scale_words = _require_non_negative_int(self.scale_words, "scale_words")
+        _require_exact_non_empty_str(self.scale_dtype, "scale_dtype")
+        total_words = _require_positive_int(self.total_words, "total_words")
+        bytes_per_kv = _require_positive_int(self.bytes_per_kv, "bytes_per_kv")
+        if total_words != k_words + v_words + scale_words:
+            raise ValueError(
+                f"total_words ({total_words}) != k_words + v_words + scale_words "
+                f"({k_words + v_words + scale_words})"
+            )
+        if bytes_per_kv != total_words * 4:
+            raise ValueError(
+                f"bytes_per_kv ({bytes_per_kv}) != total_words * 4 ({total_words * 4})"
+            )
+        zero_shuffle = _require_exact_bool(
+            self.zero_shuffle_bitplanes, "zero_shuffle_bitplanes"
+        )
+        expected_zero_shuffle = all(
+            b in (1, 2, 4, 16) for b in (*k_planes, *v_planes)
+        )
+        if zero_shuffle is not expected_zero_shuffle:
+            raise ValueError(
+                f"zero_shuffle_bitplanes ({zero_shuffle!r}) does not match "
+                f"bitplane widths (expected {expected_zero_shuffle!r})"
+            )
+        comp = _require_positive_float(
+            self.compression_vs_fp16_x, "compression_vs_fp16_x"
+        )
+        expected_comp = (head_dim * 4) / float(bytes_per_kv)
+        if not math.isclose(comp, expected_comp, rel_tol=1e-12, abs_tol=1e-12):
+            raise ValueError(
+                f"compression_vs_fp16_x ({comp!r}) != expected ({expected_comp!r})"
+            )
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -441,6 +528,15 @@ KV_CODEC_LAYOUTS: Final[dict[KvCodecFormat, KvCodecLayoutSpec]] = {
         k_bits=2,
         v_bits=2,
         k_plane_bits=(2,),
+        v_plane_bits=(2,),
+        scale_words=1,
+        scale_dtype="fp16_half2",
+    ),
+    KvCodecFormat.K1V2_CN: _build_layout_spec(
+        KvCodecFormat.K1V2_CN,
+        k_bits=1,
+        v_bits=2,
+        k_plane_bits=(1,),
         v_plane_bits=(2,),
         scale_words=1,
         scale_dtype="fp16_half2",
@@ -571,6 +667,23 @@ class SignFWHT128ProofReport:
     outlier_kurtosis_before: float
     outlier_kurtosis_after: float
     all_passed: bool
+
+    def __post_init__(self) -> None:
+        if self.seed is not None:
+            _require_uint64(self.seed, "seed")
+        _require_positive_int(self.dimension, "dimension")
+        _require_positive_int(self.basis_vectors_checked, "basis_vectors_checked")
+        _require_non_negative_float(
+            self.max_involution_abs_err, "max_involution_abs_err"
+        )
+        _require_non_negative_float(self.max_inverse_abs_err, "max_inverse_abs_err")
+        _require_non_negative_float(self.max_orthogonality_err, "max_orthogonality_err")
+        _require_non_negative_float(self.max_norm_rel_err, "max_norm_rel_err")
+        _require_positive_float(self.spike_kurtosis_before, "spike_kurtosis_before")
+        _require_positive_float(self.spike_kurtosis_after, "spike_kurtosis_after")
+        _require_positive_float(self.outlier_kurtosis_before, "outlier_kurtosis_before")
+        _require_positive_float(self.outlier_kurtosis_after, "outlier_kurtosis_after")
+        _require_exact_bool(self.all_passed, "all_passed")
 
     def as_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -796,6 +909,25 @@ class QuantizationScaleSolution:
     l2_mse: float
     ip_mse: float
 
+    def __post_init__(self) -> None:
+        _require_positive_float(self.x_norm_sq, "x_norm_sq")
+        _require_positive_float(self.u_norm_sq, "u_norm_sq")
+        _require_positive_float(self.dot_xu, "dot_xu")
+        cos_sq = _require_non_negative_float(self.cos_sq_theta, "cos_sq_theta")
+        if cos_sq > 1.0:
+            raise ValueError(f"cos_sq_theta must be in [0, 1], got {cos_sq}")
+        _require_positive_float(self.s_l2, "s_l2")
+        _require_positive_float(self.s_ip, "s_ip")
+        _require_positive_float(
+            self.scale_ratio_ip_over_l2, "scale_ratio_ip_over_l2"
+        )
+        _require_finite_float(self.dot_q_l2_x, "dot_q_l2_x")
+        _require_finite_float(self.dot_q_ip_x, "dot_q_ip_x")
+        _require_finite_float(self.l2_self_ip_rel_bias, "l2_self_ip_rel_bias")
+        _require_non_negative_float(self.ip_self_ip_rel_err, "ip_self_ip_rel_err")
+        _require_non_negative_float(self.l2_mse, "l2_mse")
+        _require_non_negative_float(self.ip_mse, "ip_mse")
+
     def as_dict(self) -> dict[str, Any]:
         return asdict(self)
 
@@ -904,6 +1036,31 @@ class QuantizedVector:
     codes: tuple[int, ...]
     levels: tuple[int, ...]
     scales: QuantizationScaleSolution
+
+    def __post_init__(self) -> None:
+        b = _validate_quant_bits(self.bits)
+        raw_codes = _require_exact_tuple(self.codes, "codes")
+        raw_levels = _require_exact_tuple(self.levels, "levels")
+        if len(raw_codes) == 0:
+            raise ValueError("codes must be a non-empty tuple")
+        if len(raw_levels) != len(raw_codes):
+            raise ValueError(
+                f"levels length ({len(raw_levels)}) must match codes length ({len(raw_codes)})"
+            )
+        max_code = (1 << b) - 1
+        for idx, (raw_c, raw_lvl) in enumerate(zip(raw_codes, raw_levels)):
+            c = _require_exact_int(raw_c, f"codes[{idx}]")
+            if c < 0 or c > max_code:
+                raise ValueError(
+                    f"codes[{idx}]={c} out of range [0, {max_code}] for {b}-bit grid"
+                )
+            lvl = _require_exact_int(raw_lvl, f"levels[{idx}]")
+            expected_lvl = 2 * c - max_code
+            if lvl != expected_lvl:
+                raise ValueError(
+                    f"levels[{idx}]={lvl} != expected odd level {expected_lvl} for code {c}"
+                )
+        _require_exact_instance(self.scales, QuantizationScaleSolution, "scales")
 
     def scale_for(self, mode: ScaleMode) -> float:
         if mode == ScaleMode.UNBIASED_IP:
@@ -1021,6 +1178,43 @@ class NeedleSoftmaxComparison:
     ip_softmax_l1_error: float
     l1_error_reduction_ratio: float | None
     ip_improves_l1: bool
+
+    def __post_init__(self) -> None:
+        _validate_quant_bits(self.bits)
+        n_keys = _require_positive_int(self.num_keys, "num_keys")
+        if n_keys < 2:
+            raise ValueError(f"num_keys must be >= 2, got {n_keys}")
+        n_idx = _require_non_negative_int(self.needle_index, "needle_index")
+        if n_idx >= n_keys:
+            raise ValueError(f"needle_index ({n_idx}) must be < num_keys ({n_keys})")
+        _require_exact_bool(self.rotated, "rotated")
+        _require_finite_float(self.ref_needle_logit, "ref_needle_logit")
+        _require_finite_float(self.l2_needle_logit, "l2_needle_logit")
+        _require_finite_float(self.ip_needle_logit, "ip_needle_logit")
+        for label, prob in (
+            ("ref_needle_prob", self.ref_needle_prob),
+            ("l2_needle_prob", self.l2_needle_prob),
+            ("ip_needle_prob", self.ip_needle_prob),
+        ):
+            p_val = _require_non_negative_float(prob, label)
+            if p_val > 1.0:
+                raise ValueError(f"{label} must be in [0, 1], got {p_val}")
+        l2_l1 = _require_non_negative_float(
+            self.l2_softmax_l1_error, "l2_softmax_l1_error"
+        )
+        ip_l1 = _require_non_negative_float(
+            self.ip_softmax_l1_error, "ip_softmax_l1_error"
+        )
+        if self.l1_error_reduction_ratio is not None:
+            _require_non_negative_float(
+                self.l1_error_reduction_ratio, "l1_error_reduction_ratio"
+            )
+        improves = _require_exact_bool(self.ip_improves_l1, "ip_improves_l1")
+        if improves is not (ip_l1 < l2_l1):
+            raise ValueError(
+                f"ip_improves_l1 ({improves!r}) conflicts with "
+                f"ip_softmax_l1_error ({ip_l1}) < l2_softmax_l1_error ({l2_l1})"
+            )
 
     def as_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -1261,7 +1455,7 @@ def _require_quantized_format(fmt: KvCodecFormat) -> KvCodecLayoutSpec:
     if fmt == KvCodecFormat.FP16:
         raise ValueError(
             "Bitplane pack/unpack codecs only accept quantized formats "
-            "(K4V6, K4V4, K2V3, K3V2, K2V2, K1V1), not FP16"
+            "(K4V6, K4V4, K2V3, K3V2, K2V2, K1V2_CN, K1V1), not FP16"
         )
     return spec
 
@@ -1277,6 +1471,51 @@ class UnpackedKvRecord:
     v_levels: tuple[int, ...]
     k_scale: float
     v_scale: float
+
+    def __post_init__(self) -> None:
+        fmt = _require_exact_instance(self.fmt, KvCodecFormat, "fmt")
+        if fmt == KvCodecFormat.FP16:
+            raise ValueError("UnpackedKvRecord requires a quantized format, not FP16")
+        spec = KV_CODEC_LAYOUTS[fmt]
+        raw_k_codes = _require_exact_tuple(self.k_codes, "k_codes")
+        raw_v_codes = _require_exact_tuple(self.v_codes, "v_codes")
+        raw_k_levels = _require_exact_tuple(self.k_levels, "k_levels")
+        raw_v_levels = _require_exact_tuple(self.v_levels, "v_levels")
+        for label, seq in (
+            ("k_codes", raw_k_codes),
+            ("v_codes", raw_v_codes),
+            ("k_levels", raw_k_levels),
+            ("v_levels", raw_v_levels),
+        ):
+            if len(seq) != HEAD_DIM_128:
+                raise ValueError(
+                    f"{label} must have length {HEAD_DIM_128}, got {len(seq)}"
+                )
+        k_max = (1 << spec.k_bits) - 1
+        v_max = (1 << spec.v_bits) - 1
+        for idx in range(HEAD_DIM_128):
+            kc = _require_exact_int(raw_k_codes[idx], f"k_codes[{idx}]")
+            if kc < 0 or kc > k_max:
+                raise ValueError(
+                    f"k_codes[{idx}]={kc} out of range [0, {k_max}] for {fmt.value}"
+                )
+            kl = _require_exact_int(raw_k_levels[idx], f"k_levels[{idx}]")
+            if kl != 2 * kc - k_max:
+                raise ValueError(
+                    f"k_levels[{idx}]={kl} != expected odd level {2 * kc - k_max}"
+                )
+            vc = _require_exact_int(raw_v_codes[idx], f"v_codes[{idx}]")
+            if vc < 0 or vc > v_max:
+                raise ValueError(
+                    f"v_codes[{idx}]={vc} out of range [0, {v_max}] for {fmt.value}"
+                )
+            vl = _require_exact_int(raw_v_levels[idx], f"v_levels[{idx}]")
+            if vl != 2 * vc - v_max:
+                raise ValueError(
+                    f"v_levels[{idx}]={vl} != expected odd level {2 * vc - v_max}"
+                )
+        _require_positive_float(self.k_scale, "k_scale")
+        _require_positive_float(self.v_scale, "v_scale")
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -1454,6 +1693,48 @@ def unpack_kv_bytes(
     return unpack_kv_words(fmt, words)
 
 
+def _scale_k1_cn_scaled_norm(
+    k_mc: Sequence[float],
+    *,
+    gamma: float = 1.0,
+) -> float:
+    """Compute damped single-L2-norm 1-bit key scale ``s_cn`` via max-abs scaling.
+
+    Formula:
+        ``s_cn = gamma * sqrt(pi / 2) * ||k_mc||_2 / sqrt(D)``
+
+    Uses the exact same ``max_abs``-scaled Euclidean norm arithmetic as Rust
+    ``mag_roce_kv::hetero_bitplane::scale_k1_cn_f64``:
+        ``max_abs * (norm_factor / sqrt(D)) * (gamma * sqrt(pi / 2))``
+    with zero alignment dot-product division (``<k, c>`` is never divided by),
+    rejecting only when the final ``s_cn`` is non-finite or ``< sys.float_info.min``.
+    """
+    vec = _validate_finite_vector(k_mc, "k_mc")
+    g = _require_positive_float(gamma, "gamma")
+    if g < sys.float_info.min or g > 1.0:
+        raise ValueError(f"gamma must be a finite normal float in (0, 1], got {g!r}")
+
+    max_abs = max(abs(x) for x in vec)
+    if max_abs == 0.0:
+        raise ValueError("k_mc must be non-zero (got all-zero vector)")
+
+    sum_sq = 0.0
+    for x in vec:
+        r = x / max_abs
+        sum_sq += r * r
+    norm_factor = math.sqrt(sum_sq)
+    factor = g * _SQRT_HALF_PI
+    dim = len(vec)
+    if dim >= 2:
+        scaled_norm = max_abs * (norm_factor / math.sqrt(float(dim)))
+        scale = scaled_norm * factor
+    else:
+        scale = (max_abs * norm_factor) * factor
+    if not math.isfinite(scale) or scale < sys.float_info.min:
+        raise ValueError(f"s_cn overflowed or underflowed: {scale!r}")
+    return scale
+
+
 def encode_kv_pair(
     k: Sequence[float],
     v: Sequence[float],
@@ -1465,22 +1746,51 @@ def encode_kv_pair(
 ) -> bytes:
     """Rotate (optional ``SignFWHT128``), quantize, and pack a ``D=128`` (K, V) pair.
 
-    ``scale_mode`` sets the key scale. ``v_scale_mode`` sets the value scale;
-    when omitted it is ``L2_MMSE`` for ``K3V2`` (values enter the output
-    linearly, so 2-bit reconstruction error matters more than self inner
-    product) and ``scale_mode`` for every other format.
+    ``scale_mode`` sets the key scale for every format except ``K1V2_CN``.
+    For ``KvCodecFormat.K1V2_CN``, keys always use 1-bit sign codes with the
+    bounded constant-norm scale ``s_cn = sqrt(pi / 2) * ||k_mc||_2 / sqrt(D)``
+    (zero ``<k, c>`` division, matching ``encode_k1v2_cn_pair(..., gamma=1.0)``
+    byte-for-byte). ``v_scale_mode`` sets the value scale; when omitted it
+    defaults to ``L2_MMSE`` for ``K3V2`` and ``K1V2_CN`` (values enter the
+    output linearly, so 2-bit reconstruction error matters more than self
+    inner product) and ``scale_mode`` for every other format.
     """
     spec = _require_quantized_format(fmt)
     k_vec = _validate_finite_vector(k, "k", expected_len=HEAD_DIM_128)
     v_vec = _validate_finite_vector(v, "v", expected_len=HEAD_DIM_128)
+    if not isinstance(scale_mode, ScaleMode):
+        raise TypeError(
+            f"scale_mode must be a ScaleMode, got {type(scale_mode).__name__}: {scale_mode!r}"
+        )
     if v_scale_mode is None:
         v_scale_mode = (
-            ScaleMode.L2_MMSE if fmt == KvCodecFormat.K3V2 else scale_mode
+            ScaleMode.L2_MMSE
+            if fmt in (KvCodecFormat.K3V2, KvCodecFormat.K1V2_CN)
+            else scale_mode
+        )
+    elif not isinstance(v_scale_mode, ScaleMode):
+        raise TypeError(
+            f"v_scale_mode must be a ScaleMode or None, "
+            f"got {type(v_scale_mode).__name__}: {v_scale_mode!r}"
+        )
+    if transform is not None and type(transform) is not SignFWHT128:
+        raise TypeError(
+            f"transform must be SignFWHT128 or None, got {type(transform).__name__}"
         )
     k_work = transform.forward(k_vec) if transform is not None else k_vec
     v_work = transform.forward(v_vec) if transform is not None else v_vec
-    qk = quantize_symmetric_odd(k_work, spec.k_bits)
     qv = quantize_symmetric_odd(v_work, spec.v_bits)
+    if fmt == KvCodecFormat.K1V2_CN:
+        k_codes = tuple(1 if x >= 0.0 else 0 for x in k_work)
+        k_scale = _scale_k1_cn_scaled_norm(k_work, gamma=1.0)
+        return pack_kv_bytes(
+            fmt,
+            k_codes,
+            qv.codes,
+            k_scale,
+            qv.scale_for(v_scale_mode),
+        )
+    qk = quantize_symmetric_odd(k_work, spec.k_bits)
     return pack_kv_bytes(
         fmt,
         qk.codes,
@@ -1497,6 +1807,10 @@ def decode_kv_pair(
     transform: SignFWHT128 | None = None,
 ) -> tuple[tuple[float, ...], tuple[float, ...]]:
     """Unpack, dequantize, and unrotate (if ``transform`` supplied) a (K, V) pair."""
+    if transform is not None and type(transform) is not SignFWHT128:
+        raise TypeError(
+            f"transform must be SignFWHT128 or None, got {type(transform).__name__}"
+        )
     rec = unpack_kv_bytes(fmt, payload)
     k_rec = tuple(rec.k_scale * float(u) for u in rec.k_levels)
     v_rec = tuple(rec.v_scale * float(u) for u in rec.v_levels)
@@ -1532,13 +1846,8 @@ class ModelKvConfig:
     weight_budget_note: str = LLAMA3_8B_W4A16_WEIGHT_BUDGET_NOTE
 
     def __post_init__(self) -> None:
-        if not isinstance(self.model_name, str) or not self.model_name.strip():
-            raise ValueError("model_name must be a non-empty string")
-        if (
-            not isinstance(self.weight_budget_note, str)
-            or not self.weight_budget_note.strip()
-        ):
-            raise ValueError("weight_budget_note must be a non-empty string")
+        _require_exact_non_empty_str(self.model_name, "model_name")
+        _require_exact_non_empty_str(self.weight_budget_note, "weight_budget_note")
         _require_positive_int(self.num_layers, "num_layers")
         _require_positive_int(self.num_kv_heads, "num_kv_heads")
         _require_positive_int(self.head_dim, "head_dim")
@@ -1626,6 +1935,36 @@ class KvRegimePlanRow:
     total_bw_ceiling_tok_s: float
     measured_copy_total_bw_ceiling_tok_s: float
 
+    def __post_init__(self) -> None:
+        _require_exact_instance(self.fmt, KvCodecFormat, "fmt")
+        _require_positive_int(self.context_length, "context_length")
+        _require_positive_int(self.bytes_per_kv_head, "bytes_per_kv_head")
+        _require_positive_int(self.bytes_per_token, "bytes_per_token")
+        _require_positive_int(self.kv_bytes, "kv_bytes")
+        _require_positive_float(self.kv_mib, "kv_mib")
+        _require_positive_float(self.kv_gib, "kv_gib")
+        _require_non_negative_float(self.weight_budget_mib, "weight_budget_mib")
+        _require_non_negative_float(self.runtime_overhead_mib, "runtime_overhead_mib")
+        _require_positive_float(self.total_mib, "total_mib")
+        _require_positive_float(self.total_gib, "total_gib")
+        _require_positive_float(self.vram_mib, "vram_mib")
+        _require_positive_float(self.vram_pct, "vram_pct")
+        _require_positive_float(self.vram_pct_of_usable_t4, "vram_pct_of_usable_t4")
+        _require_positive_float(
+            self.vram_pct_of_reported_t4, "vram_pct_of_reported_t4"
+        )
+        _require_finite_float(self.headroom_mib, "headroom_mib")
+        _require_exact_bool(self.fits_target_vram, "fits_target_vram")
+        _require_exact_bool(self.fits_16gb_t4, "fits_16gb_t4")
+        _require_exact_bool(self.fits_reported_16gb_t4, "fits_reported_16gb_t4")
+        _require_positive_float(self.compression_vs_fp16_x, "compression_vs_fp16_x")
+        _require_positive_float(self.kv_bw_ceiling_tok_s, "kv_bw_ceiling_tok_s")
+        _require_positive_float(self.total_bw_ceiling_tok_s, "total_bw_ceiling_tok_s")
+        _require_positive_float(
+            self.measured_copy_total_bw_ceiling_tok_s,
+            "measured_copy_total_bw_ceiling_tok_s",
+        )
+
     def as_dict(self) -> dict[str, Any]:
         data = asdict(self)
         data["fmt"] = self.fmt.value
@@ -1647,10 +1986,107 @@ class CodecCapacitySummary:
     highest_grid_context_fitting_t4: int | None
     highest_grid_context_fitting_reported_t4: int | None
 
+    def __post_init__(self) -> None:
+        _require_exact_instance(self.fmt, KvCodecFormat, "fmt")
+        _require_positive_int(self.bytes_per_kv_head, "bytes_per_kv_head")
+        _require_positive_int(self.bytes_per_token, "bytes_per_token")
+        _require_positive_float(self.compression_vs_fp16_x, "compression_vs_fp16_x")
+        _require_non_negative_int(
+            self.max_context_tokens_target_vram, "max_context_tokens_target_vram"
+        )
+        _require_non_negative_int(
+            self.max_context_tokens_16gb_t4, "max_context_tokens_16gb_t4"
+        )
+        _require_non_negative_int(
+            self.max_context_tokens_reported_16gb_t4,
+            "max_context_tokens_reported_16gb_t4",
+        )
+        for label, val in (
+            (
+                "highest_grid_context_fitting_target",
+                self.highest_grid_context_fitting_target,
+            ),
+            ("highest_grid_context_fitting_t4", self.highest_grid_context_fitting_t4),
+            (
+                "highest_grid_context_fitting_reported_t4",
+                self.highest_grid_context_fitting_reported_t4,
+            ),
+        ):
+            if val is not None:
+                _require_positive_int(val, label)
+
     def as_dict(self) -> dict[str, Any]:
         data = asdict(self)
         data["fmt"] = self.fmt.value
         return data
+
+
+def _compute_available_vram_bytes(config: ModelKvConfig) -> tuple[int, int, int]:
+    available_target_mib = max(0.0, config.vram_mib - config.static_non_kv_mib)
+    available_usable_t4_mib = max(
+        0.0, TESLA_T4_USABLE_VRAM_MIB - config.static_non_kv_mib
+    )
+    available_reported_t4_mib = max(
+        0.0, TESLA_T4_REPORTED_VRAM_MIB - config.static_non_kv_mib
+    )
+    try:
+        available_target_bytes = math.floor(available_target_mib * float(BYTES_PER_MIB))
+        available_usable_t4_bytes = math.floor(
+            available_usable_t4_mib * float(BYTES_PER_MIB)
+        )
+        available_reported_t4_bytes = math.floor(
+            available_reported_t4_mib * float(BYTES_PER_MIB)
+        )
+    except OverflowError as exc:
+        raise ValueError(
+            "Available VRAM byte budget overflowed IEEE-754 binary64"
+        ) from exc
+    return (
+        available_target_bytes,
+        available_usable_t4_bytes,
+        available_reported_t4_bytes,
+    )
+
+
+def _build_codec_capacity_summary(
+    fmt: KvCodecFormat,
+    fmt_rows: Sequence[KvRegimePlanRow],
+    available_target_bytes: int,
+    available_usable_t4_bytes: int,
+    available_reported_t4_bytes: int,
+) -> CodecCapacitySummary:
+    bpt = fmt_rows[0].bytes_per_token
+    fitting_target = [r.context_length for r in fmt_rows if r.fits_target_vram]
+    fitting_t4 = [r.context_length for r in fmt_rows if r.fits_16gb_t4]
+    fitting_reported_t4 = [
+        r.context_length for r in fmt_rows if r.fits_reported_16gb_t4
+    ]
+    return CodecCapacitySummary(
+        fmt=fmt,
+        bytes_per_kv_head=fmt_rows[0].bytes_per_kv_head,
+        bytes_per_token=bpt,
+        compression_vs_fp16_x=fmt_rows[0].compression_vs_fp16_x,
+        max_context_tokens_target_vram=available_target_bytes // bpt,
+        max_context_tokens_16gb_t4=available_usable_t4_bytes // bpt,
+        max_context_tokens_reported_16gb_t4=available_reported_t4_bytes // bpt,
+        highest_grid_context_fitting_target=(
+            max(fitting_target) if fitting_target else None
+        ),
+        highest_grid_context_fitting_t4=max(fitting_t4) if fitting_t4 else None,
+        highest_grid_context_fitting_reported_t4=(
+            max(fitting_reported_t4) if fitting_reported_t4 else None
+        ),
+    )
+
+
+def _select_recommended_codec(
+    rows_for_ctx: Sequence[KvRegimePlanRow],
+) -> str | None:
+    candidates = [r for r in rows_for_ctx if r.fits_target_vram]
+    if not candidates:
+        return None
+    best = max(candidates, key=lambda r: r.bytes_per_kv_head)
+    return best.fmt.value
 
 
 @dataclass(frozen=True, slots=True)
@@ -1664,8 +2100,171 @@ class KvRegimePlanReport:
     formats: tuple[KvCodecFormat, ...]
     codec_summaries: tuple[CodecCapacitySummary, ...]
     rows: tuple[KvRegimePlanRow, ...]
-    recommended_by_context: dict[int, str | None]
+    recommended_by_context: Mapping[int, str | None]
     notes: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        _require_exact_non_empty_str(self.schema_version, "schema_version")
+        _require_exact_non_empty_str(self.provenance, "provenance")
+        cfg = _require_exact_instance(self.config, ModelKvConfig, "config")
+        raw_contexts = _require_exact_tuple(self.context_lengths, "context_lengths")
+        if len(raw_contexts) == 0:
+            raise ValueError("context_lengths must be a non-empty exact tuple")
+        checked_contexts: list[int] = []
+        for idx, ctx in enumerate(raw_contexts):
+            checked_ctx = _require_positive_int(ctx, f"context_lengths[{idx}]")
+            if checked_ctx > MAX_CONTEXT_LENGTH:
+                raise ValueError(
+                    f"context_lengths[{idx}] ({checked_ctx}) exceeds maximum "
+                    f"supported uint64 length ({MAX_CONTEXT_LENGTH})"
+                )
+            checked_contexts.append(checked_ctx)
+        if len(set(checked_contexts)) != len(checked_contexts):
+            raise ValueError("context_lengths must not contain duplicate values")
+
+        raw_formats = _require_exact_tuple(self.formats, "formats")
+        if len(raw_formats) == 0:
+            raise ValueError("formats must be a non-empty exact tuple")
+        checked_formats: list[KvCodecFormat] = []
+        for idx, fmt in enumerate(raw_formats):
+            checked_formats.append(
+                _require_exact_instance(fmt, KvCodecFormat, f"formats[{idx}]")
+            )
+        if len(set(checked_formats)) != len(checked_formats):
+            raise ValueError("formats must not contain duplicate values")
+
+        raw_rows = _require_exact_tuple(self.rows, "rows")
+        expected_row_count = len(checked_formats) * len(checked_contexts)
+        if len(raw_rows) != expected_row_count:
+            raise ValueError(
+                f"rows length ({len(raw_rows)}) != len(formats) * "
+                f"len(context_lengths) ({expected_row_count})"
+            )
+        format_set = set(checked_formats)
+        context_set = set(checked_contexts)
+        row_by_pair: dict[tuple[KvCodecFormat, int], KvRegimePlanRow] = {}
+        for idx, raw_row in enumerate(raw_rows):
+            row = _require_exact_instance(raw_row, KvRegimePlanRow, f"rows[{idx}]")
+            if row.fmt not in format_set:
+                raise ValueError(f"rows[{idx}].fmt ({row.fmt.value!r}) not in formats")
+            if row.context_length not in context_set:
+                raise ValueError(
+                    f"rows[{idx}].context_length ({row.context_length}) not in "
+                    "context_lengths"
+                )
+            pair = (row.fmt, row.context_length)
+            if pair in row_by_pair:
+                raise ValueError(
+                    f"Duplicate KV regime plan row for "
+                    f"({row.fmt.value!r}, {row.context_length})"
+                )
+            expected_row = plan_kv_regime_row(cfg, row.fmt, row.context_length)
+            if row != expected_row:
+                raise ValueError(
+                    f"rows[{idx}] ({row.fmt.value!r}, "
+                    f"context_length={row.context_length}) does not match exact "
+                    "recomputation from config"
+                )
+            row_by_pair[pair] = row
+
+        raw_summaries = _require_exact_tuple(self.codec_summaries, "codec_summaries")
+        if len(raw_summaries) != len(checked_formats):
+            raise ValueError(
+                f"codec_summaries length ({len(raw_summaries)}) != "
+                f"len(formats) ({len(checked_formats)})"
+            )
+        (
+            available_target_bytes,
+            available_usable_t4_bytes,
+            available_reported_t4_bytes,
+        ) = _compute_available_vram_bytes(cfg)
+        seen_summary_fmts: set[KvCodecFormat] = set()
+        for idx, raw_summary in enumerate(raw_summaries):
+            summary = _require_exact_instance(
+                raw_summary, CodecCapacitySummary, f"codec_summaries[{idx}]"
+            )
+            if summary.fmt not in format_set:
+                raise ValueError(
+                    f"codec_summaries[{idx}].fmt ({summary.fmt.value!r}) not in formats"
+                )
+            if summary.fmt in seen_summary_fmts:
+                raise ValueError(
+                    f"Duplicate codec_summaries entry for {summary.fmt.value!r}"
+                )
+            seen_summary_fmts.add(summary.fmt)
+            fmt_rows = [row_by_pair[(summary.fmt, ctx)] for ctx in checked_contexts]
+            expected_summary = _build_codec_capacity_summary(
+                summary.fmt,
+                fmt_rows,
+                available_target_bytes,
+                available_usable_t4_bytes,
+                available_reported_t4_bytes,
+            )
+            if summary != expected_summary:
+                raise ValueError(
+                    f"codec_summaries[{idx}] ({summary.fmt.value!r}) does not match "
+                    "exact recomputation from config and rows"
+                )
+
+        raw_rec: object = self.recommended_by_context
+        if type(raw_rec) not in (dict, MappingProxyType) or not isinstance(
+            raw_rec, (dict, MappingProxyType)
+        ):
+            raise ValueError(
+                "recommended_by_context must be an exact dict or MappingProxyType, "
+                f"got {type(raw_rec).__name__}"
+            )
+        checked_rec: dict[int, str | None] = {}
+        for ctx, rec in raw_rec.items():
+            checked_ctx = _require_positive_int(ctx, "recommended_by_context key")
+            if checked_ctx in checked_rec:
+                raise ValueError(
+                    f"Duplicate context key in recommended_by_context: {checked_ctx}"
+                )
+            checked_val = (
+                None
+                if rec is None
+                else _require_exact_non_empty_str(
+                    rec, f"recommended_by_context[{checked_ctx}]"
+                )
+            )
+            try:
+                lookup_val: object = raw_rec[checked_ctx]
+            except KeyError as exc:
+                raise ValueError(
+                    f"recommended_by_context[{checked_ctx}] missing on direct lookup"
+                ) from exc
+            if type(lookup_val) is not type(checked_val) or lookup_val != checked_val:
+                raise ValueError(
+                    f"recommended_by_context[{checked_ctx}] lookup value disagrees "
+                    "with items()"
+                )
+            checked_rec[checked_ctx] = checked_val
+        if len(checked_rec) != len(raw_rec):
+            raise ValueError(
+                "recommended_by_context length does not match enumerated items"
+            )
+        if set(checked_rec.keys()) != context_set:
+            raise ValueError(
+                "recommended_by_context keys must exactly match context_lengths"
+            )
+        canonical_rec: dict[int, str | None] = {}
+        for ctx in checked_contexts:
+            ctx_rows = [row_by_pair[(fmt, ctx)] for fmt in checked_formats]
+            expected_rec = _select_recommended_codec(ctx_rows)
+            actual_rec = checked_rec[ctx]
+            if actual_rec != expected_rec:
+                raise ValueError(
+                    f"Forged recommended_by_context[{ctx}]={actual_rec!r}; "
+                    f"expected {expected_rec!r}"
+                )
+            canonical_rec[ctx] = actual_rec
+        object.__setattr__(
+            self, "recommended_by_context", MappingProxyType(canonical_rec)
+        )
+        raw_notes = _require_exact_tuple(self.notes, "notes")
+        for idx, note in enumerate(raw_notes):
+            _require_exact_non_empty_str(note, f"notes[{idx}]")
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -1689,7 +2288,7 @@ def plan_kv_regime_row(
     context_length: int,
 ) -> KvRegimePlanRow:
     """Compute exact VRAM footprint and theoretical decode bandwidth ceiling."""
-    if not isinstance(config, ModelKvConfig):
+    if type(config) is not ModelKvConfig or not isinstance(config, ModelKvConfig):
         raise TypeError(f"config must be ModelKvConfig, got {type(config).__name__}")
     ctx = _require_positive_int(context_length, "context_length")
     if ctx > MAX_CONTEXT_LENGTH:
@@ -1788,7 +2387,7 @@ def build_kv_regime_plan(
     formats: Sequence[KvCodecFormat] | None = None,
 ) -> KvRegimePlanReport:
     """Build a complete GQA KV-cache VRAM & bandwidth plan across formats and lengths."""
-    if not isinstance(config, ModelKvConfig):
+    if type(config) is not ModelKvConfig or not isinstance(config, ModelKvConfig):
         raise TypeError(f"config must be ModelKvConfig, got {type(config).__name__}")
     if (
         isinstance(context_lengths, (str, bytes, bytearray))
@@ -1829,25 +2428,11 @@ def build_kv_regime_plan(
     rows: list[KvRegimePlanRow] = []
     summaries: list[CodecCapacitySummary] = []
 
-    available_target_mib = max(0.0, config.vram_mib - config.static_non_kv_mib)
-    available_usable_t4_mib = max(
-        0.0, TESLA_T4_USABLE_VRAM_MIB - config.static_non_kv_mib
-    )
-    available_reported_t4_mib = max(
-        0.0, TESLA_T4_REPORTED_VRAM_MIB - config.static_non_kv_mib
-    )
-    try:
-        available_target_bytes = math.floor(available_target_mib * float(BYTES_PER_MIB))
-        available_usable_t4_bytes = math.floor(
-            available_usable_t4_mib * float(BYTES_PER_MIB)
-        )
-        available_reported_t4_bytes = math.floor(
-            available_reported_t4_mib * float(BYTES_PER_MIB)
-        )
-    except OverflowError as exc:
-        raise ValueError(
-            "Available VRAM byte budget overflowed IEEE-754 binary64"
-        ) from exc
+    (
+        available_target_bytes,
+        available_usable_t4_bytes,
+        available_reported_t4_bytes,
+    ) = _compute_available_vram_bytes(config)
 
     rows_by_ctx: dict[int, list[KvRegimePlanRow]] = {
         ctx: [] for ctx in checked_contexts
@@ -1859,46 +2444,22 @@ def build_kv_regime_plan(
         for row in fmt_rows:
             rows_by_ctx[row.context_length].append(row)
 
-        bpt = fmt_rows[0].bytes_per_token
-        fitting_target = [r.context_length for r in fmt_rows if r.fits_target_vram]
-        fitting_t4 = [r.context_length for r in fmt_rows if r.fits_16gb_t4]
-        fitting_reported_t4 = [
-            r.context_length for r in fmt_rows if r.fits_reported_16gb_t4
-        ]
         summaries.append(
-            CodecCapacitySummary(
-                fmt=fmt,
-                bytes_per_kv_head=fmt_rows[0].bytes_per_kv_head,
-                bytes_per_token=bpt,
-                compression_vs_fp16_x=fmt_rows[0].compression_vs_fp16_x,
-                max_context_tokens_target_vram=available_target_bytes // bpt,
-                max_context_tokens_16gb_t4=available_usable_t4_bytes // bpt,
-                max_context_tokens_reported_16gb_t4=(
-                    available_reported_t4_bytes // bpt
-                ),
-                highest_grid_context_fitting_target=(
-                    max(fitting_target) if fitting_target else None
-                ),
-                highest_grid_context_fitting_t4=(
-                    max(fitting_t4) if fitting_t4 else None
-                ),
-                highest_grid_context_fitting_reported_t4=(
-                    max(fitting_reported_t4) if fitting_reported_t4 else None
-                ),
+            _build_codec_capacity_summary(
+                fmt,
+                fmt_rows,
+                available_target_bytes,
+                available_usable_t4_bytes,
+                available_reported_t4_bytes,
             )
         )
 
     # Highest-fidelity codec fitting target VRAM at each context length
     # (ranked by bytes_per_kv_head descending; byte-size ties such as
     # k2v3/k3v2 resolve to whichever comes first in ``active_formats``).
-    recommended: dict[int, str | None] = {}
-    for ctx in checked_contexts:
-        candidates = [r for r in rows_by_ctx[ctx] if r.fits_target_vram]
-        if not candidates:
-            recommended[ctx] = None
-        else:
-            best = max(candidates, key=lambda r: r.bytes_per_kv_head)
-            recommended[ctx] = best.fmt.value
+    recommended: dict[int, str | None] = {
+        ctx: _select_recommended_codec(rows_by_ctx[ctx]) for ctx in checked_contexts
+    }
 
     notes: tuple[str, ...] = (
         config.weight_budget_note,
