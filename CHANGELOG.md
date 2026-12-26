@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Zero-calibration `sigma_perp`-guided heterogeneous KV layer allocator (`analyzers/hetero_allocator.py`), `K1V2-s_cn` (`52 B/kv`) asymmetric codec with exact Rust bitplane parity across `K3V2`/`K2V2`/`K1V2_CN`/`K1V1_CN` (`transport/mag_roce_kv/src/hetero_bitplane.rs`), and `512K`/`768K`/`1M` mixed-precision Tesla T4 residency planner explicitly disclosing the `2,004.0 MiB` untied FP16 `embed_tokens + lm_head` boundary (`docs/sm75_hetero_kv_allocator.md`).
 - `K3V2` KV codec profile (3-bit keys, 2-bit values, 84 B/kv at `D=128`) in the Python codec and 32K-1M planner, plus `RotatedK3V2` wire encoding and a bit-exact record packer in `mag-roce-kv`.
 - 1-bit key scale estimators (AM-GM bounded empirical-Bayes, constant-norm, damped-gain), softmax-invariant key mean-centering, and an orthogonal logit-noise estimate with a heuristic advisory (`docs/sm75_kv_scale_estimators.md`).
 - Reproducible quick-start guide (`docs/QUICKSTART.md`), receipt-grounded hardware compatibility matrix (`docs/HARDWARE_COMPATIBILITY.md`), benchmark verification script (`scripts/verify_benchmarks.py`) with SHA-256 manifest (`benchmarks/receipts/SHA256SUMS`), and `.github/workflows/benchmark-verify.yml`.

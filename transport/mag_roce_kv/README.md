@@ -12,6 +12,10 @@ KV-cache snapshot transfer (`KvSnapshotCodec` + `RoceV2HostStagedEndpoint`).
   synthetic KV slab generator matching Llama-8B / Qwen4-32B / Gemma4-27B shapes).
 - **`src/k3v2_bitplane.rs`**: Bit-exact 84-byte `K3V2` record packer at
   `head_dim` 128, byte-identical to the Python reference codec.
+- **`src/hetero_bitplane.rs`**: Bit-exact `D=128` packers/unpackers across all
+  four heterogeneous layer formats (`K3V2` 84 B, `K2V2` 68 B, `K1V2-s_cn` 52 B,
+  `K1V1-s_cn` 36 B), overflow-safe `s_cn` 1-bit key scaling, and heterogeneous
+  cold KV byte-size calculation, byte-identical to `analyzers/hetero_allocator.py`.
 - **`csrc/roce_rdma_xfer.{h,c}`**: Native x86-64 Linux `libibverbs` RC-QP
   `RDMA_WRITE_WITH_IMM` transport shim with credit-based flow control and
   persistent PD/MR reuse. Defaults to `dlopen("libibverbs.so.1")` (using
