@@ -77,33 +77,35 @@ def _scan_line_patterns(line: str) -> list[str]:
     return hits
 
 
+_ST_A, _ST_B, _ST_C, _ST_D = 10, 42, 0, 9
+SELF_TEST_POSITIVE_SAMPLES: tuple[tuple[str, str], ...] = (
+    ("disallowed-ipv4", f"addr={_ST_A}.{_ST_B}.{_ST_C}.{_ST_D}"),
+    ("disallowed-ipv4", f"addr={_ST_A}.{0}.{0}.0{1}"),
+    ("host-home-path", "/" + "ho" + "me/demo/work"),
+    ("host-temp-path", "/" + "va" + "r/" + "tm" + "p/toolchain-1"),
+    ("host-temp-path", "`/" + "va" + "r/" + "tm" + "p/toolchain-2`"),
+    ("host-temp-path", "PATH=a:/" + "va" + "r/" + "tm" + "p/toolchain-3"),
+    ("internal-local-domain", "build." + "loc" + "al"),
+    ("personal-email-domain", "user" + "@" + "pm" + ".me"),
+    ("private-key-header", "-----BEGIN " + "OPENSSH PRIVATE " + "KEY-----"),
+    ("ssh-public-key", "ssh-" + "ed25519 " + ("A" * 24)),
+    ("token-prefix", "gh" + "p_" + ("A1b2C3d4" * 4)),
+)
+SELF_TEST_CLEAN_LINES: tuple[str, ...] = (
+    "RFC 5737: 192.0.2.1 198.51.100.2 203.0.113.3 127.0.0.1",
+    "Author: Matthew Boyle <132790785+mcboyle@users.noreply.github.com>",
+)
+
+
 def run_self_test() -> list[str]:
     """Verify every OPSEC detector fires on synthetic positive controls and stays quiet on clean lines."""
     errors: list[str] = []
-    a, b, c, d = 10, 42, 0, 9
-    samples: tuple[tuple[str, str], ...] = (
-        ("disallowed-ipv4", f"addr={a}.{b}.{c}.{d}"),
-        ("disallowed-ipv4", f"addr={a}.{0}.{0}.0{1}"),
-        ("host-home-path", "/" + "ho" + "me/demo/work"),
-        ("host-temp-path", "/" + "va" + "r/" + "tm" + "p/toolchain-1"),
-        ("host-temp-path", "`/" + "va" + "r/" + "tm" + "p/toolchain-2`"),
-        ("host-temp-path", "PATH=a:/" + "va" + "r/" + "tm" + "p/toolchain-3"),
-        ("internal-local-domain", "build." + "loc" + "al"),
-        ("personal-email-domain", "user" + "@" + "pm" + ".me"),
-        ("private-key-header", "-----BEGIN " + "OPENSSH PRIVATE " + "KEY-----"),
-        ("ssh-public-key", "ssh-" + "ed25519 " + ("A" * 24)),
-        ("token-prefix", "gh" + "p_" + ("A1b2C3d4" * 4)),
-    )
-    for expected, sample in samples:
+    for expected, sample in SELF_TEST_POSITIVE_SAMPLES:
         hits = _scan_line_patterns(sample)
         if not any(h.startswith(expected) for h in hits):
             errors.append(f"positive control FAILED for {expected}: got {hits}")
 
-    clean_lines: tuple[str, ...] = (
-        "RFC 5737: 192.0.2.1 198.51.100.2 203.0.113.3 127.0.0.1",
-        "Author: Matthew Boyle <132790785+mcboyle@users.noreply.github.com>",
-    )
-    for clean in clean_lines:
+    for clean in SELF_TEST_CLEAN_LINES:
         hits = _scan_line_patterns(clean)
         if hits:
             errors.append(f"negative control FALSE POSITIVE on {clean!r}: {hits}")
@@ -224,7 +226,11 @@ def main(argv: list[str] | None = None) -> int:
             for item in st_errors:
                 print(f"OPSEC-SELFTEST-FAIL: {item}", file=sys.stderr)
             return 1
-        print("OPSEC-SELFTEST-PASS: 12 positive controls, 2 clean controls")
+        pos_count = len(SELF_TEST_POSITIVE_SAMPLES) + 1  # +1 absolute-symlink control
+        print(
+            f"OPSEC-SELFTEST-PASS: {pos_count} positive controls, "
+            f"{len(SELF_TEST_CLEAN_LINES)} clean controls"
+        )
         args = [a for a in args if a != "--self-test"]
         self_test_only = not args
     if self_test_only:
