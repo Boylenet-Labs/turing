@@ -12,6 +12,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
+import pytest
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 REQUIRED_CHARTS = (
@@ -111,17 +113,56 @@ def test_qsa_sm75_tc_python_syntax() -> None:
         ast.parse(source, filename=str(path.relative_to(REPO_ROOT)))
 
 
+def _is_ci_env() -> bool:
+    return os.environ.get("CI", "").strip().lower() not in ("", "0", "false", "no")
+
+
+def test_receipt_manifest_inventory_exact() -> None:
+    """Reconcile benchmarks/receipts/SHA256SUMS against disk inventory (0 missing, 0 stale, 0 dup)."""
+    import hashlib
+
+    receipts_dir = REPO_ROOT / "benchmarks" / "receipts"
+    manifest = receipts_dir / "SHA256SUMS"
+    assert manifest.is_file()
+    entries = [line.strip() for line in manifest.read_text(encoding="utf-8").splitlines() if line.strip()]
+    parsed = [line.split("  ", 1) for line in entries]
+    assert all(len(parts) == 2 for parts in parsed), "Malformed line in SHA256SUMS"
+    rel_paths = [parts[1] for parts in parsed]
+    assert len(rel_paths) == len(set(rel_paths)), "Duplicate entries in SHA256SUMS"
+
+    on_disk = sorted(
+        p.relative_to(REPO_ROOT).as_posix()
+        for p in receipts_dir.iterdir()
+        if p.is_file() and p.name != "SHA256SUMS"
+    )
+    assert sorted(rel_paths) == on_disk, (
+        f"SHA256SUMS mismatch: missing={sorted(set(on_disk) - set(rel_paths))}, "
+        f"stale={sorted(set(rel_paths) - set(on_disk))}"
+    )
+    for expected_sha, rel_path in parsed:
+        actual = hashlib.sha256((REPO_ROOT / rel_path).read_bytes()).hexdigest()
+        assert actual == expected_sha, f"SHA-256 mismatch for {rel_path}"
+
+    json_count = sum(1 for p in on_disk if p.endswith(".json"))
+    non_json_count = len(on_disk) - json_count
+    zenodo = json.loads((REPO_ROOT / ".zenodo.json").read_text(encoding="utf-8"))
+    notes = zenodo.get("notes", "")
+    assert f"{json_count}/{json_count}" in notes, f".zenodo.json notes missing {json_count}/{json_count}"
+    assert f"{len(on_disk)}/{len(on_disk)}" in notes, f".zenodo.json notes missing {len(on_disk)}/{len(on_disk)}"
+    assert non_json_count == 1 and "freetoken_offload_2080ti.txt" in notes
+
+
 def test_mag_roce_kv_cargo_test() -> None:
     manifest = REPO_ROOT / "transport" / "mag_roce_kv" / "Cargo.toml"
     assert manifest.is_file()
     env = os.environ.copy()
     cargo = shutil.which("cargo", path=env.get("PATH"))
-    if cargo is None and Path("/var/tmp/rust-1.91/cargo/bin/cargo").is_file():
-        cargo = "/var/tmp/rust-1.91/cargo/bin/cargo"
-        env["RUSTUP_HOME"] = "/var/tmp/rust-1.91/rustup"
-        env["CARGO_HOME"] = "/var/tmp/rust-1.91/cargo"
-        env["PATH"] = f"/var/tmp/rust-1.91/cargo/bin:{env.get('PATH', '')}"
-    assert cargo is not None, "cargo not found on PATH"
+    if cargo is None:
+        if _is_ci_env():
+            raise AssertionError("cargo not found on PATH")
+        pytest.skip(
+            "cargo not found on PATH; install the Rust toolchain to run mag-roce-kv cargo tests"
+        )
     proc = subprocess.run(
         [cargo, "test", "--manifest-path", str(manifest)],
         env=env,
@@ -130,3 +171,20 @@ def test_mag_roce_kv_cargo_test() -> None:
         check=False,
     )
     assert proc.returncode == 0, f"cargo test failed:\n{proc.stdout}\n{proc.stderr}"
+
+
+@pytest.mark.parametrize("ci_val,should_fail", [("", False), ("0", False), ("false", False), ("true", True)])
+def test_mag_roce_kv_cargo_missing_behavior(
+    monkeypatch: pytest.MonkeyPatch, ci_val: str, should_fail: bool
+) -> None:
+    monkeypatch.setattr(shutil, "which", lambda *_a, **_kw: None)
+    if ci_val:
+        monkeypatch.setenv("CI", ci_val)
+    else:
+        monkeypatch.delenv("CI", raising=False)
+    if should_fail:
+        with pytest.raises(AssertionError, match="cargo not found on PATH"):
+            test_mag_roce_kv_cargo_test()
+    else:
+        with pytest.raises(pytest.skip.Exception, match="cargo not found on PATH"):
+            test_mag_roce_kv_cargo_test()
