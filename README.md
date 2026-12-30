@@ -65,10 +65,10 @@ Performance claims in this repository are **shape-, dtype-, workload-, and hardw
 
 ### Hardware & Environment Matrix (Measured Receipt Metadata)
 
-| Environment | Compute / Interconnect | Usable Memory | Software Stack | Primary Receipt Schemas / Scope |
+| Environment | Compute / Interconnect | Total Memory / VRAM | Software Stack | Primary Receipt Schemas / Scope |
 | --- | --- | ---: | --- | --- |
-| **Workstation Turing (`RTX 2080 Ti`)** | `sm_75`, `68` SMs, PCIe 3.0 x16 | `11,263.6 MiB` (`11.00 GiB`) | PyTorch `2.11.0+cu128`, CUDA `12.8` | `p0a_2080ti_3way.json`, `p0c_crossover_v1`, `p1a_*_2080ti.json` |
-| **Server Turing (`Tesla T4`)** | `sm_75`, `40` SMs, passive cooling | `15,095.1 MiB` (`14.74 GiB`) | PyTorch `2.11.0+cu128`, CUDA `12.8` | `p0a_t4_3way.json`, `p0c_crossover_v1`, `p1a_*_t4.json` *(note `SwPowerCap` & `FA-Turing` `80–84°C` disclosures)* |
+| **Workstation Turing (`RTX 2080 Ti`)** | `sm_75`, `68` SMs, PCIe 3.0 x16 | `11,263.6 MiB` (`11.00 GiB`) | PyTorch `2.11.0+cu128` / `CUDA 12.8` (`p0a`, `p0c`, `p1a_exllamav3`, `p1a_fa_turing`); `2.14.0+cu130` / `CUDA 13.0` (`p1a_vllm_serve`); unrecorded in `p1a_freetoken_serve` | `p0a_2080ti_3way.json`, `p0c_crossover_v1`, `p1a_*_2080ti.json` |
+| **Server Turing (`Tesla T4`)** | `sm_75`, `40` SMs, passive cooling | `15,095.1 MiB` (`14.74 GiB`) | PyTorch `2.11.0+cu128` / `CUDA 12.8` (`p0a`, `p0c`, `p1a_exllamav3`, `p1a_fa_turing`); `2.14.0+cu130` / `CUDA 13.0` (`p1a_vllm_serve`); unrecorded in `p1a_freetoken_serve` | `p0a_t4_3way.json`, `p0c_crossover_v1`, `p1a_*_t4.json` *(note `SwPowerCap` / `SwThermalSlowdown` in `p0a_t4_3way.json` & `FA-Turing` `80–84°C` disclosures)* |
 | **Edge Arrow Lake (`Core Ultra 5 235T`)** | `14C/14T`, Intel Graphics (`ARL`) | `30 GiB` unified RAM | Mesa `26.2.4`, Vulkan `1.4.354`, Ollama `0.40.12`/`0.40.18` | `boylenet.m3.arc_vulkan_3node_clean.v2`, `bd.p1b.arl_cpu_vs_vulkan.v1` |
 | **25GbE Fabric (`ConnectX-4 Lx`)** | `2x` & `4x` 25GbE `RoCEv2` + `MAGKV01` | Host-pinned KV slabs | `ib_write_bw`, `mag-roce-kv-bench` (CRC32C) | `bd.p1b.rdma_sync_common_window.v2`, `bd.p1b.kv_transfer_vs_recompute.v1` |
 
