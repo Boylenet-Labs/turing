@@ -59,6 +59,31 @@ cargo test --manifest-path transport/mag_roce_kv/Cargo.toml
 
 ---
 
+## Claims & Hardware-Environment Crossover Matrix
+
+Performance claims in this repository are **shape-, dtype-, workload-, and hardware-environment-specific**. Synthetic KV slabs and analytical/fitted models are separated from pretrained LLM and real serving-engine measurements; all headline claims resolve to strict RFC 8259 finite JSON receipts under `benchmarks/receipts/`.
+
+### Hardware & Environment Matrix (Measured Receipt Metadata)
+
+| Environment | Compute / Interconnect | Total Memory / VRAM | Software Stack | Primary Receipt Schemas / Scope |
+| --- | --- | ---: | --- | --- |
+| **Workstation Turing (`RTX 2080 Ti`)** | `sm_75`, `68` SMs, PCIe 3.0 x16 | `11,263.6 MiB` (`11.00 GiB`) | PyTorch `2.11.0+cu128` / `CUDA 12.8` (`p0a`, `p0c`, `p1a_exllamav3`, `p1a_fa_turing`); `2.14.0+cu130` / `CUDA 13.0` (`p1a_vllm_serve`); unrecorded in `p1a_freetoken_serve` | `p0a_2080ti_3way.json`, `p0c_crossover_v1`, `p1a_*_2080ti.json` |
+| **Server Turing (`Tesla T4`)** | `sm_75`, `40` SMs, passive cooling | `15,095.1 MiB` (`14.74 GiB`) | PyTorch `2.11.0+cu128` / `CUDA 12.8` (`p0a`, `p0c`, `p1a_exllamav3`, `p1a_fa_turing`); `2.14.0+cu130` / `CUDA 13.0` (`p1a_vllm_serve`); unrecorded in `p1a_freetoken_serve` | `p0a_t4_3way.json`, `p0c_crossover_v1`, `p1a_*_t4.json` *(note `SwPowerCap` / `SwThermalSlowdown` in `p0a_t4_3way.json` & `FA-Turing` `80–84°C` disclosures)* |
+| **Edge Arrow Lake (`Core Ultra 5 235T`)** | `14C/14T`, Intel Graphics (`ARL`) | `30 GiB` unified RAM | Mesa `26.2.4`, Vulkan `1.4.354`, Ollama `0.40.12`/`0.40.18` | `boylenet.m3.arc_vulkan_3node_clean.v2`, `bd.p1b.arl_cpu_vs_vulkan.v1` |
+| **25GbE Fabric (`ConnectX-4 Lx`)** | `2x` & `4x` 25GbE `RoCEv2` + `MAGKV01` | Host-pinned KV slabs | `ib_write_bw`, `mag-roce-kv-bench` (CRC32C) | `bd.p1b.rdma_sync_common_window.v2`, `bd.p1b.kv_transfer_vs_recompute.v1` |
+
+### Claims & Crossover Matrix
+
+| Claim Area | Regime / Crossover Boundary | Below / Outside Crossover | At / Above Crossover (or Validated Regime) | Source Receipt |
+| --- | --- | --- | --- | --- |
+| **`FA-Turing` Prefill (`Qwen3-1.7B` FP16)** | Sequence length `S=512..16384` vs `A_sdpa` (`MATH`) & `B_upstream` (`9ef98fc`) | Short `S=512` on 2080 Ti: `C/B=0.963x` (overhead-sensitive) | `S=4096`: `C/A=3.61x` (2080 Ti) / `3.67x` (T4), `C/B=1.0077x` / `1.013x`; `S=8192` T4: `C/A=6.43x`; **`128/128` `C_vs_B`** greedy parity *(note `p0a_t4_3way.json` records `48/128` `C_vs_A` on one decode case vs `128/128` `C_vs_B`)* | `p0a_2080ti_3way.json`, `p0a_t4_3way.json` |
+| **`ExLlamaV3 hgemm_f16acc` (72 shapes, `9dfc771`)** | `batch==1 && 96 <= M <= 128 && blocks*2 >= sms && blocks <= sms` | T4: `Config<64,true>` `71/72` losing (`1` win at `(4096,11008,4096)` on cuBLAS dip); `Config<128,true>` `1/72` wins on T4 at `(4096,11008,4096)` (`10.357 TF`, **`1.8148–1.8151x`** vs all three baselines) and **`0/72` wins on RTX 2080 Ti** (rejected) | 2080 Ti: `7/72` wins (`Config<64,true>`: `6/72` in `M=96–128, N=4096` + `(1,4096,4096)`); opt-in `EXL3_HGEMM_F16ACC=1` | `p0c_2080ti_crossover.json`, `p0c_t4_crossover.json` |
+| **25GbE `RoCEv2` KV Transfer vs Recompute (`S*`, `wire+OOB`, `fp16 / k8v4 / k4v4`)** | `Qwen3-1.7B` same-scale crossover `S*` tokens *(ideal `ib_write_bw` omits codec overhead & extrapolates below `S=512`)* | Below `S*`: local prefill recompute beats transfer | Above `S*`: transfer wins — 2080 Ti `FA-Turing`: ideal `13.7 / 8.7 / 7.9` tok vs `mag-roce-kv` (`slots=8`) `40,172.6` *(extrapolated beyond the measured `32,768` max)* `/ 154.3 / 46.3` tok; T4 `FA-Turing` unthrottled fit: ideal `2.3 / 2.1 / 2.0` tok vs `mag-roce-kv` `17.2 / 7.8 / 7.0` tok | `p1b_kv_transfer_vs_recompute.json` |
+| **Arrow Lake MoE Serving (Vulkan 1.4 vs CPU-only)** | Model RAM footprint vs `30 GiB` unified system memory | Fits in RAM (`Gemma-4-26B-A4B-Q3_K_L`, `13 GiB` GGUF): CPU-only wins throughput (`13.51` vs `5.41` tok/s) & matched-window net energy (`2.01 / 3.14` vs `2.07 / 3.46` J/tok `pkg/psys`) | Exceeds RAM headroom (`qwen35moe` 34.7B `Q4_K_M`, `20 GiB`): Vulkan serves (`4.78–5.29` tok/s) where CPU-only (`n=1`) terminated with `signal: killed` *(OOM causation unconfirmed in `p1b_arl_cpu_diag_followup.json`)* | `p1b_arl_cpu_vs_vulkan.json`, `p1b_arl_cpu_diag_followup.json`, `p1b_arl_sustained_batching.json` |
+| **Receipt Verification Contract** | Strict RFC 8259 finite JSON + automated README arithmetic checks | Reject `NaN`/`Infinity`, hype terms, non-binary `MiB -> GiB` math, and stale pending markers | Verified via `tests/test_repo_integrity.py`, `tests/test_readme_receipt_consistency.py`, and `.github/scripts/opsec_hygiene_check.py` | `benchmarks/receipts/*.json` |
+
+---
+
 ## Visual Benchmarks
 
 ![P0-A 3-way attribution: upstream ssiu vs patched fork vs SDPA](charts/fa_turing_3way_attribution.png)
@@ -133,6 +158,7 @@ Sanitized, hash-verified multi-system follow-up results are documented in [`docs
 
 ## Related Public Boylenet Repositories
 
+- [Boylenet Labs Portfolio](https://boylenet-labs.github.io/portfolio.html) — Cross-repository index of public benchmarks, hardware receipts, and technical reports.
 - [`Boylenet-Labs/usbc-net`](https://github.com/Boylenet-Labs/usbc-net) — High-throughput Linux xHCI Debug Capability (DbC) USB-C networking drivers, XDP forwarding, and 2-node bringup.
 - [`Boylenet-Labs/multipath`](https://github.com/Boylenet-Labs/multipath) — Asymmetric USB-C + Ethernet multipath MPTCP scheduler (`usbc_blest`), eBPF transparent upgrade, FRR OSPF/BFD templates, and `netns` harness.
 - [`Boylenet-Labs/security-showcase`](https://github.com/Boylenet-Labs/security-showcase) — Runtime DLP, AppArmor/bubblewrap containment, SHA-bound CI provenance gates, and upstream Linux `xhci_dbc` RCA (`Bugzilla #222348`).
