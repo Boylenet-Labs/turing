@@ -678,12 +678,30 @@ pub fn generate_synthetic_snapshot(
     Ok(frame)
 }
 
-fn read_u32_le(buf: &[u8], off: usize) -> u32 {
-    u32::from_le_bytes(buf[off..off + 4].try_into().expect("slice len 4"))
+fn read_u32_le(buf: &[u8], off: usize) -> Result<u32, CodecError> {
+    let end = off.checked_add(4).ok_or(CodecError::SizeOverflow)?;
+    let slice = buf.get(off..end).ok_or(CodecError::TooShort {
+        got: buf.len(),
+        min: end,
+    })?;
+    let bytes: [u8; 4] = slice.try_into().map_err(|_| CodecError::TooShort {
+        got: buf.len(),
+        min: end,
+    })?;
+    Ok(u32::from_le_bytes(bytes))
 }
 
-fn read_u64_le(buf: &[u8], off: usize) -> u64 {
-    u64::from_le_bytes(buf[off..off + 8].try_into().expect("slice len 8"))
+fn read_u64_le(buf: &[u8], off: usize) -> Result<u64, CodecError> {
+    let end = off.checked_add(8).ok_or(CodecError::SizeOverflow)?;
+    let slice = buf.get(off..end).ok_or(CodecError::TooShort {
+        got: buf.len(),
+        min: end,
+    })?;
+    let bytes: [u8; 8] = slice.try_into().map_err(|_| CodecError::TooShort {
+        got: buf.len(),
+        min: end,
+    })?;
+    Ok(u64::from_le_bytes(bytes))
 }
 
 fn check_zero_slice(buf: &[u8], start: usize, end: usize) -> Result<(), CodecError> {
@@ -704,31 +722,31 @@ pub fn parse_header(buf: &[u8]) -> Result<KvSnapshotHeader, CodecError> {
     if buf[OFF_MAGIC..OFF_MAGIC + 8] != MAGIC {
         return Err(CodecError::BadMagic);
     }
-    let schema_version = read_u32_le(buf, OFF_VERSION);
+    let schema_version = read_u32_le(buf, OFF_VERSION)?;
     if schema_version != SCHEMA_VERSION {
         return Err(CodecError::UnsupportedVersion(schema_version));
     }
-    let encoding = KvEncoding::from_u32(read_u32_le(buf, OFF_ENCODING))?;
+    let encoding = KvEncoding::from_u32(read_u32_le(buf, OFF_ENCODING)?)?;
     let mut model_hash = [0u8; 32];
     model_hash.copy_from_slice(&buf[OFF_MODEL_HASH..OFF_MODEL_HASH + 32]);
 
     let shape = KvShape {
-        num_layers: read_u32_le(buf, OFF_NUM_LAYERS),
-        num_kv_heads: read_u32_le(buf, OFF_NUM_KV_HEADS),
-        head_dim: read_u32_le(buf, OFF_HEAD_DIM),
-        seq_len: read_u32_le(buf, OFF_SEQ_LEN),
+        num_layers: read_u32_le(buf, OFF_NUM_LAYERS)?,
+        num_kv_heads: read_u32_le(buf, OFF_NUM_KV_HEADS)?,
+        head_dim: read_u32_le(buf, OFF_HEAD_DIM)?,
+        seq_len: read_u32_le(buf, OFF_SEQ_LEN)?,
     };
     let expected = shape.layout(encoding)?;
 
-    let key_offset = read_u64_le(buf, OFF_KEY_OFFSET);
-    let key_len = read_u64_le(buf, OFF_KEY_LEN);
-    let value_offset = read_u64_le(buf, OFF_VALUE_OFFSET);
-    let value_len = read_u64_le(buf, OFF_VALUE_LEN);
-    let meta_offset = read_u64_le(buf, OFF_META_OFFSET);
-    let meta_len = read_u64_le(buf, OFF_META_LEN);
-    let total_frame_len = read_u64_le(buf, OFF_TOTAL_LEN);
-    let group_size = read_u32_le(buf, OFF_GROUP_SIZE);
-    let flags = read_u32_le(buf, OFF_FLAGS);
+    let key_offset = read_u64_le(buf, OFF_KEY_OFFSET)?;
+    let key_len = read_u64_le(buf, OFF_KEY_LEN)?;
+    let value_offset = read_u64_le(buf, OFF_VALUE_OFFSET)?;
+    let value_len = read_u64_le(buf, OFF_VALUE_LEN)?;
+    let meta_offset = read_u64_le(buf, OFF_META_OFFSET)?;
+    let meta_len = read_u64_le(buf, OFF_META_LEN)?;
+    let total_frame_len = read_u64_le(buf, OFF_TOTAL_LEN)?;
+    let group_size = read_u32_le(buf, OFF_GROUP_SIZE)?;
+    let flags = read_u32_le(buf, OFF_FLAGS)?;
 
     if flags != 0 {
         return Err(CodecError::InvalidFlags(flags));
@@ -823,4 +841,35 @@ pub fn decode_view(frame: &[u8]) -> Result<KvSnapshotView<'_>, CodecError> {
         value_range: (v0, v1),
         meta_range: (m0, m1),
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn read_le_helpers_propagate_errors_without_panicking() {
+        assert!(matches!(
+            read_u32_le(&[1, 2, 3], 0),
+            Err(CodecError::TooShort { got: 3, min: 4 })
+        ));
+        assert!(matches!(
+            read_u32_le(&[1, 2, 3, 4], usize::MAX),
+            Err(CodecError::SizeOverflow)
+        ));
+        assert_eq!(read_u32_le(&[0x78, 0x56, 0x34, 0x12], 0).ok(), Some(0x1234_5678));
+
+        assert!(matches!(
+            read_u64_le(&[1, 2, 3, 4, 5, 6, 7], 0),
+            Err(CodecError::TooShort { got: 7, min: 8 })
+        ));
+        assert!(matches!(
+            read_u64_le(&[0; 8], usize::MAX),
+            Err(CodecError::SizeOverflow)
+        ));
+        assert_eq!(
+            read_u64_le(&[0x08, 0x07, 0x06, 0x05, 0x04, 0x03, 0x02, 0x01], 0).ok(),
+            Some(0x0102_0304_0506_0708)
+        );
+    }
 }

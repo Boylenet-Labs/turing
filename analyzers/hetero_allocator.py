@@ -563,7 +563,7 @@ class HeteroAllocationPlan:
         seen_layers: set[int] = set()
         checked_assignments: list[LayerFormatAssignment] = []
         scores: list[float] = []
-        counts: dict[HeteroLayerFormat, int] = {f: 0 for f in HETERO_LAYER_FORMATS}
+        counts: dict[HeteroLayerFormat, int] = dict.fromkeys(HETERO_LAYER_FORMATS, 0)
         total_bytes = 0
 
         for expected_idx, raw_item in enumerate(raw_assignments):
@@ -1095,7 +1095,7 @@ def allocate_hetero_layers(
 
     ranked_layers = _deterministic_sigma_ranking(scores)
     assignment_by_layer: list[LayerFormatAssignment | None] = [None] * n_layers
-    counts: dict[HeteroLayerFormat, int] = {f: 0 for f in HETERO_LAYER_FORMATS}
+    counts: dict[HeteroLayerFormat, int] = dict.fromkeys(HETERO_LAYER_FORMATS, 0)
     total_bytes = 0
 
     for rank, layer_idx in enumerate(ranked_layers):

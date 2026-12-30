@@ -20,7 +20,8 @@ K8V5 Storage Contract:
 
 from __future__ import annotations
 
-from typing import Optional, Tuple
+import importlib
+from typing import Any
 
 import torch
 
@@ -28,11 +29,9 @@ HEAD_DIM = 256
 V5_PACKED_BYTES = (HEAD_DIM * 5) // 8  # 160
 
 
-def _load_ext():
+def _load_ext() -> Any:
     try:
-        from qsa_sm75_tc import _ext
-
-        return _ext
+        return importlib.import_module("qsa_sm75_tc._ext")
     except ImportError as exc:
         raise ImportError(
             "qsa_sm75_tc CUDA extension is not built yet. Build it with:\n"
@@ -48,9 +47,9 @@ def qsa_prefill_fp16_sm75(
     v_pages: torch.Tensor,
     block_indices: torch.Tensor,
     block_counts: torch.Tensor,
-    scale: Optional[float] = None,
+    scale: float | None = None,
     causal: bool = True,
-    q_offset: Optional[int] = None,
+    q_offset: int | None = None,
     fp16_acc_pv: bool = False,
 ) -> torch.Tensor:
     """Run FP16 sparse-paged QSA prefill using Turing sm_75 m16n8k8 Tensor Cores.
@@ -73,7 +72,7 @@ def qsa_prefill_fp16_sm75(
     """
     if scale is None:
         scale = HEAD_DIM**-0.5
-    return _load_ext().qsa_prefill_fp16_sm75(
+    out: torch.Tensor = _load_ext().qsa_prefill_fp16_sm75(
         q,
         k_pages,
         v_pages,
@@ -84,6 +83,7 @@ def qsa_prefill_fp16_sm75(
         q_offset,
         bool(fp16_acc_pv),
     )
+    return out
 
 
 def qsa_prefill_k8v5_sm75(
@@ -92,12 +92,12 @@ def qsa_prefill_k8v5_sm75(
     k_scales: torch.Tensor,
     v_q5_pages: torch.Tensor,
     v_scales: torch.Tensor,
-    v_zeros: Optional[torch.Tensor],
+    v_zeros: torch.Tensor | None,
     block_indices: torch.Tensor,
     block_counts: torch.Tensor,
-    scale: Optional[float] = None,
+    scale: float | None = None,
     causal: bool = True,
-    q_offset: Optional[int] = None,
+    q_offset: int | None = None,
     fp16_acc_pv: bool = False,
 ) -> torch.Tensor:
     """Run K8V5 (int8 K + packed 5-bit V) sparse-paged QSA prefill on Turing sm_75.
@@ -123,7 +123,7 @@ def qsa_prefill_k8v5_sm75(
     """
     if scale is None:
         scale = HEAD_DIM**-0.5
-    return _load_ext().qsa_prefill_k8v5_sm75(
+    out: torch.Tensor = _load_ext().qsa_prefill_k8v5_sm75(
         q,
         k_int8_pages,
         k_scales,
@@ -137,6 +137,7 @@ def qsa_prefill_k8v5_sm75(
         q_offset,
         bool(fp16_acc_pv),
     )
+    return out
 
 
 def pack_int5(values: torch.Tensor) -> torch.Tensor:
@@ -175,7 +176,7 @@ def pack_k8v5(
     k_pages: torch.Tensor,
     v_pages: torch.Tensor,
     asymmetric: bool = False,
-) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, Optional[torch.Tensor]]:
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor | None]:
     """Quantize and pack FP16/FP32 paged K/V into K8V5 layout.
 
     Returns ``(k_int8_pages, k_scales, v_q5_pages, v_scales, v_zeros)``.
@@ -192,7 +193,7 @@ def pack_k8v5(
         v_min = vf.amin(dim=-1, keepdim=True)
         v_max = vf.amax(dim=-1, keepdim=True)
         v_scales = ((v_max - v_min) / 31.0).clamp_min(1e-8).squeeze(-1).contiguous()
-        v_zeros: Optional[torch.Tensor] = v_min.squeeze(-1).contiguous()
+        v_zeros: torch.Tensor | None = v_min.squeeze(-1).contiguous()
         v_u = torch.round((vf - v_min) / v_scales.unsqueeze(-1)).clamp(0.0, 31.0).to(torch.uint8)
         v_q5 = pack_int5(v_u)
     else:
@@ -210,8 +211,8 @@ def unpack_k8v5(
     k_scales: torch.Tensor,
     v_q5_pages: torch.Tensor,
     v_scales: torch.Tensor,
-    v_zeros: Optional[torch.Tensor] = None,
-) -> Tuple[torch.Tensor, torch.Tensor]:
+    v_zeros: torch.Tensor | None = None,
+) -> tuple[torch.Tensor, torch.Tensor]:
     """Dequantize K8V5 paged buffers to FP32 ``(k_fp32, v_fp32)`` for reference checks."""
     k_fp32 = k_int8_pages.float() * k_scales.float().unsqueeze(-1)
     if v_zeros is None:

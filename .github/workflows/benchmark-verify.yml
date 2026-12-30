@@ -29,7 +29,12 @@ jobs:
           python-version: "3.12"
 
       - name: Install PyYAML for issue-form and CITATION.cff validation
-        run: python -m pip install --disable-pip-version-check pyyaml
+        run: |
+          python -m pip install --disable-pip-version-check --require-hashes -r /dev/stdin <<'EOF'
+          PyYAML==6.0.5 \
+              --hash=sha256:16aa9de7f6e3f71936a4bd131b00fe968a35c5964ae7a2af6395c69686860426 \
+              --hash=sha256:0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4
+          EOF
 
       - name: Run verifier positive and negative control self-test
         run: python3 scripts/verify_benchmarks.py --self-test
