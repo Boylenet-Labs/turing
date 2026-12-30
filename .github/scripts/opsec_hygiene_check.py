@@ -35,6 +35,7 @@ IPV4_CANDIDATE_RE = re.compile(
 # Split literal prefixes so this scanner passes its own pattern scan cleanly.
 FORBIDDEN_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("host-home-path", re.compile(r"(?:^|[\s'\"=(])/(?:home|Users)/[A-Za-z0-9._-]+")),
+    ("host-temp-path", re.compile(r"(?:^|[\s'\"=(`:>,\[<{])/" + r"var/" + r"tmp/[A-Za-z0-9._-]+")),
     ("internal-local-domain", re.compile(r"\b[A-Za-z0-9-]+\." + r"local\b", re.IGNORECASE)),
     ("personal-email-domain", re.compile(r"@" + r"(?:gmail|me|pm)\.(?:com|me)\b", re.IGNORECASE)),
     ("private-key-header", re.compile(r"-----BEGIN [A-Z ]*PRIVATE " + r"KEY-----")),
@@ -53,7 +54,7 @@ FORBIDDEN_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 )
 
 WORKFLOW_RUNS_ON_RE = re.compile(r"^\s*runs-on\s*:\s*(.+?)\s*$")
-IGNORED_PARTS = frozenset({".git", "__pycache__", ".pytest_cache", ".ruff_cache"})
+IGNORED_PARTS = frozenset({".git", "__pycache__", ".pytest_cache", ".ruff_cache", ".mypy_cache"})
 
 
 def _is_allowed_ip(addr_str: str) -> bool:
@@ -84,6 +85,9 @@ def run_self_test() -> list[str]:
         ("disallowed-ipv4", f"addr={a}.{b}.{c}.{d}"),
         ("disallowed-ipv4", f"addr={a}.{0}.{0}.0{1}"),
         ("host-home-path", "/" + "ho" + "me/demo/work"),
+        ("host-temp-path", "/" + "va" + "r/" + "tm" + "p/toolchain-1"),
+        ("host-temp-path", "`/" + "va" + "r/" + "tm" + "p/toolchain-2`"),
+        ("host-temp-path", "PATH=a:/" + "va" + "r/" + "tm" + "p/toolchain-3"),
         ("internal-local-domain", "build." + "loc" + "al"),
         ("personal-email-domain", "user" + "@" + "pm" + ".me"),
         ("private-key-header", "-----BEGIN " + "OPENSSH PRIVATE " + "KEY-----"),
@@ -220,7 +224,7 @@ def main(argv: list[str] | None = None) -> int:
             for item in st_errors:
                 print(f"OPSEC-SELFTEST-FAIL: {item}", file=sys.stderr)
             return 1
-        print("OPSEC-SELFTEST-PASS: 9 positive controls, 2 clean controls")
+        print("OPSEC-SELFTEST-PASS: 12 positive controls, 2 clean controls")
         args = [a for a in args if a != "--self-test"]
         self_test_only = not args
     if self_test_only:

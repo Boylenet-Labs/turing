@@ -12,6 +12,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
+import pytest
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 REQUIRED_CHARTS = (
@@ -116,12 +118,12 @@ def test_mag_roce_kv_cargo_test() -> None:
     assert manifest.is_file()
     env = os.environ.copy()
     cargo = shutil.which("cargo", path=env.get("PATH"))
-    if cargo is None and Path("/var/tmp/rust-1.91/cargo/bin/cargo").is_file():
-        cargo = "/var/tmp/rust-1.91/cargo/bin/cargo"
-        env["RUSTUP_HOME"] = "/var/tmp/rust-1.91/rustup"
-        env["CARGO_HOME"] = "/var/tmp/rust-1.91/cargo"
-        env["PATH"] = f"/var/tmp/rust-1.91/cargo/bin:{env.get('PATH', '')}"
-    assert cargo is not None, "cargo not found on PATH"
+    if cargo is None:
+        if os.environ.get("CI"):
+            raise AssertionError("cargo not found on PATH")
+        pytest.skip(
+            "cargo not found on PATH; install the Rust toolchain to run mag-roce-kv cargo tests"
+        )
     proc = subprocess.run(
         [cargo, "test", "--manifest-path", str(manifest)],
         env=env,

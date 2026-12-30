@@ -29,7 +29,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python test and lint tools
-        run: python -m pip install --upgrade pip pytest ruff matplotlib
+        run: python -m pip install --upgrade pip pytest ruff mypy types-PyYAML matplotlib
 
       - name: Setup Rust toolchain
         # Repo selected-actions allowlist currently permits only dtolnay/rust-toolchain@stable.
@@ -40,10 +40,13 @@ jobs:
         run: python3 .github/scripts/opsec_hygiene_check.py
 
       - name: Lint Python sources
-        run: ruff check benchmarks/generate_charts.py tests/test_repo_integrity.py tests/test_readme_receipt_consistency.py
+        run: ruff check analyzers scripts tests benchmarks/generate_charts.py
 
-      - name: Run repository integrity and consistency tests
-        run: pytest -v tests/test_repo_integrity.py tests/test_readme_receipt_consistency.py
+      - name: Type-check Python analyzers and scripts
+        run: mypy analyzers scripts
+
+      - name: Run full pytest suite
+        run: pytest -v
 
       - name: Run mag-roce-kv Rust tests
         run: cargo test --manifest-path transport/mag_roce_kv/Cargo.toml
