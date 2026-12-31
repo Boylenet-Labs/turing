@@ -319,7 +319,7 @@ fn oob_handshake_validation_and_rejection() {
     assert!(format_oob_handshake(&bad).is_err());
 
     let mut bad = ok.clone();
-    bad.raddr = u64::MAX & !0xfff;
+    bad.raddr = !0xfff;
     assert!(format_oob_handshake(&bad).is_err());
 
     // Invalid MTU
