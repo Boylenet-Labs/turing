@@ -623,15 +623,14 @@ fn fill_synthetic(dst: &mut [u8], seed: u64) {
     if state == 0 {
         state = 0xd1b5_4a32_d192_ed03_u64;
     }
-    let mut chunks = dst.chunks_exact_mut(8);
-    for chunk in &mut chunks {
+    let (chunks, rem) = dst.as_chunks_mut::<8>();
+    for chunk in chunks {
         state ^= state >> 12;
         state ^= state << 25;
         state ^= state >> 27;
         let v = state.wrapping_mul(0x2545_f491_4f6c_dd1d_u64);
-        chunk.copy_from_slice(&v.to_le_bytes());
+        *chunk = v.to_le_bytes();
     }
-    let rem = chunks.into_remainder();
     if !rem.is_empty() {
         state ^= state >> 12;
         state ^= state << 25;
