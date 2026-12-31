@@ -107,8 +107,8 @@ pub fn pack_record(record: &K3V2Record) -> Result<[u8; RECORD_BYTES], K3V2Error>
         u32::from(record.key_scale_bits) | (u32::from(record.value_scale_bits) << 16);
 
     let mut out = [0u8; RECORD_BYTES];
-    for (chunk, word) in out.chunks_exact_mut(4).zip(words) {
-        chunk.copy_from_slice(&word.to_le_bytes());
+    for (chunk, word) in out.as_chunks_mut::<4>().0.iter_mut().zip(words) {
+        *chunk = word.to_le_bytes();
     }
     Ok(out)
 }
@@ -119,8 +119,8 @@ pub fn unpack_record(bytes: &[u8]) -> Result<K3V2Record, K3V2Error> {
         return Err(K3V2Error::BadLength(bytes.len()));
     }
     let mut words = [0u32; RECORD_WORDS];
-    for (word, chunk) in words.iter_mut().zip(bytes.chunks_exact(4)) {
-        *word = u32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]);
+    for (word, chunk) in words.iter_mut().zip(bytes.as_chunks::<4>().0) {
+        *word = u32::from_le_bytes(*chunk);
     }
     let scales = words[RECORD_WORDS - 1];
     let key_scale_bits = (scales & 0xFFFF) as u16;

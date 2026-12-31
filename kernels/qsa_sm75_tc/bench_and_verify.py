@@ -13,14 +13,15 @@ against an exact FP32 PyTorch reference, and emits a clean JSON receipt.
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import math
 import time
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from collections.abc import Callable
+from typing import Any, TypedDict
 
 import torch
 import torch.nn.functional as F
-
 from qsa_sm75_tc import (
     HEAD_DIM,
     pack_k8v5,
@@ -31,7 +32,6 @@ from qsa_sm75_tc import (
 
 try:
     import triton
-
     from qsa_sm75_tc.triton_baseline import (
         qsa_prefill_fp16_triton,
         qsa_prefill_k8v5_triton,
@@ -39,8 +39,40 @@ try:
 
     _HAS_TRITON = True
 except ImportError:
-    triton = None  # type: ignore[assignment]
+    triton = None
     _HAS_TRITON = False
+
+
+class _VerifyCaseRequired(TypedDict):
+    name: str
+    Tq: int
+    num_pages: int
+    max_selected: int
+    Hq: int
+    Hkv: int
+    causal: bool
+
+
+class _VerifyCase(_VerifyCaseRequired, total=False):
+    unsorted: bool
+    partial_counts: bool
+    inject_invalid: bool
+    q_offset: int | None
+    asymmetric_k8v5: bool
+
+
+class _BenchShapeRequired(TypedDict):
+    name: str
+    Tq: int
+    num_pages: int
+    max_selected: int
+    Hq: int
+    Hkv: int
+    causal: bool
+
+
+class _BenchShape(_BenchShapeRequired, total=False):
+    unsorted: bool
 
 
 def qsa_ref_fp32(
@@ -51,7 +83,7 @@ def qsa_ref_fp32(
     block_counts: torch.Tensor,
     scale: float,
     causal: bool,
-    q_offset: Optional[int] = None,
+    q_offset: int | None = None,
 ) -> torch.Tensor:
     """Exact FP32 sparse-paged GQA reference matching the CUDA and Triton contract."""
     Tq, Hq, D = q.shape
@@ -102,7 +134,7 @@ def qsa_ref_fp32(
     return out
 
 
-def compute_metrics(out: torch.Tensor, ref: torch.Tensor) -> Dict[str, Any]:
+def compute_metrics(out: torch.Tensor, ref: torch.Tensor) -> dict[str, Any]:
     out_f = out.float()
     ref_f = ref.float()
     all_finite = bool(torch.isfinite(out_f).all().item())
@@ -139,7 +171,7 @@ def make_inputs(
     partial_counts: bool = False,
     inject_invalid: bool = False,
     device: str = "cuda",
-) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
     gen = torch.Generator(device=device).manual_seed(seed)
     q = torch.randn(Tq, Hq, HEAD_DIM, device=device, dtype=torch.float16, generator=gen) * 0.5
     k_pages = (
@@ -186,7 +218,7 @@ def count_active_pairs(
     block_indices: torch.Tensor,
     block_counts: torch.Tensor,
     causal: bool,
-    q_offset: Optional[int],
+    q_offset: int | None,
 ) -> int:
     """Count exact unmasked (query_row, key_token, kv_head) pairs for honest TFLOPS."""
     offs = (num_pages * page_size - Tq) if q_offset is None else int(q_offset)
@@ -214,7 +246,7 @@ def count_active_pairs(
     return total_pairs
 
 
-def bench_cuda(fn: Callable[[], torch.Tensor], warmup: int = 10, reps: int = 50) -> Dict[str, float]:
+def bench_cuda(fn: Callable[[], torch.Tensor], warmup: int = 10, reps: int = 50) -> dict[str, float]:
     for _ in range(warmup):
         fn()
     torch.cuda.synchronize()
@@ -229,7 +261,7 @@ def bench_cuda(fn: Callable[[], torch.Tensor], warmup: int = 10, reps: int = 50)
     n = len(times)
     mid = n // 2
     median = times[mid] if n % 2 == 1 else 0.5 * (times[mid - 1] + times[mid])
-    p95_idx = min(n - 1, int(math.ceil(0.95 * n)) - 1)
+    p95_idx = min(n - 1, math.ceil(0.95 * n) - 1)
     return {
         "median_ms": median,
         "min_ms": times[0],
@@ -248,69 +280,69 @@ def run_sdpa_dense(
     return F.scaled_dot_product_attention(q, k_dense, v_dense, is_causal=causal, scale=scale)
 
 
-def verify_suite(skip_triton: bool) -> List[Dict[str, Any]]:
-    cases = [
-        dict(name="qwen4_1tile_causal", Tq=64, num_pages=32, max_selected=8, Hq=16, Hkv=2, causal=True),
-        dict(name="gqa_noncausal", Tq=128, num_pages=32, max_selected=8, Hq=16, Hkv=2, causal=False),
-        dict(name="sparse_4tiles_causal", Tq=256, num_pages=64, max_selected=16, Hq=16, Hkv=2, causal=True),
-        dict(name="tail_tq300_gqa6", Tq=300, num_pages=64, max_selected=12, Hq=24, Hkv=4, causal=True),
-        dict(name="tiny_tq37_mha", Tq=37, num_pages=16, max_selected=6, Hq=8, Hkv=8, causal=True),
-        dict(name="sparse_512_32sel", Tq=512, num_pages=128, max_selected=32, Hq=16, Hkv=2, causal=True),
-        dict(
-            name="dense_1024_causal",
-            Tq=1024,
-            num_pages=16,
-            max_selected=16,
-            Hq=16,
-            Hkv=2,
-            causal=True,
-            unsorted=False,
-        ),
-        dict(
-            name="edge_zero_counts_invalid_pids",
-            Tq=192,
-            num_pages=32,
-            max_selected=10,
-            Hq=16,
-            Hkv=2,
-            causal=True,
-            partial_counts=True,
-            inject_invalid=True,
-        ),
-        dict(
-            name="edge_explicit_q_offset_0",
-            Tq=128,
-            num_pages=32,
-            max_selected=16,
-            Hq=16,
-            Hkv=2,
-            causal=True,
-            q_offset=0,
-        ),
-        dict(
-            name="edge_explicit_q_offset_100",
-            Tq=128,
-            num_pages=32,
-            max_selected=16,
-            Hq=16,
-            Hkv=2,
-            causal=True,
-            q_offset=100,
-        ),
-        dict(
-            name="edge_asymmetric_v_zeros",
-            Tq=128,
-            num_pages=32,
-            max_selected=12,
-            Hq=16,
-            Hkv=2,
-            causal=True,
-            asymmetric_k8v5=True,
-        ),
+def verify_suite(skip_triton: bool) -> list[dict[str, Any]]:
+    cases: list[_VerifyCase] = [
+        {"name": "qwen4_1tile_causal", "Tq": 64, "num_pages": 32, "max_selected": 8, "Hq": 16, "Hkv": 2, "causal": True},
+        {"name": "gqa_noncausal", "Tq": 128, "num_pages": 32, "max_selected": 8, "Hq": 16, "Hkv": 2, "causal": False},
+        {"name": "sparse_4tiles_causal", "Tq": 256, "num_pages": 64, "max_selected": 16, "Hq": 16, "Hkv": 2, "causal": True},
+        {"name": "tail_tq300_gqa6", "Tq": 300, "num_pages": 64, "max_selected": 12, "Hq": 24, "Hkv": 4, "causal": True},
+        {"name": "tiny_tq37_mha", "Tq": 37, "num_pages": 16, "max_selected": 6, "Hq": 8, "Hkv": 8, "causal": True},
+        {"name": "sparse_512_32sel", "Tq": 512, "num_pages": 128, "max_selected": 32, "Hq": 16, "Hkv": 2, "causal": True},
+        {
+            "name": "dense_1024_causal",
+            "Tq": 1024,
+            "num_pages": 16,
+            "max_selected": 16,
+            "Hq": 16,
+            "Hkv": 2,
+            "causal": True,
+            "unsorted": False,
+        },
+        {
+            "name": "edge_zero_counts_invalid_pids",
+            "Tq": 192,
+            "num_pages": 32,
+            "max_selected": 10,
+            "Hq": 16,
+            "Hkv": 2,
+            "causal": True,
+            "partial_counts": True,
+            "inject_invalid": True,
+        },
+        {
+            "name": "edge_explicit_q_offset_0",
+            "Tq": 128,
+            "num_pages": 32,
+            "max_selected": 16,
+            "Hq": 16,
+            "Hkv": 2,
+            "causal": True,
+            "q_offset": 0,
+        },
+        {
+            "name": "edge_explicit_q_offset_100",
+            "Tq": 128,
+            "num_pages": 32,
+            "max_selected": 16,
+            "Hq": 16,
+            "Hkv": 2,
+            "causal": True,
+            "q_offset": 100,
+        },
+        {
+            "name": "edge_asymmetric_v_zeros",
+            "Tq": 128,
+            "num_pages": 32,
+            "max_selected": 12,
+            "Hq": 16,
+            "Hkv": 2,
+            "causal": True,
+            "asymmetric_k8v5": True,
+        },
     ]
 
     scale = HEAD_DIM**-0.5
-    results: List[Dict[str, Any]] = []
+    results: list[dict[str, Any]] = []
     all_ok = True
 
     for i, cfg in enumerate(cases):
@@ -332,7 +364,7 @@ def verify_suite(skip_triton: bool) -> List[Dict[str, Any]]:
         k_deq, v_deq = unpack_k8v5(k_i8, k_sc, v_q5, v_sc, v_zr)
         ref_k8v5 = qsa_ref_fp32(q, k_deq, v_deq, bi, bc, scale, cfg["causal"], q_offset=q_offset)
 
-        entry: Dict[str, Any] = {"name": cfg["name"], "config": cfg, "checks": {}}
+        entry: dict[str, Any] = {"name": cfg["name"], "config": cfg, "checks": {}}
 
         o_fp16_f32 = qsa_prefill_fp16_sm75(q, k_pages, v_pages, bi, bc, scale, cfg["causal"], q_offset, fp16_acc_pv=False)
         o_fp16_f16 = qsa_prefill_fp16_sm75(q, k_pages, v_pages, bi, bc, scale, cfg["causal"], q_offset, fp16_acc_pv=True)
@@ -415,7 +447,7 @@ def verify_suite(skip_triton: bool) -> List[Dict[str, Any]]:
             f"fp16={mg_fp16['rel_l2']:.2e} k8v5={mg_k8v5['rel_l2']:.2e}"
         )
         results.append({"name": "cuda_graph_capture", "pass": cg_ok, "fp16": mg_fp16, "k8v5": mg_k8v5})
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 — record CUDA-graph capture diagnostics in receipt
         cg_ok = False
         print(f"[VERIFY FAIL] cuda_graph_capture error: {exc}")
         results.append({"name": "cuda_graph_capture", "pass": False, "error": str(exc)})
@@ -426,18 +458,19 @@ def verify_suite(skip_triton: bool) -> List[Dict[str, Any]]:
     return results
 
 
-def bench_suite(warmup: int, reps: int, skip_triton: bool, skip_sdpa: bool) -> List[Dict[str, Any]]:
-    shapes = [
-        dict(name="tq512_sel16_gqa8_causal", Tq=512, num_pages=64, max_selected=16, Hq=16, Hkv=2, causal=True),
-        dict(name="tq1024_sel16_dense_causal", Tq=1024, num_pages=16, max_selected=16, Hq=16, Hkv=2, causal=True, unsorted=False),
-        dict(name="tq1024_sel32_gqa8_causal", Tq=1024, num_pages=128, max_selected=32, Hq=16, Hkv=2, causal=True),
-        dict(name="tq2048_sel32_gqa8_causal", Tq=2048, num_pages=256, max_selected=32, Hq=16, Hkv=2, causal=True),
-        dict(name="tq1024_sel32_gqa8_noncausal", Tq=1024, num_pages=128, max_selected=32, Hq=16, Hkv=2, causal=False),
+def bench_suite(warmup: int, reps: int, skip_triton: bool, skip_sdpa: bool) -> list[dict[str, Any]]:
+    shapes: list[_BenchShape] = [
+        {"name": "tq512_sel16_gqa8_causal", "Tq": 512, "num_pages": 64, "max_selected": 16, "Hq": 16, "Hkv": 2, "causal": True},
+        {"name": "tq1024_sel16_dense_causal", "Tq": 1024, "num_pages": 16, "max_selected": 16, "Hq": 16, "Hkv": 2, "causal": True, "unsorted": False},
+        {"name": "tq1024_sel32_gqa8_causal", "Tq": 1024, "num_pages": 128, "max_selected": 32, "Hq": 16, "Hkv": 2, "causal": True},
+        {"name": "tq2048_sel32_gqa8_causal", "Tq": 2048, "num_pages": 256, "max_selected": 32, "Hq": 16, "Hkv": 2, "causal": True},
+        {"name": "tq1024_sel32_gqa8_noncausal", "Tq": 1024, "num_pages": 128, "max_selected": 32, "Hq": 16, "Hkv": 2, "causal": False},
     ]
     scale = HEAD_DIM**-0.5
-    results: List[Dict[str, Any]] = []
+    results: list[dict[str, Any]] = []
 
     for i, cfg in enumerate(shapes):
+        causal = cfg["causal"]
         q, k_pages, v_pages, bi, bc = make_inputs(
             Tq=cfg["Tq"],
             num_pages=cfg["num_pages"],
@@ -450,23 +483,23 @@ def bench_suite(warmup: int, reps: int, skip_triton: bool, skip_sdpa: bool) -> L
         k_i8, k_sc, v_q5, v_sc, v_zr = pack_k8v5(k_pages, v_pages, asymmetric=False)
 
         active_pairs = count_active_pairs(
-            cfg["Tq"], cfg["num_pages"], 64, cfg["Hkv"], bi, bc, cfg["causal"], None
+            cfg["Tq"], cfg["num_pages"], 64, cfg["Hkv"], bi, bc, causal, None
         )
         grp = cfg["Hq"] // cfg["Hkv"]
         # 4 * HD FLOPs per (q_head, q_tok, k_tok) pair: 2*HD for QK^T + 2*HD for PV
         active_flops = 4.0 * HEAD_DIM * grp * active_pairs
         tkv_eff = cfg["max_selected"] * 64
 
-        timings: Dict[str, Any] = {}
-        kernels = {
-            "fp16_f32acc": lambda: qsa_prefill_fp16_sm75(q, k_pages, v_pages, bi, bc, scale, cfg["causal"], fp16_acc_pv=False),
-            "fp16_f16acc": lambda: qsa_prefill_fp16_sm75(q, k_pages, v_pages, bi, bc, scale, cfg["causal"], fp16_acc_pv=True),
-            "k8v5_f32acc": lambda: qsa_prefill_k8v5_sm75(q, k_i8, k_sc, v_q5, v_sc, v_zr, bi, bc, scale, cfg["causal"], fp16_acc_pv=False),
-            "k8v5_f16acc": lambda: qsa_prefill_k8v5_sm75(q, k_i8, k_sc, v_q5, v_sc, v_zr, bi, bc, scale, cfg["causal"], fp16_acc_pv=True),
+        timings: dict[str, Any] = {}
+        kernels: dict[str, Callable[[], torch.Tensor]] = {
+            "fp16_f32acc": functools.partial(qsa_prefill_fp16_sm75, q, k_pages, v_pages, bi, bc, scale, causal, fp16_acc_pv=False),
+            "fp16_f16acc": functools.partial(qsa_prefill_fp16_sm75, q, k_pages, v_pages, bi, bc, scale, causal, fp16_acc_pv=True),
+            "k8v5_f32acc": functools.partial(qsa_prefill_k8v5_sm75, q, k_i8, k_sc, v_q5, v_sc, v_zr, bi, bc, scale, causal, fp16_acc_pv=False),
+            "k8v5_f16acc": functools.partial(qsa_prefill_k8v5_sm75, q, k_i8, k_sc, v_q5, v_sc, v_zr, bi, bc, scale, causal, fp16_acc_pv=True),
         }
         if _HAS_TRITON and not skip_triton:
-            kernels["triton_fp16"] = lambda: qsa_prefill_fp16_triton(q, k_pages, v_pages, bi, bc, scale, cfg["causal"])
-            kernels["triton_k8v5"] = lambda: qsa_prefill_k8v5_triton(q, k_i8, k_sc, v_q5, v_sc, v_zr, bi, bc, scale, cfg["causal"])
+            kernels["triton_fp16"] = functools.partial(qsa_prefill_fp16_triton, q, k_pages, v_pages, bi, bc, scale, causal)
+            kernels["triton_k8v5"] = functools.partial(qsa_prefill_k8v5_triton, q, k_i8, k_sc, v_q5, v_sc, v_zr, bi, bc, scale, causal)
 
         for kname, fn in kernels.items():
             t = bench_cuda(fn, warmup=warmup, reps=reps)
@@ -492,19 +525,24 @@ def bench_suite(warmup: int, reps: int, skip_triton: bool, skip_sdpa: bool) -> L
                 .unsqueeze(0)
                 .contiguous()
             )
-            t_sdpa = bench_cuda(lambda: run_sdpa_dense(q_sdpa, k_eff, v_eff, scale, cfg["causal"]), warmup=warmup, reps=reps)
+            t_sdpa = bench_cuda(
+                functools.partial(run_sdpa_dense, q_sdpa, k_eff, v_eff, scale, causal),
+                warmup=warmup,
+                reps=reps,
+            )
             sdpa_pairs = cfg["Tq"] * tkv_eff
-            if cfg["causal"]:
+            if causal:
                 # PyTorch SDPA is_causal=True uses top-left alignment (col <= row).
                 rows = torch.arange(cfg["Tq"])
                 sdpa_pairs = int((torch.arange(tkv_eff)[None, :] <= rows[:, None]).sum().item())
             sdpa_flops = 4.0 * HEAD_DIM * cfg["Hq"] * sdpa_pairs
-            t_sdpa["effective_tflops"] = sdpa_flops / (t_sdpa["median_ms"] * 1e9)
-            t_sdpa["tkv_eff"] = tkv_eff
-            t_sdpa["causal_alignment"] = "top_left" if cfg["causal"] else "none"
-            timings["sdpa_dense_eff"] = t_sdpa
+            sdpa_entry: dict[str, Any] = dict(t_sdpa)
+            sdpa_entry["effective_tflops"] = sdpa_flops / (t_sdpa["median_ms"] * 1e9)
+            sdpa_entry["tkv_eff"] = tkv_eff
+            sdpa_entry["causal_alignment"] = "top_left" if causal else "none"
+            timings["sdpa_dense_eff"] = sdpa_entry
 
-        speedups: Dict[str, float] = {}
+        speedups: dict[str, float] = {}
         if "triton_fp16" in timings:
             speedups["fp16_f32acc_vs_triton_fp16"] = timings["triton_fp16"]["median_ms"] / timings["fp16_f32acc"]["median_ms"]
             speedups["fp16_f16acc_vs_triton_fp16"] = timings["triton_fp16"]["median_ms"] / timings["fp16_f16acc"]["median_ms"]
@@ -566,7 +604,7 @@ def main() -> None:
     print(f"Device: {meta['device_name']} (sm_{props.major}{props.minor}, {props.multi_processor_count} SMs)")
     print(f"PyTorch {meta['torch_version']} | CUDA {meta['cuda_version']} | Triton {meta['triton_version']}")
 
-    receipt: Dict[str, Any] = {"meta": meta, "verify": [], "bench": []}
+    receipt: dict[str, Any] = {"meta": meta, "verify": [], "bench": []}
     if not args.bench_only:
         receipt["verify"] = verify_suite(skip_triton=args.skip_triton)
     if not args.only_verify:

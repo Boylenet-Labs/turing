@@ -1247,7 +1247,7 @@ def test_planner_rejects_huge_contexts_and_extreme_weight_budgets(
         dram_bw_gb_s=1e-30,
         measured_copy_bw_gb_s=1e-30,
     )
-    with pytest.raises(ValueError, match="underflowed|overflowed"):
+    with pytest.raises(ValueError, match=r"underflowed|overflowed"):
         plan_kv_regime_row(tiny_bw_huge_wt, KvCodecFormat.FP16, 32_768)
 
     for huge_ctx in (1 << 64, 10**308, 10**400):

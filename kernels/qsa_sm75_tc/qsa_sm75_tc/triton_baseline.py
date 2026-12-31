@@ -10,7 +10,7 @@ inside Turing's 64 KiB SMEM limit) so benchmarks can quantify the Tensor Core ga
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Any
 
 import torch
 import triton
@@ -21,36 +21,36 @@ _Q_BLOCK_SIZE = 64
 _LOG2E = 1.4426950408889634
 
 
-@triton.jit
+@triton.jit  # type: ignore[untyped-decorator]
 def _qsa_sparse_fp16_triton_kernel(
-    q_ptr,
-    k_ptr,
-    v_ptr,
-    bi_ptr,
-    bc_ptr,
-    o_ptr,
-    stride_q_row,
-    stride_q_head,
-    stride_k_page,
-    stride_k_tok,
-    stride_k_head,
-    stride_v_page,
-    stride_v_tok,
-    stride_v_head,
-    stride_bi_q,
-    stride_bi_h,
-    stride_bi_s,
-    stride_bc_q,
-    stride_bc_h,
-    stride_o_row,
-    stride_o_head,
-    Tq,
-    Hq,
-    Hkv,
-    num_pages,
-    max_selected,
-    scale_log2,
-    causal_offs,
+    q_ptr: Any,
+    k_ptr: Any,
+    v_ptr: Any,
+    bi_ptr: Any,
+    bc_ptr: Any,
+    o_ptr: Any,
+    stride_q_row: Any,
+    stride_q_head: Any,
+    stride_k_page: Any,
+    stride_k_tok: Any,
+    stride_k_head: Any,
+    stride_v_page: Any,
+    stride_v_tok: Any,
+    stride_v_head: Any,
+    stride_bi_q: Any,
+    stride_bi_h: Any,
+    stride_bi_s: Any,
+    stride_bc_q: Any,
+    stride_bc_h: Any,
+    stride_o_row: Any,
+    stride_o_head: Any,
+    Tq: Any,
+    Hq: Any,
+    Hkv: Any,
+    num_pages: Any,
+    max_selected: Any,
+    scale_log2: Any,
+    causal_offs: Any,
     PAGE_SIZE: tl.constexpr,
     HEAD_DIM: tl.constexpr,
     Q_BLOCK_SIZE: tl.constexpr,
@@ -87,7 +87,7 @@ def _qsa_sparse_fp16_triton_kernel(
     bi_base = bi_ptr + q_block_id * stride_bi_q + hk * stride_bi_h
     max_q_tok = tl.minimum(m0 + BLOCK_M, Tq) - 1 + causal_offs
 
-    for sel in range(0, cnt):
+    for sel in range(cnt):
         pid = tl.load(bi_base + sel * stride_bi_s)
         valid_page = (pid >= 0) & (pid < num_pages)
         safe_pid = tl.where(valid_page, pid, 0).to(tl.int64)
@@ -147,48 +147,48 @@ def _qsa_sparse_fp16_triton_kernel(
     )
 
 
-@triton.jit
+@triton.jit  # type: ignore[untyped-decorator]
 def _qsa_sparse_k8v5_triton_kernel(
-    q_ptr,
-    k_i8_ptr,
-    ks_ptr,
-    v_q5_ptr,
-    vs_ptr,
-    vz_ptr,
-    bi_ptr,
-    bc_ptr,
-    o_ptr,
-    stride_q_row,
-    stride_q_head,
-    stride_k_page,
-    stride_k_tok,
-    stride_k_head,
-    stride_ks_page,
-    stride_ks_tok,
-    stride_ks_head,
-    stride_v_page,
-    stride_v_tok,
-    stride_v_head,
-    stride_vs_page,
-    stride_vs_tok,
-    stride_vs_head,
-    stride_vz_page,
-    stride_vz_tok,
-    stride_vz_head,
-    stride_bi_q,
-    stride_bi_h,
-    stride_bi_s,
-    stride_bc_q,
-    stride_bc_h,
-    stride_o_row,
-    stride_o_head,
-    Tq,
-    Hq,
-    Hkv,
-    num_pages,
-    max_selected,
-    scale_log2,
-    causal_offs,
+    q_ptr: Any,
+    k_i8_ptr: Any,
+    ks_ptr: Any,
+    v_q5_ptr: Any,
+    vs_ptr: Any,
+    vz_ptr: Any,
+    bi_ptr: Any,
+    bc_ptr: Any,
+    o_ptr: Any,
+    stride_q_row: Any,
+    stride_q_head: Any,
+    stride_k_page: Any,
+    stride_k_tok: Any,
+    stride_k_head: Any,
+    stride_ks_page: Any,
+    stride_ks_tok: Any,
+    stride_ks_head: Any,
+    stride_v_page: Any,
+    stride_v_tok: Any,
+    stride_v_head: Any,
+    stride_vs_page: Any,
+    stride_vs_tok: Any,
+    stride_vs_head: Any,
+    stride_vz_page: Any,
+    stride_vz_tok: Any,
+    stride_vz_head: Any,
+    stride_bi_q: Any,
+    stride_bi_h: Any,
+    stride_bi_s: Any,
+    stride_bc_q: Any,
+    stride_bc_h: Any,
+    stride_o_row: Any,
+    stride_o_head: Any,
+    Tq: Any,
+    Hq: Any,
+    Hkv: Any,
+    num_pages: Any,
+    max_selected: Any,
+    scale_log2: Any,
+    causal_offs: Any,
     PAGE_SIZE: tl.constexpr,
     HEAD_DIM: tl.constexpr,
     Q_BLOCK_SIZE: tl.constexpr,
@@ -232,7 +232,7 @@ def _qsa_sparse_k8v5_triton_kernel(
     bi_base = bi_ptr + q_block_id * stride_bi_q + hk * stride_bi_h
     max_q_tok = tl.minimum(m0 + BLOCK_M, Tq) - 1 + causal_offs
 
-    for sel in range(0, cnt):
+    for sel in range(cnt):
         pid = tl.load(bi_base + sel * stride_bi_s)
         valid_page = (pid >= 0) & (pid < num_pages)
         safe_pid = tl.where(valid_page, pid, 0).to(tl.int64)
@@ -335,9 +335,9 @@ def qsa_prefill_fp16_triton(
     v_pages: torch.Tensor,
     block_indices: torch.Tensor,
     block_counts: torch.Tensor,
-    scale: Optional[float] = None,
+    scale: float | None = None,
     causal: bool = True,
-    q_offset: Optional[int] = None,
+    q_offset: int | None = None,
     num_warps: int = 4,
     num_stages: int = 2,
 ) -> torch.Tensor:
@@ -400,12 +400,12 @@ def qsa_prefill_k8v5_triton(
     k_scales: torch.Tensor,
     v_q5_pages: torch.Tensor,
     v_scales: torch.Tensor,
-    v_zeros: Optional[torch.Tensor],
+    v_zeros: torch.Tensor | None,
     block_indices: torch.Tensor,
     block_counts: torch.Tensor,
-    scale: Optional[float] = None,
+    scale: float | None = None,
     causal: bool = True,
-    q_offset: Optional[int] = None,
+    q_offset: int | None = None,
     num_warps: int = 4,
     num_stages: int = 2,
 ) -> torch.Tensor:
@@ -419,7 +419,7 @@ def qsa_prefill_k8v5_triton(
     if Tq == 0:
         return out
     has_v_zero = v_zeros is not None
-    vz_arg = v_zeros if has_v_zero else v_scales
+    vz_arg = v_zeros if v_zeros is not None else v_scales
     offs = (num_pages * page_size - Tq) if q_offset is None else int(q_offset)
     block_m, block_n = 16, 16
     grid = (triton.cdiv(Tq, block_m), Hq)
