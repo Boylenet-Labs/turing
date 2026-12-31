@@ -269,6 +269,44 @@ def test_package_files_ast_and_graceful_guards() -> None:
             fd_v2.run_v2(None, None, None, None, None, None, None, 1)
 
 
+def _is_triton_jit_decorator(dec: ast.expr) -> bool:
+    if isinstance(dec, ast.Call):
+        dec = dec.func
+    return isinstance(dec, ast.Attribute) and dec.attr == "jit" and isinstance(dec.value, ast.Name) and dec.value.id == "triton"
+
+
+def test_triton_jit_kernels_have_no_non_constexpr_annotations() -> None:
+    """Prevent Triton 3.7+ NameError from global typing annotations like ``: Any``."""
+    triton_src = (PKG_ROOT / "triton_kernels.py").read_text(encoding="utf-8")
+    tree = ast.parse(triton_src)
+    jit_fns = [
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.FunctionDef) and any(_is_triton_jit_decorator(d) for d in node.decorator_list)
+    ]
+    assert {fn.name for fn in jit_fns} == {
+        "_splitk_gqa_fused_i32_s1",
+        "_splitk_v1_u8_s1",
+        "_splitk_reduce",
+    }
+    for fn in jit_fns:
+        all_args = [*fn.args.posonlyargs, *fn.args.args, *fn.args.kwonlyargs]
+        for arg in all_args:
+            if arg.annotation is None:
+                continue
+            ann = ast.unparse(arg.annotation)
+            assert ann == "tl.constexpr", f"{fn.name}({arg.arg}: {ann}) must omit non-constexpr annotation"
+
+
+@pytest.mark.parametrize("bad_cu", ["0", "-1", "-0.01", "nan", "inf", "-inf"])
+def test_bench_and_verify_rejects_non_positive_cu_per_hour(bad_cu: str) -> None:
+    import bench_and_verify
+
+    with pytest.raises(SystemExit) as exc_info:
+        bench_and_verify.main(["--cpu-check", "--cu-per-hour", bad_cu])
+    assert exc_info.value.code == 2
+
+
 def test_pure_python_bit_exact_nibble_packing_and_msb_sign_safety() -> None:
     # Force nibble j=7 (bits 28..31) to equal 15 (0xF -> negative signed int32) and j=0..6 distinct.
     row_lo = [float((d // 16 + d % 16) % 15) for d in range(128)]
@@ -485,6 +523,20 @@ def test_pytorch_run_v2_ref_matches_fp32_attention(
 
 
 @pytest.mark.skipif(not TORCH_AVAILABLE, reason="torch not installed")
+def test_pytorch_guess_roofline_gbs_boundaries_and_unknown() -> None:
+    assert fd_v2.guess_roofline_gbs("NVIDIA L4, 23034 MiB") == 300.0
+    assert fd_v2.guess_roofline_gbs("NVIDIA L4-24GB") == 300.0
+    assert fd_v2.guess_roofline_gbs("NVIDIA L40") is None
+    assert fd_v2.guess_roofline_gbs("NVIDIA L40S, 46068 MiB") is None
+    assert fd_v2.guess_roofline_gbs("NVIDIA A100-SXM4-80GB") == 2039.0
+    assert fd_v2.guess_roofline_gbs("NVIDIA A100-SXM4-40GB") == 1555.0
+    assert fd_v2.guess_roofline_gbs("NVIDIA H100 80GB HBM3") == 3350.0
+    assert fd_v2.guess_roofline_gbs("NVIDIA RTX PRO 6000 Blackwell") == 1792.0
+    assert fd_v2.guess_roofline_gbs("NVIDIA RTX 4090") is None
+    assert fd_v2.guess_roofline_gbs("Unknown GPU") is None
+
+
+@pytest.mark.skipif(not TORCH_AVAILABLE, reason="torch not installed")
 def test_pytorch_kv_memory_stats_and_guards() -> None:
     import torch
 
@@ -528,6 +580,31 @@ def test_pytorch_kv_memory_stats_and_guards() -> None:
         _validate_launch_tensors(
             q_ok, kp, ks, km, kp, ks, km,
             expected_last_dim=16, expected_dtype=torch.int32, block_n=48, max_gqa=16,
+        )
+    with pytest.raises(TypeError, match="Expected q dtype"):
+        _validate_launch_tensors(
+            q_ok.float(), kp, ks, km, kp, ks, km,
+            expected_last_dim=16, expected_dtype=torch.int32, block_n=64, max_gqa=16,
+        )
+    for bad_name in ("ks", "km", "vs", "vm"):
+        tensors = {"ks": ks, "km": km, "vs": ks, "vm": km}
+        tensors[bad_name] = tensors[bad_name].float()
+        with pytest.raises(TypeError, match=f"Expected {bad_name} dtype"):
+            _validate_launch_tensors(
+                q_ok, kp, tensors["ks"], tensors["km"], kp, tensors["vs"], tensors["vm"],
+                expected_last_dim=16, expected_dtype=torch.int32, block_n=64, max_gqa=16,
+            )
+    with pytest.raises(ValueError, match="num_splits must be >= 1"):
+        _validate_launch_tensors(
+            q_ok, kp, ks, km, kp, ks, km,
+            expected_last_dim=16, expected_dtype=torch.int32, block_n=64, max_gqa=16,
+            num_splits=0,
+        )
+    with pytest.raises(ValueError, match="int32 Triton offset range"):
+        _validate_launch_tensors(
+            q_ok, kp, ks, km, kp, ks, km,
+            expected_last_dim=16, expected_dtype=torch.int32, block_n=64, max_gqa=16,
+            num_splits=1 << 22,
         )
     bad_buf = (
         torch.empty((4, 1, 128), dtype=torch.float32),

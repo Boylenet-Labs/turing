@@ -183,6 +183,8 @@ def main(argv: list[str] | None = None) -> int:
         help="Run the 12-case accuracy matrix on CPU via run_v2_ref (no CUDA/Triton needed).",
     )
     args = parser.parse_args(argv)
+    if not math.isfinite(args.cu_per_hour) or args.cu_per_hour <= 0.0:
+        parser.error(f"--cu-per-hour must be a finite positive number, got {args.cu_per_hour}")
 
     if not TORCH_AVAILABLE:
         print("REFUSED_NO_TORCH", flush=True)
@@ -374,11 +376,18 @@ def main(argv: list[str] | None = None) -> int:
             "v2_speedup_vs_sdpa_cold": round(sdpa_cold / v2_cold, 3),
             "v2_cold_hbm_gbs": round(v2_cold_gbs, 2),
             "v2_warm_hbm_gbs": round(v2_warm_gbs, 2),
-            "v2_cold_pct_roofline": round((v2_cold_gbs / roofline) * 100.0, 2),
+            "v2_cold_pct_roofline": (
+                round((v2_cold_gbs / roofline) * 100.0, 2) if roofline is not None else None
+            ),
             "v2_cold_fp16_eq_gbs": round(eq_fp16_cold, 2),
             "v2_cold_kernels_per_cu": round((1e3 / v2_cold) * 3600.0 / args.cu_per_hour, 1),
         }
         benches.append(row)
+        pct_roof = (
+            f"{row['v2_cold_pct_roofline']}% roof"
+            if row["v2_cold_pct_roofline"] is not None
+            else "roof=unknown"
+        )
         print(
             f"BENCH B={batch:2d} S={seq_len:5d}: "
             f"sdpa(w/c)={row['fp16_sdpa_warm_ms']}/{row['fp16_sdpa_cold_ms']} "
@@ -386,7 +395,7 @@ def main(argv: list[str] | None = None) -> int:
             f"v2(sp={best_v2_sp},w/c)={row['v2_warm_ms']}/{row['v2_cold_ms']} "
             f"vs_v1={row['v2_speedup_vs_v1_cold']}x "
             f"vs_sdpa_cold={row['v2_speedup_vs_sdpa_cold']}x "
-            f"coldBW={row['v2_cold_hbm_gbs']}GB/s ({row['v2_cold_pct_roofline']}% roof) "
+            f"coldBW={row['v2_cold_hbm_gbs']}GB/s ({pct_roof}) "
             f"eqFP16={row['v2_cold_fp16_eq_gbs']}GB/s",
             flush=True,
         )

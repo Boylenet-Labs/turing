@@ -19,6 +19,7 @@ Packed Layout (v2, ``int32``):
 from __future__ import annotations
 
 import math
+import re
 from typing import Any
 
 import torch
@@ -40,13 +41,14 @@ BW_ROOFLINE_GBS: dict[str, float] = {
 }
 
 
-def guess_roofline_gbs(gpu_smi: str) -> float:
-    """Return nominal peak HBM/DRAM bandwidth (GB/s) for a GPU description string."""
+def guess_roofline_gbs(gpu_smi: str) -> float | None:
+    """Return nominal peak HBM/DRAM bandwidth (GB/s) for a known GPU, or ``None``."""
     upper = gpu_smi.upper()
     for key, bw in BW_ROOFLINE_GBS.items():
-        if key.upper() in upper:
+        pattern = rf"(?<![A-Z0-9]){re.escape(key.upper())}(?![A-Z0-9])"
+        if re.search(pattern, upper):
             return bw
-    return 300.0
+    return None
 
 
 def _validate_kv_tensor(x: torch.Tensor, group_size: int) -> tuple[int, int, int, int]:

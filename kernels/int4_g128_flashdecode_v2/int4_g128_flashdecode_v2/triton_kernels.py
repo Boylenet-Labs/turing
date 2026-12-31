@@ -57,9 +57,14 @@ def _validate_launch_tensors(
     expected_dtype: Any,
     block_n: int,
     max_gqa: int | None = None,
+    num_splits: int = 1,
 ) -> tuple[int, int, int, int, int]:
+    if num_splits < 1:
+        raise ValueError(f"num_splits must be >= 1, got {num_splits}")
     if q.ndim != 4 or int(q.shape[2]) != 1 or int(q.shape[3]) != HEAD_DIM:
         raise ValueError(f"Expected q shape [B, H_q, 1, {HEAD_DIM}], got {tuple(q.shape)}")
+    if q.dtype != _torch.float16:
+        raise TypeError(f"Expected q dtype {_torch.float16}, got {q.dtype}")
     batch, h_q, _, head_dim = (int(dim) for dim in q.shape)
     if kp.shape != vp.shape or kp.ndim != 4 or int(kp.shape[3]) != expected_last_dim:
         raise ValueError(
@@ -90,12 +95,18 @@ def _validate_launch_tensors(
     for name, tensor in (("ks", ks), ("km", km), ("vs", vs), ("vm", vm)):
         if tuple(tensor.shape) != sm_shape:
             raise ValueError(f"Expected {name} shape {sm_shape}, got {tuple(tensor.shape)}")
+        if tensor.dtype != _torch.float16:
+            raise TypeError(f"Expected {name} dtype {_torch.float16}, got {tensor.dtype}")
     all_inputs = (q, kp, ks, km, vp, vs, vm)
     if not all(t.is_contiguous() for t in all_inputs):
         raise ValueError("All kernel input tensors must be contiguous")
     if not all(t.device == q.device for t in all_inputs):
         raise ValueError("All kernel input tensors must reside on the same CUDA device")
-    if kp.numel() >= 2**31 or (batch * h_q * head_dim) >= 2**31:
+    if (
+        kp.numel() >= 2**31
+        or (batch * h_q * head_dim) >= 2**31
+        or (batch * h_q * num_splits * head_dim) >= 2**31
+    ):
         raise ValueError("Tensor element count exceeds int32 Triton offset range")
     return batch, h_q, h_kv, seq_len, gqa
 
@@ -130,37 +141,37 @@ def _validate_scratch_buf(
 if TRITON_AVAILABLE:
 
     @triton.jit  # type: ignore[untyped-decorator]
-    def _splitk_gqa_fused_i32_s1(
-        Q_ptr: Any,
-        K_ptr: Any,
-        KS_ptr: Any,
-        KM_ptr: Any,
-        V_ptr: Any,
-        VS_ptr: Any,
-        VM_ptr: Any,
-        Acc_ptr: Any,
-        M_ptr: Any,
-        L_ptr: Any,
-        stride_qb: Any,
-        stride_qh: Any,
-        stride_kb: Any,
-        stride_kh: Any,
-        stride_ks: Any,
-        stride_ksb: Any,
-        stride_ksh: Any,
-        stride_ksg: Any,
-        stride_ab: Any,
-        stride_an: Any,
-        stride_mb: Any,
-        stride_mn: Any,
-        S: Any,
+    def _splitk_gqa_fused_i32_s1(  # type: ignore[no-untyped-def]
+        Q_ptr,
+        K_ptr,
+        KS_ptr,
+        KM_ptr,
+        V_ptr,
+        VS_ptr,
+        VM_ptr,
+        Acc_ptr,
+        M_ptr,
+        L_ptr,
+        stride_qb,
+        stride_qh,
+        stride_kb,
+        stride_kh,
+        stride_ks,
+        stride_ksb,
+        stride_ksh,
+        stride_ksg,
+        stride_ab,
+        stride_an,
+        stride_mb,
+        stride_mn,
+        S,
         H_Q: tl.constexpr,
         H_KV: tl.constexpr,
         GQA: tl.constexpr,
         BLOCK_H: tl.constexpr,
         BLOCK_N: tl.constexpr,
-        SM_SCALE: Any,
-        BLOCKS_PER_SPLIT: Any,
+        SM_SCALE,
+        BLOCKS_PER_SPLIT,
     ) -> None:
         pid_bhkv = tl.program_id(0)
         pid_sp = tl.program_id(1)
@@ -312,36 +323,36 @@ if TRITON_AVAILABLE:
         tl.store(L_ptr + bh_q * stride_mb + pid_sp * stride_mn, l_i, mask=h_mask)
 
     @triton.jit  # type: ignore[untyped-decorator]
-    def _splitk_v1_u8_s1(
-        Q_ptr: Any,
-        K_ptr: Any,
-        KS_ptr: Any,
-        KM_ptr: Any,
-        V_ptr: Any,
-        VS_ptr: Any,
-        VM_ptr: Any,
-        Acc_ptr: Any,
-        M_ptr: Any,
-        L_ptr: Any,
-        stride_qb: Any,
-        stride_qh: Any,
-        stride_kb: Any,
-        stride_kh: Any,
-        stride_ks: Any,
-        stride_ksb: Any,
-        stride_ksh: Any,
-        stride_ksg: Any,
-        stride_ab: Any,
-        stride_an: Any,
-        stride_mb: Any,
-        stride_mn: Any,
-        S: Any,
+    def _splitk_v1_u8_s1(  # type: ignore[no-untyped-def]
+        Q_ptr,
+        K_ptr,
+        KS_ptr,
+        KM_ptr,
+        V_ptr,
+        VS_ptr,
+        VM_ptr,
+        Acc_ptr,
+        M_ptr,
+        L_ptr,
+        stride_qb,
+        stride_qh,
+        stride_kb,
+        stride_kh,
+        stride_ks,
+        stride_ksb,
+        stride_ksh,
+        stride_ksg,
+        stride_ab,
+        stride_an,
+        stride_mb,
+        stride_mn,
+        S,
         H_Q: tl.constexpr,
         GQA: tl.constexpr,
         D_HALF: tl.constexpr,
         BLOCK_N: tl.constexpr,
-        SM_SCALE: Any,
-        BLOCKS_PER_SPLIT: Any,
+        SM_SCALE,
+        BLOCKS_PER_SPLIT,
     ) -> None:
         pid_bh = tl.program_id(0)
         pid_sp = tl.program_id(1)
@@ -400,16 +411,16 @@ if TRITON_AVAILABLE:
         tl.store(L_ptr + pid_bh * stride_mb + pid_sp * stride_mn, l_i)
 
     @triton.jit  # type: ignore[untyped-decorator]
-    def _splitk_reduce(
-        Acc_ptr: Any,
-        M_ptr: Any,
-        L_ptr: Any,
-        O_ptr: Any,
-        stride_ab: Any,
-        stride_an: Any,
-        stride_mb: Any,
-        stride_mn: Any,
-        stride_ob: Any,
+    def _splitk_reduce(  # type: ignore[no-untyped-def]
+        Acc_ptr,
+        M_ptr,
+        L_ptr,
+        O_ptr,
+        stride_ab,
+        stride_an,
+        stride_mb,
+        stride_mn,
+        stride_ob,
         NUM_SPLITS: tl.constexpr,
         D: tl.constexpr,
     ) -> None:
@@ -459,6 +470,7 @@ def run_v2(
         expected_dtype=_torch.int32,
         block_n=block_n,
         max_gqa=SUBVECTOR_WIDTH,
+        num_splits=num_splits,
     )
     blks = (seq_len + block_n - 1) // block_n
     bps = max(1, (blks + num_splits - 1) // num_splits)
@@ -547,6 +559,7 @@ def run_v1(
         expected_last_dim=HEAD_DIM // 2,
         expected_dtype=_torch.uint8,
         block_n=64,
+        num_splits=num_splits,
     )
     d_half = int(kp.shape[3])
     blks = (seq_len + 63) // 64
