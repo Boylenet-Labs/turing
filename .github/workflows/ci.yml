@@ -59,6 +59,10 @@ jobs:
           kernels/qsa_sm75_tc/bench_and_verify.py
           kernels/qsa_sm75_tc/setup.py
           kernels/qsa_sm75_tc/qsa_sm75_tc/__init__.py
+          kernels/int4_g128_flashdecode_v2/int4_g128_flashdecode_v2/__init__.py
+          kernels/int4_g128_flashdecode_v2/int4_g128_flashdecode_v2/reference.py
+          kernels/int4_g128_flashdecode_v2/int4_g128_flashdecode_v2/triton_kernels.py
+          kernels/int4_g128_flashdecode_v2/bench_and_verify.py
 
       - name: Type-check Python analyzers, scripts, and QSA sources
         run: >
@@ -67,6 +71,16 @@ jobs:
           kernels/qsa_sm75_tc/qsa_sm75_tc/triton_baseline.py
           kernels/qsa_sm75_tc/bench_and_verify.py
           kernels/qsa_sm75_tc/setup.py
+
+      - name: Type-check FlashDecode v2 kernel package and CLI
+        env:
+          MYPYPATH: kernels/int4_g128_flashdecode_v2
+        run: >
+          mypy --strict
+          kernels/int4_g128_flashdecode_v2/int4_g128_flashdecode_v2/__init__.py
+          kernels/int4_g128_flashdecode_v2/int4_g128_flashdecode_v2/reference.py
+          kernels/int4_g128_flashdecode_v2/int4_g128_flashdecode_v2/triton_kernels.py
+          kernels/int4_g128_flashdecode_v2/bench_and_verify.py
 
       - name: Run full pytest suite
         # Also invokes test_mag_roce_kv_cargo_test for standalone pytest parity;

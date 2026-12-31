@@ -33,9 +33,11 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-RECEIPT_DIRS: tuple[str, ...] = ('benchmarks/receipts', 'reproducers/triton_sm75_tl_dot')
+RECEIPT_DIRS: tuple[str, ...] = ('benchmarks/receipts', 'reproducers/triton_sm75_tl_dot', 'kernels/int4_g128_flashdecode_v2')
 DOC_CHECK_PATHS: tuple[str, ...] = ('README.md', 'ARCHITECTURE.md', 'writeups', 'patches', 'docs')
-PINNED_SHA256: tuple[tuple[str, str], ...] = ()
+PINNED_SHA256: tuple[tuple[str, str], ...] = (
+    ('kernels/int4_g128_flashdecode_v2/w11_l4_dual_replica_receipt.json', 'e0b91447e3832f1ec4d818957b5cdff21232de503928e703aae574a4e42ee29d'),
+)
 MANIFEST_FILES: tuple[str, ...] = ('benchmarks/receipts/SHA256SUMS',)
 CHECK_YAML_DEFAULT: bool = False
 OPSEC_SCRIPT: str | None = '.github/scripts/opsec_hygiene_check.py'
